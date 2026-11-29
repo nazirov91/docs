@@ -5,10 +5,9 @@ description: "Connect a Gmail inbox, choose which emails are read, file leads un
 
 Some lead providers do not post leads to an endpoint; they email you. **Settings → Email Parsing**
 connects a Gmail inbox, decides which emails are read, and has AI read them and create leads.
+Each lead it creates is given to someone by [Lead distribution](/settings/lead-distribution), like
+any other incoming lead.
 
-<Frame>
-  <img src="/images/settings/email-parsing.png" alt="The Email Parsing screen with the Activity and Settings tabs" />
-</Frame>
 
 The screen has two tabs: **Activity** (every email that has been processed) and **Settings** (the
 Gmail connection, how leads are created, the AI prompt and the filters).
@@ -16,8 +15,8 @@ Gmail connection, how leads are created, the AI prompt and the filters).
 If the feature is not available on your account yet, a banner at the top lists what is missing, and
 connecting stays unavailable until it is resolved.
 
-Until everything is in place, the Settings tab shows a **Finish setting up** checklist with
-three steps: connect the Gmail inbox, choose which emails to read, and turn on **Process incoming
+Until everything is in place, the Settings tab shows a **Finish setting up — three steps** checklist
+with three steps: connect the Gmail inbox, choose which emails to read, and turn on **Process incoming
 emails**. Each step is crossed off when it is done.
 
 ---
@@ -178,6 +177,7 @@ You can also click **Test** on the AI prompt card to go straight to the Test tab
 The **Activity** tab lists every email the parser has seen: **Received** (with the sender),
 **Subject**, **Filter**, **Status**, **Failure reason**, **Lead**, **Lead source** and an
 attachment count.
+
 
 Use **Search subject, sender, body…**, the **Status** filter (Received, Processing, Parsed, Lead
 created, Failed, Reply / inquiry, Not a lead), a date range, and **Refresh**.

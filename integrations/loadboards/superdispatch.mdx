@@ -41,12 +41,20 @@ To get access to the **Super Dispatch API**, first ensure API access is included
 
     Set **Status** to **Active** and click **Apply**. When you reopen the dialog later the saved
     password is masked; click the eye icon to reveal or edit it.
+
+    **Round up** (optional) rounds the Super Dispatch recommended price **up** before it is quoted:
+    **Off — use the exact price**, or **Nearest $5**, **$10**, **$20** or **$50**. With $10, $1,231
+    becomes $1,240. It applies to auto pricing and price estimates.
   </Step>
 </Steps>
 
-![Super Dispatch Credential Fields in BeRocker](/images/br_sd_1.png)
+<Frame caption="1 Configure">
+  <img src="/images/help/superdispatch-configure.png" alt="The SuperDispatch card in the Load boards group, showing Status: Not connected and only the Configure button (Test Connection and Webhook Status are not shown while it is not connected)." />
+</Frame>
 
-![Super Dispatch X-API-KEY Field in BeRocker](/images/br_sd_2.png)
+<Frame caption="1 Username · 2 X-API-KEY · 3 Round up">
+  <img src="/images/help/superdispatch-settings-dialog.png" alt="The Update SuperDispatch settings dialog shown empty, with the Username, Password (masked, eye icon), X-API-KEY and Status fields, Round up set to Off — use the exact price, and Cancel and Apply." />
+</Frame>
 
 ### Pricing Insights (Optional)
 
@@ -62,9 +70,10 @@ Once a configuration is saved, two more buttons appear on the card:
   against the Shipper API and whether the **Pricing API key** is configured. **Re-test** runs it
   again.
 - **Webhook Status** opens **Super Dispatch Webhooks**, listing each webhook action with its health
-  (**Working**, **No deliveries yet**, or an error). Webhooks are what bring carrier offers, GPS
-  and status updates back into the CRM; if any are disconnected, click **Re-register webhooks**
-  (or **Register webhooks** when none exist yet).
+  (**Working**, **No deliveries yet**, or an error, with when the last one arrived). Webhooks are
+  what bring carrier offers, GPS and status updates back into the CRM; if any are disconnected,
+  click **Re-register webhooks** (or **Register webhooks** when none exist yet).
+
 
 ### Integration Walkthrough
 
@@ -82,7 +91,7 @@ Once a configuration is saved, two more buttons appear on the card:
 | Capability | Where you see it |
 | --- | --- |
 | Post loads without leaving the CRM | The **Carrier** tab of a shipment |
-| Carrier offers come back into the CRM | The same tab, and the **SD Requests** queue on [Dispatch](/using/dispatch) |
+| Carrier offers come back into the CRM | The same tab, and the **Offers** tab on [Dispatch](/using/dispatch) |
 | **Live driver GPS** and pickup / delivery **ETA** | The [Dispatch](/using/dispatch) map |
 | Pickup and delivery statuses | They move the shipment automatically to **Picked Up** and **Delivered** |
 | Recommended price as your pricing engine | [Pricing](/settings/pricing) |
@@ -106,13 +115,13 @@ Orders that could not be imported are listed under **Super Dispatch sync** with 
 
 ## Need Help?
 
-If you have any questions, contact the BeRocker team through your Slack support channel, call `302-313-0966`, or email `info@berocker.com`.
+Open a ticket from **Help → Support tickets** at the bottom of the CRM sidebar, message us in your Slack support channel, call `302-313-0966`, or email `info@berocker.com`. More ways to reach us are on [Contact support](/support/contact).
 
 <CardGroup cols={2}>
   <Card title="Carriers and Loadboards" icon="gear" href="/settings/carriers-and-loadboards">
     Unposting, order import and price updates.
   </Card>
   <Card title="Dispatch" icon="map" href="/using/dispatch">
-    Live GPS and the SD Requests queue.
+    Live GPS and the Offers tab.
   </Card>
 </CardGroup>

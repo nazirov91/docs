@@ -4,7 +4,7 @@ description: "Check a carrier against live federal records before you dispatch �
 ---
 
 LongMile is BeRocker's carrier and broker intelligence service. It checks a carrier against **live
-federal records** and gives you a signed report you can keep.
+federal records**, and can attach a signed due diligence report to the carrier that you can keep.
 
 <Info>
   LongMile is not a load board. It sits in the **Load boards** group on the Integrations page because
@@ -19,7 +19,7 @@ federal records** and gives you a signed report you can keep.
 | --- | --- |
 | **100-point risk score** | Safety 55% · Authority 25% · Identity 20% — with **chameleon-carrier detection** that catches a revoked operator trading under a new name. |
 | **Authority and insurance, as filed today** | Live FMCSA authority and insurance filings, BASIC alerts, inspection history and crash records — not a badge someone self-reported. |
-| **Proof you can hand to a claim** | Every check leaves a timestamped, signed PDF on the carrier profile, naming what was screened and when. |
+| **Proof you can hand to a claim** | **Attach Due Diligence report** files a signed PDF on the carrier, naming what was screened and when. This one action needs a connected LongMile account. |
 
 A report also covers: operating status and out-of-service flags, authority types (common / contract
 / broker), BASICs in alert, fatalities and injuries, fleet and driver counts, trucks and tractors,
@@ -54,8 +54,10 @@ and use **Use a different account** on the LongMile screen.
 
 ## Without connecting
 
-Lookups still work on the **LongMile free allowance**. Connecting your own account uses your account
-quota instead, which is what you want if you check carriers all day.
+Lookups still work on the **LongMile free allowance**, and the card says so (*Lookups work on the
+LongMile free allowance. Connect your account for the full quota.*). Connecting your own account
+uses your account quota instead, which is what you want if you check carriers all day. Attaching a
+signed due diligence PDF needs a connected account; without one, BeRocker offers to connect.
 
 <Info>
   Disconnecting does not switch verification off. *"Lookups keep working on the LongMile free
@@ -66,9 +68,24 @@ quota instead, which is what you want if you check carriers all day.
 
 ## Using it on a carrier
 
-Open any carrier from [Carriers](/using/carriers) and use the verification panel to run a check. The
-result — status, score, band and recommendation, with the date it was checked — is stored on the
-carrier record, so anyone on your team can see what was screened and when.
+Open any carrier from [Carriers](/using/carriers), go to the **Due Diligence** tab and click **Run
+verification check**. The same panel also appears on a shipment's **Carrier** tab and when you
+review a carrier's offer, so you can check before you accept.
+
+
+The result — status, score, band and recommendation, with the date it was checked — is stored on the
+carrier record, so anyone on your team can see what was screened and when. A saved result shows
+*Checked … — records may have changed since.* with a **Re-check** button.
+
+Under the report:
+
+- **Open full report** and **Copy share link** (the share link opens without a login and expires).
+- **Attach Due Diligence report** files the signed PDF under the carrier's **Due Diligence**
+  documents and in **Notes**, with **Open PDF** and **Verify authenticity** links.
+- **Fetch W-9 & insurance docs** pulls those files in from Super Dispatch.
+
+Running a check needs the **View Carrier** permission; attaching the report or fetching documents
+needs permission to update carriers.
 
 <Tip>
   Check a carrier **before** you accept their offer, not after the vehicle is on their truck.

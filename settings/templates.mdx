@@ -3,11 +3,14 @@ title: "Templates"
 description: "Every message BeRocker sends in your name: event messages, the automatic review request, the shipping date reminder, follow-up sequences and the variables that personalise them."
 ---
 
-**Settings → Templates** is where every automated and semi-automated message lives. Three tabs:
-**Events**, **Follow-up** and [**Health**](/settings/messaging-health).
+**Settings → Templates** is where every automated and semi-automated message lives. The page comes
+in two looks: **Classic** (the default) and **New style**. Both edit the same messages, and nothing
+about how or when messages are sent changes when you switch. Classic has three tabs: **Events**,
+**Follow-up** and [**Health**](/settings/messaging-health). The New style is described
+[further down](#the-new-style).
 
-<Frame>
-  <img src="/images/settings/templates-events.png" alt="Templates → Events with the event list on the left and the template editor on the right" />
+<Frame caption="1 Automatic · 2 Email delay: Immediately · 3 Version:">
+  <img src="/images/help/templates-events.png" alt="The Classic Templates page with the Try new style banner, the Events tab open, the Quote event selected and tagged Automatic in the list, and its editor showing the Email and SMS tabs, the Email delay: Immediately button, the Version: Main quote template dropdown, Edit history and Create new template." />
 </Frame>
 
 ---
@@ -19,10 +22,16 @@ description: "Every message BeRocker sends in your name: event messages, the aut
 > from the chat). Pick an event to preview, edit its message and, for automatic events, set how
 > long after the event it should send.
 
-The left column lists every event with its badge and how many **Email** and **SMS** templates it
-holds. Pick one and the right side opens.
+The left column lists your events with each one's badge, its description and how many **Email**
+and **SMS** templates it holds. Pick one and the right side
+opens.
 
 ### The events
+
+The list shows the customer events your company has templates for, **Quote** and **Default** first,
+then the others. An event with no active email or SMS template is marked **Inactive**. A new company starts with every event below except **Driver Info**
+(it appears once you create a template for it) and **Quote Reminder** (it appears once you turn on
+the [shipping date reminder](#remind-customers-before-their-shipping-date)).
 
 | Event | Sends | What it is for |
 | --- | --- | --- |
@@ -30,22 +39,23 @@ holds. Pick one and the right side opens.
 | **Default** | Manual | General-purpose messages you send by hand from the chat. |
 | **Booking Link** | Manual | Messages containing a booking link. |
 | **Contract Link** | Manual | Sending the contract for signing. |
-| **Order Confirmation** | Automatic | Confirming order details and acceptance. |
-| **Invoice Partial** | Manual | Requesting a deposit or partial payment. |
-| **Invoice Full** | Manual | Requesting full payment or the final invoice. |
+| **Delivered** | Automatic | Sent when the load board reports the vehicle delivered. |
+| **Delivered Follow Up** | Manual | Post-delivery follow-up. |
 | **Dispatched** | Automatic | Sent when a carrier is dispatched. |
 | **Driver Info** | Manual | Driver and carrier details. |
-| **Picked Up** | Automatic | Sent when the load board reports pickup. |
-| **Delivered** | Automatic | Sent when the load board reports delivery. |
-| **Shipping Delayed** | Manual | Telling the customer about a delay. |
-| **Delivered Follow Up** | Manual | Post-delivery follow-up. |
-| **Reminder** | Automatic | Sent on schedule once reminders are on for the lead. |
+| **Invoice Full** | Manual | Requesting full payment or the final invoice. |
+| **Invoice Partial** | Manual | Requesting a deposit or partial payment. |
+| **Lead Reassigned** | Manual | Telling the customer their agent changed. |
+| **Order Confirmation** | Automatic | Sent when an order is confirmed. |
+| **Picked Up** | Automatic | Sent when the load board reports the vehicle picked up. |
+| **Quote Reminder** | Manual, or Automatic when you turn on the shipping date reminder | A quote reminder sent when the shipping date is getting close. See [Remind customers before their shipping date](#remind-customers-before-their-shipping-date). |
 | **Review Client** | Manual, or Automatic when you turn on the review request | Asking the customer for a review. See [Send a review request automatically after delivery](#send-a-review-request-automatically-after-delivery). |
 | **Review Driver** | Manual | Asking the carrier for a review. |
-| **Quote Reminder** | Manual, or Automatic when you turn on the shipping date reminder | A quote reminder sent when the shipping date is getting close. See [Remind customers before their shipping date](#remind-customers-before-their-shipping-date). |
-| **Lead Reassigned** | Manual | Telling the customer their agent changed. |
+| **Shipping Delayed** | Manual | Telling the customer about a delay. |
 
-Follow-up messages are not in this list; they have their own **Follow-up** tab.
+Follow-up messages are not in this list; they have their own **Follow-up** tab. The reminder
+messages and your team's own alerts are not here either: team alerts are on
+[Notifications](/settings/notifications).
 
 <Info>
   An event is **Automatic** only when something in BeRocker sends it on its own. Everything else is
@@ -61,8 +71,8 @@ then:
 | --- | --- |
 | **Email / SMS** | Which channel you are editing. Each has its own templates. |
 | Clock button → **Send delay** | Automatic events only (not Review Client, which has its own timing): how long after the event the message goes out, as **Days / Hours / Minutes**. Each channel has its own delay, and **Send delay by channel:** under the tabs sums it up. |
-| Template dropdown | Which template you are looking at, with *"N templates"* beside it. Inactive ones are suffixed *(inactive)*. Under it: *Used by N schedules* and *Last updated*. |
-| **Edit history** | Opens **Template history**: every saved version, viewable *With sample data* or *With variables*, with **Restore this version**. |
+| **Version:** dropdown | Which template you are looking at, with *"N versions"* beside it. Inactive ones are suffixed *(inactive)*. Under it: *Used by N schedules* and *Last updated*. |
+| **Edit history** | Opens **Template history**: the saved versions of that template, viewable *With sample data* or *With variables*, with **Restore this version** (it asks *Replace the current template with this version?*). |
 | **Create new template** | Adds another template for this event and channel. |
 | Settings menu → **Delete this version** | Removes the selected template after you confirm. |
 | **Preview** tab | The message rendered with sample data. |
@@ -71,8 +81,9 @@ then:
 
 ### Template history
 
-Every save creates a version. **Edit history** lets you look at any earlier one and restore it.
-Useful when a change to a quote message coincides with a drop in replies.
+Every save creates a version, and the last 20 versions of each template are kept. **Edit history**
+lets you look at any of them and restore it. Useful when a change to a quote message coincides with
+a drop in replies.
 
 Example follow-ups:
 
@@ -123,8 +134,8 @@ link. To stop it, turn the switch off.
 
 Variables are placeholders in square brackets that get filled in when the message is sent. On the
 **Edit** tab, the pickers above the body list every variable available for that event with a
-sample value, grouped by subject (General, Organization, Lead Source, Assistant, Lead, Vehicle,
-Origin, Destination, Payment, Contract, Booking). Click one to insert it. The live list in the
+sample value, grouped by subject (General, Assistant, Booking, Carrier, Contract, Lead, Vehicle,
+Organization, Lead Source, Origin, Destination, Payment). Click one to insert it. The live list in the
 app is always the authoritative one; the set differs per event.
 
 The most-used ones:
@@ -175,8 +186,8 @@ The most-used ones:
 
 ## Follow-up
 
-<Frame>
-  <img src="/images/settings/templates-follow-up.png" alt="The Follow-up sequence builder" />
+<Frame caption="1 Remind the customer about their quote · 2 Follow-up for · 3 Select Templates">
+  <img src="/images/help/templates-follow-up.png" alt="The Classic Follow-up tab: the shipping date reminder panel (Remind the customer about their quote, switched off, 7 days before the shipping date) above the Inventory and Schedule sub-tabs, Schedule open with Follow-up for set to General (all sources), the start of the step ladder (Send immediately, then 0 days 23 hours), the How follow-ups work notes and a greyed Select Templates button." />
 </Frame>
 
 > Follow-up re-engages leads with a series of messages over time. Manage your reusable follow-up
@@ -244,6 +255,40 @@ Only people whose role can change automatic messages can change it. Turn the swi
 
 ---
 
+## The new style
+
+Click **Try new style** in the banner at the top of Classic to switch. The **Classic** / **New
+style** switch at the top right switches back at any time. Your choice is remembered in your
+browser and, where your account supports it, on your account so it follows you to other devices.
+
+
+The page is called **Customer messages**, with two tabs, **Events** and **Follow-ups**, and a
+**Delivery health** button.
+
+- **Events** groups your events by shipment stage: **Quote**, **Booking**, **Dispatch**,
+  **Delivery**, **Payment** and **After delivery** (and **Other** for anything that fits none). Pick a
+  stage, then an event, to see the email and the text message the customer receives side by side.
+  A stage or event marked *Needs attention* has a group of customers who would get nothing.
+- Under each message: **Edit**, **Design email** (emails without a block design yet) and, where it
+  is switched on for your company, **Update with AI**. **More** holds the versions, **History**,
+  **Create new template**, **Delete this version** and **Edit HTML**. An On / Off switch turns a
+  message on or off; it can be undone for a few seconds.
+- **Design email** opens a block email designer: logo, photo, button and order details blocks you
+  click and edit in place, a **Desktop** / **Phone** preview, and your brand's colours and font. Your
+  existing emails keep working as they are until you redesign them.
+- **Update with AI**: say what you want in your own words, or tap a quick ask such as **Shorter**,
+  **Friendlier** or **Spanish**. The change is marked in place, and nothing is saved until you press
+  **Save changes**. Changes made with AI show in History and can be restored like any other edit.
+  Ask your account manager to switch it on.
+- **Follow-ups** shows your follow-up sequence as one timeline of steps (*Sent after a quote until the
+  customer replies or books.*), with the email and the text for each step. Name each step, set when it
+  sends (each step counts from when the lead entered, not from the step before), and press **Save**;
+  the page warns you before you leave with unsaved changes. **Open in Classic editor** is there for
+  anything the timeline does not cover.
+- **Delivery health** is the simpler version of the [Health](/settings/messaging-health) tab.
+
+---
+
 ## Health
 
 The third tab is [Messaging health](/settings/messaging-health): what your automated messaging is
@@ -289,8 +334,8 @@ actually doing right now: sending numbers, delivery rates, the queue, quiet hour
 </Tabs>
 
 <Info>
-  The videos show an earlier layout. The tabs were renamed to **Events**, **Follow-up** and
-  **Health** in a later redesign. The concepts are unchanged.
+  The videos show an earlier layout. The Classic tabs were renamed to **Events**, **Follow-up** and
+  **Health** in a later redesign, and the New style came after that. The concepts are unchanged.
 </Info>
 
 ---

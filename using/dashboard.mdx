@@ -1,17 +1,16 @@
 ---
 title: "Dashboard"
-description: "Your numbers (leads, revenue, margin, conversion, response times), with every tile telling you what it actually measures."
+description: "Your numbers (leads, revenue, margin, close rate, response time, sources, agents and lanes), with every figure saying what it counts."
 ---
 
-The **Dashboard** answers "how are we doing" without anybody exporting a spreadsheet. Every tile
-says underneath the number exactly what it counts, so nobody has to guess whether "Revenue" means
-deposits or gross bookings.
+The **Dashboard** answers "how are we doing" without anybody exporting a spreadsheet. Every card
+says what it counts, so nobody has to guess whether "Revenue" means deposits or gross bookings.
 
 You open it from **Dashboard** in the sidebar. Your role needs permission to view the dashboard;
 without it the item is not shown.
 
-<Frame>
-  <img src="/images/app/dashboard.png" alt="The BeRocker dashboard showing KPI tiles and trend charts" />
+<Frame caption="1 Chart tabs (Revenue, Net income, Lead cost) · 2 Gross margin · 3 Close rate · lead to booked">
+  <img src="/images/help/dashboard-overview.png" alt="The Version 2 dashboard for All time: date and team filters, the Revenue, Net income, Lead cost and Gross bookings chart tabs over the revenue and net income chart, the Gross margin ring, Return on lead spend, and the Total leads, Close rate, Cost per booked load and First response cards." />
 </Frame>
 
 ---
@@ -19,70 +18,134 @@ without it the item is not shown.
 ## Filters
 
 Across the top: a **date range**, a team and user picker (**Search team...**, shown if your role
-can see teams), and a **refresh** button. Leave the
-date range empty for all-time.
+can see teams) and a **Refresh dashboard** button. Leave the date range empty for all time. The
+line above the filters names the period you are looking at and when the numbers were last
+updated.
 
 <Info>
-  Period-over-period comparison arrows only appear when you filter to a date range. An unfiltered
-  dashboard is all-time and has nothing to compare against.
+  Every figure is grouped by the day the lead came in and judged by the lead's status now. Change
+  arrows against the previous period of the same length only appear when you pick a date range; an
+  all-time dashboard has nothing to compare against.
 </Info>
+
+<Frame caption="1 Start date / End date · 2 Search team... · 3 Version 2">
+  <img src="/images/help/dashboard-filters.png" alt="The dashboard filter bar showing All time with empty Start date and End date, the Search team... picker and the Version 2 picker with the refresh button." />
+</Frame>
 
 ---
 
-## The tiles
+## What "booked" and "revenue" mean here
 
-| Tile | What it is |
+A load counts as **booked** once it has a carrier: its status is Dispatched, Picked Up, Delivered or
+Completed. **Revenue** is the deposit on booked loads: your money, not the customer's total.
+
+| Figure | How it is worked out |
 | --- | --- |
-| **Total Leads** | Every lead in the period. |
-| **Revenue** | Deposits collected, post-dispatch. This is your money, not the customer's total. |
-| **Net Income** | Revenue after lead cost. |
-| **Carrier Pay** | Paid to carriers, *not* your revenue. |
-| **Gross Bookings** | Total order value: revenue + carrier pay. |
-| **Lead Cost** | Spent on every lead, booked or not. |
-| **Gross Margin** | Net income as a share of gross bookings. |
-| **Return on Lead Spend** | Net income per $1 spent on leads. |
-| **Cost / Booked Load** | Lead spend ÷ booked loads. |
-| **Projected** | What you would make if every lead in the period converted. |
-| **Conversion Rate** | Lead → Delivered. |
-| **Active In Transit** | Loads on the road right now, and the deposit value riding on them. |
-| **Avg Deposit** | Per delivered load. |
-| **Median First-Response** | Typical time to your first reply. |
-| **Avg First-Response** | The mean. Outliers skew this, which is why the median is next to it. |
+| **Revenue** | Deposits on booked loads. |
+| **Lead cost** / **Lead spend** | What every lead cost, booked or not. |
+| **Net income** | Revenue minus lead cost. |
+| **Carrier pay** | What the carriers get. Not your revenue. |
+| **Gross bookings** | Total order value: revenue plus carrier pay. |
+| **Gross margin** | Net income as a share of revenue. |
+| **Return on lead spend** | Net income as a share of lead spend, also shown as net income per $1 spent. |
+
+---
+
+## The top row
+
+The large chart has three tabs: **Revenue**, **Net income** and **Lead cost**, each with its total
+for the period. Click one to chart it over time; with a date range picked, the previous period is
+drawn as a dashed line. **Gross bookings** sits beside the tabs with the carrier pay inside it.
+
+On the right, **Gross margin** shows the margin ring and how much of your revenue you kept, and
+**Return on lead spend** compares lead spend with net income.
+
+<Frame caption="1 Revenue · 2 Gross margin · 3 Return on lead spend">
+  <img src="/images/help/dashboard-hero.png" alt="The top row of the dashboard: the Revenue tab selected over the revenue and net income chart, the Gross margin ring at -9.2% and the Return on lead spend card at -8%." />
+</Frame>
+
+---
+
+## Key figures
+
+| Card | What it shows |
+| --- | --- |
+| **Total leads** | Every lead in the period, with a small bar per day, week or month. |
+| **Close rate · lead to booked** | Booked loads as a share of leads, with the counts. |
+| **Cost per booked load** | Lead spend ÷ booked loads. |
+| **First response** | The **median** time to your first reply, with the average beside it. |
 
 <Tip>
-  Watch the **median** first-response, not the average. One agent who left for lunch mid-thread can
+  Watch the **median** first response, not the average. One agent who left for lunch mid-thread can
   drag the mean into fiction; the median tells you what a normal customer experiences.
 </Tip>
 
 ---
 
-## The charts
+## Where every dollar goes
 
-- **Revenue & Net Income** over time.
-- **Leads vs Delivered** over time: volume in against loads out.
-- **Margin % Trend**: your gross margin percentage day by day.
-- **Pipeline Funnel**: how many leads reached New, Order, Signed, Paid, Posted, Dispatched and
-  Delivered. Where the funnel narrows is where your process leaks.
-- **Top Agents**: deposit total on booked loads and delivered count per agent.
-- **Top Lanes**: ranked by gross bookings, with revenue and lead count.
-- **Lead Sources**: per source: leads, booked, revenue, lead cost, net income, cost per booked
-  load, and booking rate.
+This card follows the money from total order value to what you keep:
+
+- **Gross bookings**, split into carrier pay and revenue.
+- **Revenue (your deposits)**, split into lead cost and net income, or the loss when lead cost is
+  bigger.
+- **Avg deposit**: per delivered load.
+- **Waiting to dispatch** and **In transit**: the deposit on orders that have no carrier yet, and on
+  loads on the road. These two are right now, whatever dates you picked.
+
+---
+
+## Sales funnel
+
+**Sales funnel** counts how many leads reached each step: **Leads**, then **Order**, **Signed**,
+**Paid**, **Posted**, **Dispatched**, **Picked Up**, **Delivered** and **Completed**. A lead counts
+at every step up to its current status. The percentage is how many made it from the step before,
+and the card names the biggest drop, which is where your process leaks. Canceled and archived leads
+are counted underneath.
+
+---
+
+## Trends
+
+- **Leads vs booked**: leads in each day, week or month, and the loads booked from them.
+- **Margin % by** day, week or month: net income as a share of revenue, with the period average. A
+  gap means no revenue that day, week or month.
+
+---
+
+## Lead sources
+
+**Lead sources** shows each source's share of leads and what it earns: **Leads**, **Booked**,
+**Booking rate**, **Lead cost**, **Net income** and **Cost / booked**.
 
 <Info>
-  The lead-sources table is the one to check before renewing a provider contract. A source with lots
-  of leads and a poor booking rate can cost more than it brings in.
+  This is the table to check before renewing a provider contract. A source with lots of leads and a
+  poor booking rate can cost more than it brings in.
 </Info>
+
+---
+
+## Top agents and top lanes
+
+- **Top agents**: deposits per agent, with loads booked and close rate, counted against who owns
+  each lead now.
+- **Top lanes**: ranked by deposit per booked load, among lanes with at least 3 booked loads in the
+  period.
 
 ---
 
 ## Dashboard versions
 
-The version picker in the top right switches between three layouts: **Version 1** (the original
-cards: lead counts, income, commissions, recent transactions, recent activity, follow-up leads
-and tasks), **Version 2** (the tiles and charts above, the default) and **Email leads** (the same
-view, limited to leads that came in by email). Each can be renamed from the picker, and the choice
-is remembered per user. On Version 2 the **Arrange dashboard cards** button lets you drag the cards
-into the order your team reads fastest.
+The version picker in the top right switches between three layouts:
+
+- **Version 1**: the original cards: **Gross Income**, **Commissions** and **Net Income** for this
+  month, lead counts (**Total Leads**, **New Leads**, **In Progress**, **Completed**), an **Income**
+  chart, **Recent Activity**, **Recent Transactions**, **Tasks** and **Follow-up Leads**.
+- **Version 2**: everything described above. This is the default.
+- **Email leads**: the Version 2 layout, counting only leads that came in by email.
+
+Each version can be renamed from the picker. Your choice and names are remembered for you in this
+browser.
 
 ---
 
@@ -93,10 +156,10 @@ into the order your team reads fastest.
     Leads status, user charges and lead sources, exportable.
   </Card>
   <Card title="Accounting" icon="dollar-sign" href="/using/accounting">
-    The transactions behind the revenue number.
+    The transactions behind the money.
   </Card>
   <Card title="Dispatch" icon="map" href="/using/dispatch">
-    The loads behind "Active In Transit".
+    The loads behind "In transit".
   </Card>
   <Card title="Lead sources" icon="filter" href="/settings/lead-sources">
     Where the lead cost figures come from.

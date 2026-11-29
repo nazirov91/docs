@@ -1,11 +1,11 @@
 ---
 title: "Terminals"
-description: "The yards, ports and terminals you ship in and out of, with their contacts and order history."
+description: "The dealerships, auctions, ports and yards you ship in and out of, with their address and contacts."
 ---
 
-**Terminals** is your list of yards, storage lots, auctions, ports and any other fixed location you
-ship in and out of, so an agent picking a terminal on a shipment is choosing from a list you
-maintain instead of retyping an address.
+**Terminals** is your list of places you pick up from or deliver to again and again, such as
+dealerships, auctions, ports and yards. Save one once, and when you add a shipment you can fill a
+pickup or delivery from it instead of retyping the address.
 
 Open it from **Directories → Terminals** in the sidebar. When the sidebar is folded to icons,
 hover the Directories icon to pick **Terminals**.
@@ -16,28 +16,47 @@ hover the Directories icon to pick **Terminals**.
 
 ---
 
+## The list
+
+The list shows **Name**, **DBA**, **Email**, **Phone**, **Location** and **Added**. The **Search
+terminals** box matches the name, DBA name, email, phone, contact name or city. **Add Terminal**
+creates one, and the gear button next to it holds **Import terminals from SuperDispatch**.
+
+---
+
 ## A terminal record
 
 | Field | Notes |
 | --- | --- |
 | **Name** and **DBA name** | The legal name and the name everyone actually uses. |
-| **Address**, **City**, **State**, **ZIP** | Used on dispatch sheets and driver instructions. |
+| **Address**, **City**, **State**, **ZIP** | Start typing in **Address** to pick it from the suggestions. |
 | **Contact name**, **Phone**, **Email** | The on-site contact. |
 | **Notes** | Internal notes: gate hours, where to check in, which door. The things drivers call about. |
 
-The list shows **Name**, **DBA**, **Location**, **Phone**, **Email** and **Added**, with a **Search
-terminals** box and an **Add Terminal** button.
+---
+
+## Using a terminal on a shipment
+
+When you add a shipment or fill in an order's pickup and delivery, use the building icon (**Fill
+from a terminal**) next to the address to pick a saved terminal. Your most-used terminals come
+first. Picking one fills in its address; on an order's pickup and delivery it also fills in the
+business name, contact and phone.
+
 
 ---
 
 ## The terminal profile
 
+Open a terminal to see its details, with **Edit** and a delete button (each shown only to roles
+allowed to change or delete terminals). Below are two tabs:
+
 <Tabs>
   <Tab title="Orders">
-    Every shipment that has picked up from or delivered to this terminal.
+    Shipments are not listed here yet; the tab shows **No linked shipments yet**.
   </Tab>
   <Tab title="Contacts">
-    All the people at this terminal, with one marked **Primary**.
+    The people at this terminal. **Add Contact** saves a **Name**, **Title** (for example, Gate
+    office), **Phone**, **Email** and **Notes**, and can mark them as the **Primary contact**.
   </Tab>
 </Tabs>
 
@@ -53,8 +72,9 @@ the islands you serve and the ocean freight price for each. That is separate fro
 
 ## Importing terminals
 
-**Import terminals from SuperDispatch** is in the menu next to **Add Terminal**. Bulk file import is
-under **Settings → Lead Management → Import data**.
+**Import terminals from SuperDispatch** is in the gear menu next to **Add Terminal**; it needs
+Super Dispatch connected in **Settings → Integrations**. Bulk file import is under **Settings →
+Lead Management → Import data**.
 
 ---
 

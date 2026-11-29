@@ -3,7 +3,8 @@ title: "Step 2 — Profile and phone numbers"
 description: "Set up your own account so you can call and text customers."
 ---
 
-Every user does this for themselves. Until it is done you cannot message anyone.
+Every user does this for themselves. Until it is done, conversations assigned to you have no
+number or address to send from.
 
 ---
 
@@ -11,17 +12,26 @@ Every user does this for themselves. Until it is done you cannot message anyone.
 
 <Steps>
   <Step title="Open Settings → Profile">
-    Check your name, display name and email under **User Info**. Your **display name** is what
-    customers see on messages.
+    Check your email, full name and display name under **User Info**, and change them with **Edit
+    Profile**. You can also add a profile picture there (JPG, PNG or WebP, up to 5 MB); it shows in
+    the top bar too.
   </Step>
   <Step title="Add your contact channels">
     Under **User Contacts**, click **Add user contact** and add one entry per channel:
 
-    - **Channel** — **Call/SMS (same number)**, Call, SMS, WhatsApp or Email
-    - **Provider** — Twilio, RingCentral, Telnyx, Vonage, Quo, OpenPhone, Zoom Phone, SendGrid, Mailgun,
-      Gmail
+    - **Channel** — **Call/SMS (same number)**, SMS, Call, WhatsApp or Email
+    - **Provider** — the choices depend on the channel:
+      - Call, SMS or Call/SMS: Twilio, RingCentral, Telnyx, Vonage, Quo, Zoom Phone or Dialpad
+        (for Dialpad you pick one of your company's Dialpad numbers)
+      - WhatsApp: Twilio
+      - Email: Mailgun, SendGrid or Gmail (Gmail only when it is available for your company)
     - **Contact** — the number or address
+    - **Status** — Active or Disabled
     - **Is Default?** — tick it for your main line on that channel
+
+    <Frame caption="1 Channel · 2 Provider · 3 Is Default?">
+      <img src="/images/help/step2-add-contact.png" alt="The Add new user contact window shown empty: Channel, Provider (greyed until a channel is picked), Contact with its phone placeholder, Status, the Is Default? checkbox, and Cancel and Apply." />
+    </Frame>
 
     <Tip>
       A single number used for both **calls and texts** needs a Call contact *and* an SMS contact.
@@ -30,13 +40,17 @@ Every user does this for themselves. Until it is done you cannot message anyone.
   </Step>
   <Step title="Register RingCentral numbers">
     If your provider is RingCentral, click **Register** next to the number and complete the popup.
-    Without it, calls and texts through RingCentral will fail.
+    Without it, calls and texts through RingCentral will fail. Until it is done, the top bar shows a
+    **Register your number** button too.
 
-    ![The Register button next to a RingCentral number](/images/steps/rc-register.png)
+    <Frame caption="1 Register">
+      <img src="/images/help/step2-rc-register.png" alt="The User Contacts table with a RingCentral Call row and a RingCentral SMS row for (312) 555-0148, each still showing its Register button, and a SendGrid Email row between them." />
+    </Frame>
   </Step>
   <Step title="Enable two-step authentication">
-    **Two Step authentication → Add authentication method**. Optional unless your company requires
-    it — but recommended. **Login Sessions** below it lists where you are signed in.
+    **Two Step authentication → Add authentication method** (Google Authenticator or Telegram).
+    Optional unless your company requires it — but recommended. **Login Sessions** lists where you
+    are signed in.
   </Step>
 </Steps>
 
@@ -59,8 +73,10 @@ Full page: [Profile](/settings/profile)
 
 ## Check it worked
 
-Open any conversation in the [Inbox](/using/inbox) and look at the composer. If you see
-**"No SMS / email sender available"**, a default contact is still missing.
+Open a conversation assigned to you in the [Inbox](/using/inbox) and look at the channel picker
+next to the message box. If it says **No sender** (and opening it shows **No SMS / email sender
+available**), you still need an active default SMS or email contact. Brokers also see a reminder in
+the top bar until they have both a default Call and a default SMS contact.
 
 ---
 

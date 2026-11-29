@@ -6,14 +6,33 @@ description: "Everything to configure before you go live, in the order that work
 Work top to bottom. Each item links to the page that explains it.
 
 <Info>
-  The CRM has its own checklist: **Get started** at the top of the sidebar (also the chip by the
-  bell). It walks through seven steps in this order: **Business profile**, **Phone and SMS**,
-  **Email**, **Payments**, **Lead sources**, **Team and lead distribution**, and the optional
-  **Try it: your first lead**, which sends you a test lead through your own quote form. Each step
-  shows **Required** or **Optional** and **To do**, **Needs attention** or **Ready**; the sidebar
-  badge counts the steps left. An admin can switch **Show in the sidebar** off for the
-  whole company once setup is done. The list below goes further than that checklist.
+  The CRM has its own checklist: **Get started** at the top of the sidebar (on a phone, the **Get
+  started** chip in the profile drawer), also listed under **Settings → Account Settings**. It
+  walks through these steps in this order:
+
+  1. **Business profile** — address, website and logo
+  2. **Phone and SMS** — required
+  3. **Email** — required
+  4. **Payments** — required
+  5. **Lead sources**
+  6. **Team and lead distribution**
+  7. **Try it: your first lead** — optional: you fill in your own quote form as a customer would,
+     once the required steps are done
+
+  A step that is not done shows **Required** (Phone and SMS, Email, Payments) or **To do**; a done
+  step shows **Ready**, and the team step shows **Needs attention** when a broker or dispatcher is
+  missing a default call or SMS number. Every status is read from your live setup, so connecting
+  a provider turns its step green by itself. The sidebar badge counts the first six steps that are
+  not ready yet; the test lead never counts.
+
+  **Get started** shows in the sidebar on its own during a new company's first 30 days while steps
+  are left. An admin can switch **Show in the sidebar** on or off for the whole company, and that
+  choice wins. The list below goes further than that checklist.
 </Info>
+
+<Frame caption="1 Show in the sidebar · 2 Required · 3 Needs attention">
+  <img src="/images/help/setup-checklist-get-started.png" alt="The Get started step list under the Show in the sidebar switch: Business profile To do, Phone and SMS Ready, Email (selected) and Payments Required, Lead sources Ready, Team and lead distribution Needs attention, and the optional Try it: your first lead Ready." />
+</Frame>
 
 ---
 
@@ -27,18 +46,20 @@ Work top to bottom. Each item links to the page that explains it.
     → [Business](/settings/business)
   </Step>
   <Step title="Public and legal info">
-    **Business details**: legal name, website, privacy policy, support phone and email, MC and DOT
-    numbers, and the **descriptor on customer statements**.
+    **Business details**: website (**URL**), **Address** and **Privacy Policy URL**, then under
+    **Public details** the business name, support address, phone and email, **M.C number**, **US
+    DOT number** and the **Descriptor on customer statements**.
   </Step>
   <Step title="Branding">
-    Logo, icon, brand colour and accent colour. They appear on every document and email.
+    **Branding**: **Logo**, **Icon**, **Brand color** and **Accent color**. They appear on quotes,
+    emails, contracts and your booking page.
   </Step>
   <Step title="Terms & Conditions">
-    The shipper and carrier agreement templates.
+    **Terms & Conditions**: the shipper and carrier agreement templates.
   </Step>
   <Step title="Hawaii shipping (if you ship to Hawaii)">
-    **Settings → Business → Hawaii shipping**: switch it on, untick islands you do not serve and
-    check the ocean freight price per vehicle.
+    **Settings → Business → Hawaii shipping**: switch it on, untick any island port you do not ship
+    through and check the ocean freight price per vehicle (the starting prices are estimates).
 
     → [Business](/settings/business)
   </Step>
@@ -50,7 +71,9 @@ Work top to bottom. Each item links to the page that explains it.
 
 <Steps>
   <Step title="Phone and SMS">
-    Connect at least one of Twilio, RingCentral, Telnyx, Vonage, Quo, Zoom Phone or Dialpad.
+    Connect at least one of Twilio, Vonage, Telnyx, RingCentral, Quo, Zoom Phone or Dialpad.
+    RingCentral is always on: each agent adds and registers their RingCentral number in their
+    profile.
 
     → [Integrations](/settings/integrations)
   </Step>
@@ -73,7 +96,9 @@ Work top to bottom. Each item links to the page that explains it.
     → [Carriers and Loadboards](/settings/carriers-and-loadboards)
   </Step>
   <Step title="Payments">
-    Connect a processor and pick your default.
+    **Settings → Integrations → Payment Gateway**: connect Stripe, Square, RevitPay or
+    Authorize.Net (Zelle details can be added there too) and pick your default for card payments.
+    Until a card gateway is connected, booking links cannot take a card payment.
 
     → [Payment gateways](/settings/integrations)
   </Step>
@@ -85,15 +110,16 @@ Work top to bottom. Each item links to the page that explains it.
 
 <Steps>
   <Step title="Create your lead sources">
-    One per website or provider, each with its **lead cost model** (a fixed price per lead or a
+    One per website or provider, each with its **Lead cost model** (a price per lead, or a
     percentage of collected payments) so your ROI numbers work. **Add lead provider** creates the
-    source and emails the provider its instructions in one step.
+    source and drafts an email to the provider with its instructions, which you can edit and send
+    (or skip for now).
 
     → [Lead sources](/settings/lead-sources)
   </Step>
   <Step title="Moving from another CRM?">
-    Set the **Next lead number** so numbering carries on from your old system, and bring in old
-    leads, customers and terminals with **Import data**.
+    On the **Configurations** tab, set the **Next lead number** so numbering carries on from your
+    old system, and bring in old records with **Import data**.
 
     → [Lead management](/settings/lead-management)
   </Step>
@@ -122,7 +148,9 @@ Work top to bottom. Each item links to the page that explains it.
     → [Team and security](/settings/team-and-security)
   </Step>
   <Step title="Add your users">
-    Role, team, payout and contacts, in one flow.
+    **Settings → Team and security → People → Add user**: account and role first, then, for brokers
+    and dispatchers, **Phone and SMS** and **Leads and pay**. A broker needs a phone number to be
+    created.
 
     → [Team and security](/settings/team-and-security)
   </Step>
@@ -132,12 +160,19 @@ Work top to bottom. Each item links to the page that explains it.
     → [Profile](/settings/profile)
   </Step>
   <Step title="Set lead distribution">
-    Quotas per agent per day, shift hours, and an **after-hours fallback**.
+    **Settings → Lead Management → Lead distribution**. New leads go to whoever is furthest behind
+    their share over the last 7 days. For each person, check **Takes leads**, their **Share of
+    leads**, **Working hours** and **Most leads per day**. Then pick what happens under **When
+    nobody is working**, and decide whether returning customers go back to the person who helped
+    them before.
 
     → [Lead distribution](/settings/lead-distribution)
   </Step>
   <Step title="Decide on two-factor">
-    Require it organization-wide, or per user.
+    Require it for the whole company on the **Two-step verification** tab, or for one person when
+    you add or edit them.
+
+    → [Team and security](/settings/team-and-security)
   </Step>
 </Steps>
 
@@ -152,7 +187,8 @@ Work top to bottom. Each item links to the page that explains it.
     → [Templates](/settings/templates)
   </Step>
   <Step title="Write three versions of each message you send often">
-    So repeat customers do not get identical texts.
+    Put them in the same step: BeRocker picks one of them at random each time, so repeat customers
+    do not get identical texts.
   </Step>
   <Step title="Build your follow-up sequence">
     First step within the hour; spread the rest; give it an end. Consider the shipping date
@@ -172,7 +208,8 @@ Work top to bottom. Each item links to the page that explains it.
     → [Booking page](/settings/booking-page)
   </Step>
   <Step title="Check messaging health settings">
-    Quiet hours, the per-minute pace and the opt-out line.
+    **Settings → Templates → Health**: **Quiet hours**, **Texts per number per minute** and the
+    **Opt-out line**.
 
     → [Messaging health](/settings/messaging-health)
   </Step>
@@ -201,13 +238,13 @@ Work top to bottom. Each item links to the page that explains it.
 
 | Check | Where |
 | --- | --- |
-| Every agent has a **default SMS** and **default email** contact | [Team and security → User contacts](/settings/team-and-security) |
+| Every broker and dispatcher has a **default Call** and **default SMS** contact (and a default email) | [Team and security → User contacts](/settings/team-and-security) |
 | Time zone is right | [Business](/settings/business) |
 | At least one email and one phone provider is **Active** | [Integrations](/settings/integrations) |
 | Every lead source has a lead cost set | [Lead sources](/settings/lead-sources) |
-| Somebody is named as after-hours fallback | [Lead distribution](/settings/lead-distribution) |
+| At least one person **Takes leads**, and **When nobody is working** is set the way you want | [Lead distribution](/settings/lead-distribution) |
 | Quote templates read like a person wrote them | [Templates](/settings/templates) |
-| A test lead makes it all the way to a quote | Send one to your own endpoint |
+| A test lead makes it all the way to a quote | **Get started → Try it: your first lead**, or send one to your own endpoint |
 
 ---
 

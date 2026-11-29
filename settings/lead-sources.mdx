@@ -10,16 +10,16 @@ leads and cost correctly.
 Lead sources live on the **Lead sources** tab of **Settings → Lead Management**. The other tabs on
 that screen are described in [Lead management](/settings/lead-management).
 
-<Frame>
-  <img src="/images/settings/lead-sources.png" alt="The Lead sources table with the endpoint URL copy buttons" />
+<Frame caption="1 Add lead provider · 2 Leads · 3 Provider contact">
+  <img src="/images/help/lead-sources-table.png" alt="The Lead Source table with two demo sources, Northstar Leads ($15.00 per lead, no leads yet, contact Alex Morgan) and Social Media ($9.00 per lead, 15 leads), their Lead save URL links, Active status and actions, under the Add lead provider and Add new source buttons." />
 </Frame>
 
 ---
 
 ## The lead sources list
 
-The table lists **Id**, **Name**, **Plan name**, **Cost**, **Leads**, **Provider contact**,
-**Description**, **Urls**, **Status** and **Actions**.
+The **Lead Source** table lists **Id**, **Name**, **Plan name**, **Cost**, **Leads**,
+**Provider contact**, **Description**, **URLs**, **Status** and **Actions**.
 
 - **Cost** shows either a price *per lead* or a percentage *of collected payments*, depending on
   the source's lead cost model.
@@ -27,7 +27,7 @@ The table lists **Id**, **Name**, **Plan name**, **Cost**, **Leads**, **Provider
   or *No leads yet*.
 - **Provider contact** shows the contact's name and email, and either *Instructions sent* with a
   date or *Instructions not sent yet*.
-- **Urls** holds the **Lead save URL** with a copy icon. That URL is what receives leads.
+- **URLs** holds the **Lead save URL** with a copy icon. That URL is what receives leads.
 - **Actions** has an envelope button (email the API link and instructions to the provider), an
   edit button and a delete button. You see only the buttons your role allows.
 
@@ -37,7 +37,7 @@ The table lists **Id**, **Name**, **Plan name**, **Cost**, **Leads**, **Provider
 
 Use **Add lead provider** when a paid provider will send you leads. It creates the source and
 emails the provider its API link and instructions in one go. Only people whose role can add lead
-sources see this button.
+sources see **Add lead provider** and **Add new source**.
 
 <Steps>
   <Step title="Click Add lead provider">
@@ -61,9 +61,9 @@ sources see this button.
     To change the wording, click **Edit email**, make your changes and click **Done editing**.
   </Step>
   <Step title="Send it">
-    Click **Send email**. The dialog shows **Instructions sent**: *The lead provider has your API
-    instructions.* A copy goes to your inbox and the provider's reply reaches you directly. Click
-    **Done**.
+    Click **Send email**. The dialog changes to **Instructions sent**: *The lead provider has your
+    API instructions*, with the **Lead save URL** to copy. A copy goes to your inbox and the
+    provider's reply reaches you directly. Click **Done**.
 
     If you do not want to send it yet, click **Skip for now**. The source stays created and you
     can send the instructions later.
@@ -101,17 +101,17 @@ Use **Add new source** for your own website or any source you connect yourself.
     | **Organization name** | No | The official DBA name for this source. When set, it is used in templates, SMS and email sent to leads from this source instead of the Business name. |
     | **Website** | No | When set, it takes priority over the Business website in templates for leads from this source. |
     | **Provider contact name**, **Provider contact email** | No | Where the API link and instructions are emailed from the envelope button. |
-    | **Logo (optional)** | No | **Upload Logo** (PNG). When set, it is used in templates sent to leads from this source; otherwise your Business branding logo is used. |
+    | **Logo (optional)** | No | **Upload Logo** (PNG), then crop it in **Adjust logo**. When set, it is used in templates sent to leads from this source; otherwise your Business branding logo is used. |
     | **Description** | No | Anything your team should know. |
   </Step>
   <Step title="Apply, then copy the endpoint URL">
-    Click **Apply**. Copy the **Lead save URL** from the **Urls** column and give it to the
+    Click **Apply**. Copy the **Lead save URL** from the **URLs** column and give it to the
     provider, or point your own website form at it.
   </Step>
 </Steps>
 
-<Frame>
-  <img src="/images/lead-source-copy.png" alt="Copying a lead source endpoint URL" />
+<Frame caption="1 Add new source · 2 Lead save URL (click the copy icon) · 3 Status">
+  <img src="/images/help/lead-source-api-copy-url.png" alt="The Lead Source table with two active sources, each with a Lead save URL copy icon in the URLs column, and the Add new source button at the top right." />
 </Frame>
 
 <Info>
@@ -135,8 +135,8 @@ saves the lead, waits for the automatic quote and hands the customer straight to
   fields as **Add new source**, plus **Status**. Click **Apply**.
 - **Delete:** click the delete button and confirm *Are you sure delete this source?*.
 
-Use **Inactive** while you are between contracts rather than deleting the source. Deleting loses
-the history behind your reports.
+Use **Inactive** while you are between contracts rather than deleting the source. Deleting removes
+the source for good.
 
 ---
 
@@ -165,9 +165,11 @@ The **Status** field appears when you edit a source.
 
 | Status | Effect |
 | --- | --- |
-| **Active** | Leads are accepted. |
-| **Inactive** | Paused. |
-| **Blocked** | Rejected. |
+| **Active** | Leads sent to the **Lead save URL** are accepted. |
+| **Inactive** | Leads sent to the **Lead save URL** are turned away. Use it to pause a source. |
+| **Blocked** | Leads sent to the **Lead save URL** are turned away. |
+
+Only active sources can be given [their own distribution team](/settings/lead-distribution#a-different-team-for-one-lead-source).
 
 ---
 

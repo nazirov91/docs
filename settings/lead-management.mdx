@@ -9,12 +9,13 @@ It has five tabs:
 | Tab | What it is for |
 | --- | --- |
 | **Lead sources** | The places leads come from and their endpoint URLs. See [Lead sources](/settings/lead-sources). |
-| **Lead distribution** | Who receives new leads, and how many. See [Lead distribution](/settings/lead-distribution). |
+| **Lead distribution** | Who gets each new lead, and why. See [Lead distribution](/settings/lead-distribution). |
 | **Logs** | What happened to each lead, step by step. |
 | **Configurations** | **Lead numbering** and **Delete a lead permanently**. |
 | **Import data** | Bring in leads, customers or terminals from a CSV file. |
 
-Each tab is shown only to people whose role allows it, so you may see fewer. The screen opens on
+Each tab is shown only to people whose role allows it, so you may see fewer. Administrators always
+see **Configurations**, because it holds **Delete a lead permanently**. The screen opens on
 **Lead sources**, or on **Lead distribution** if you cannot see lead sources.
 
 ---
@@ -31,10 +32,15 @@ The table has one row per lead: **Lead #**, **Customer**, **Source**, **Lead sta
 - Filter by **Category** and **Status**, or tick **Only with failures**.
 - Click a row or **View** to open the lead's lifecycle log.
 
+<Frame caption="1 Search by lead # or customer · 2 Only with failures · 3 Failures">
+  <img src="/images/help/lead-management-logs.png" alt="The Lead logs filter bar with the Search by lead # or customer box, Category and Status filters and the Only with failures checkbox, above the column headers Lead #, Customer, Source, Lead status, Events and Failures; the table has no rows." />
+</Frame>
+
 The lifecycle log shows the lead's customer, source, email, broker, phone, status and created
 date, and two tabs:
 
-- **History**: everything that has already happened. A drop-down filters it to **All**,
+- **History**: everything that has already happened, including the **Lead assigned** entry that
+  says why the lead went to its owner. A drop-down filters it to **All**,
   **Customer**, **Team**, **System** or **Webhook**. With **Webhook** selected you see every load
   board webhook delivery for the lead; deliveries that failed are listed first, and **Check failed
   webhooks** tries them again.
@@ -72,6 +78,10 @@ change the lead number see this section.
 
 **Administrators only.** The section carries an *Admins only* tag, and no other role can see or
 use it.
+
+<Frame caption="1 Admins only · 2 Deletions left today · 3 Review & delete">
+  <img src="/images/help/lead-management-delete-lead.png" alt="The Delete a lead permanently section with the Admins only tag, its warning text, Deletions left today: 5 of 5, an empty Lead number field and the greyed Review & delete button." />
+</Frame>
 
 It removes the lead and everything related to it: vehicles, messages and calls, payments, load
 board posts and carrier offers, contracts, comments and history. **This cannot be undone.**
@@ -112,8 +122,9 @@ You can import only the kinds of data your role allows.
 ### Step 1: Upload file
 
 1. Under **What do you want to import?** choose **Leads**, **Customers** or **Terminals**.
-2. For leads, choose the **Lead source**. Imported leads are attributed to this source and follow
-   its lead distribution rules.
+2. For leads, choose the **Lead source** (required). Imported leads are attributed to this source
+   and are shared out by [lead distribution](/settings/lead-distribution) like any lead from that
+   source.
 3. Under **CSV file**, click **Choose file**. CSV only, up to 10 MB and 5000 rows. The first row
    must contain column headers.
 4. Click **Continue**.

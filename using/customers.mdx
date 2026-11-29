@@ -17,35 +17,49 @@ hover the Directories icon to pick **Customers**.
 
 ## The list
 
-The stats strip counts your book: **Total customers**, **Active customers**, **New this month**
-and **Linked orders**, plus your **Most active** customers.
+The stats strip counts your book: **Total customers** (split into business and individual),
+**Active customers** (the share with orders), **New this month**, **Linked orders** (with the
+average per customer), plus your **Most active** customers.
 
-The table shows **Name**, **Company**, **Type**, **Phone**, **Email**, **Location**, **Orders** and
-**Added**; **Manage columns** chooses which are shown. The **Search customers** box finds one by
-name, and **Add Customer** creates one by hand.
+The table can show **Name**, **Company**, **Type**, **Email**, **Phone**, **Location**, **Orders**
+and **Added**. The **Search customers** box matches a name, company, email or phone, including the
+phones, emails and names of a customer's saved contacts. **Add Customer** creates one by hand.
+
+The gear button next to **Add Customer** holds **Manage columns**, plus **Customer consolidation**
+and the two import options described below (each shown only to roles allowed to use it).
+
+<Frame caption="1 Add Customer · 2 Customer consolidation · 3 Import customers from orders">
+  <img src="/images/help/customers-gear-menu.png" alt="The right end of the Customers header card with the Add Customer button and the gear popover open: Manage columns (Name, Email, Phone, Location and Orders ticked; Company, Type and Added unticked), Customer consolidation, Import customers from orders and Import customers from SuperDispatch." />
+</Frame>
 
 ---
 
-## Individual vs business
+## Adding a customer
 
-A customer is either an **individual** (first and last name) or a **business** (company name). A
-business can hold several contacts (dispatcher, accounts payable, the person who actually answers
-the phone), with one of them marked **Primary**.
+**Add Customer** asks for a **Type** (**Business** or **Individual**), then **First name**, **Last
+name**, **Company**, **Email**, **Phone**, an address, and internal **Notes**.
+
+A customer needs either a company name or a first and last name, and either an email or a phone
+number.
 
 ---
 
 ## The customer profile
 
-Open a customer to see their name, type, email, phone and location, with **Edit** and a delete
-button (each shown only to roles allowed to change or delete customers). Four tabs sit below:
+Open a customer to see their name, type, email, phone and location, and any notes saved on the
+record. The buttons at the top are **New Quote / Order**, **Edit** and a delete button, each shown
+only to roles allowed to use it. Four tabs sit below:
 
 <Tabs>
   <Tab title="Orders">
     Every shipment for this customer, with **Order**, **Status**, **Route** and **Date**. Click
-    one to open its conversation (orders without a conversation cannot be opened from here).
+    one to open its conversation in the Inbox (orders without a conversation cannot be opened from
+    here).
   </Tab>
   <Tab title="Contacts">
-    All the people at this customer. Add as many as you need and mark one as **Primary**.
+    The other people at this customer. **Add Contact** saves a **Name**, **Title**, **Phone**,
+    **Email** and **Notes**; one contact is tagged **Primary**. Edit or remove a contact with the
+    buttons on its row.
   </Tab>
   <Tab title="Notes">
     Free-text notes your team can see: payment habits, preferred pickup windows, anything that
@@ -53,9 +67,10 @@ button (each shown only to roles allowed to change or delete customers). Four ta
   </Tab>
   <Tab title="Payments">
     Securely saved cards for this customer, with **Active** on the one in use. Roles that can
-    manage cards can add or remove one here.
+    manage cards see **Add / manage cards**, where they can add a card or remove one.
   </Tab>
 </Tabs>
+
 
 ---
 
@@ -74,16 +89,24 @@ the **Orders** tab also offers **Create the first quote**. You need permission t
 ## Merging duplicates
 
 The same person will eventually come in twice: once from your website and once from a provider.
-**Customer consolidation**, in the menu next to **Add Customer**, finds groups of likely
-duplicates (search them by name, email or phone), shows which record is recommended to keep, and
-merges each group into it, one at a time or every group at once. Each merge can be undone
-afterwards, and the orders from both come along.
+**Customer consolidation**, in the gear menu, scans for groups of likely duplicates (same name,
+email, phone or company). You can search the groups by name, email or phone.
+
+1. Each group shows which record is **Recommended** to keep. Pick a different one if you prefer,
+   and use **Review / edit final details** to fix what the kept record will say.
+2. **Consolidate** merges one group; **Consolidate all** merges every group shown, each into its
+   recommended record.
+3. The orders from every record come along. Recent merges are listed in the window and each one can
+   be undone.
+
+The kept record needs a company name or a first and last name, and an email or a phone number,
+before it can be merged.
 
 ---
 
 ## Importing customers
 
-The same menu offers **Import customers from orders** (create customer records from the shipments
+The gear menu offers **Import customers from orders** (create customer records from the shipments
 you already have) and **Import customers from SuperDispatch**. Bulk file import is under
 **Settings → Lead Management → Import data**, alongside lead and terminal import.
 

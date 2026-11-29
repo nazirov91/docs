@@ -6,8 +6,8 @@ description: "Where your quoted price comes from: the carrier pricing engine, th
 **Settings → Pricing** decides what a customer is quoted. Three tabs:
 **Carrier pricing engine**, **Deposit price** and **Price tiers**.
 
-<Frame>
-  <img src="/images/settings/pricing.png" alt="The Carrier pricing engine tab with the Auto Price switch and engine choices" />
+<Frame caption="1 Auto Price · 2 Select auto price type · 3 Pricing source status">
+  <img src="/images/help/pricing-engine.png" alt="The Carrier pricing engine tab with the Auto Price is OFF notice, the Auto Price switch off, Select auto price type with BeRocker AI Price selected and Super Dispatch and Central Dispatch prices marked Not available, and the Pricing source status box showing Central Dispatch Market Intelligence not connected." />
 </Frame>
 
 ---
@@ -15,8 +15,9 @@ description: "Where your quoted price comes from: the carrier pricing engine, th
 ## Carrier pricing engine
 
 > Configure your preferred pricing engine for generating quotes. BeRocker AI is always available as
-> the default option. To use Super Dispatch or Central Dispatch pricing, you'll need to provide your
-> API credentials.
+> the default option. Super Dispatch pricing needs your Pricing Insights key. Central Dispatch pricing
+> needs your Central Dispatch connection plus the Market Intelligence add-on on your Central Dispatch
+> account.
 
 ### Auto Price
 
@@ -25,10 +26,15 @@ description: "Where your quoted price comes from: the carrier pricing engine, th
 
 The page tells you plainly which mode you are in:
 
-- **Auto Price is ON**: new leads are priced and quoted automatically.
+- **Auto Price is ON**: every new lead is priced automatically with the selected engine and the
+  quote is sent to the customer by SMS and email, with no review first.
 - **Auto Price is OFF**: new leads are not priced or quoted automatically, and your team quotes them
   by hand. The engine is still used for the price estimates shown when you add a vehicle or a
   shipment yourself.
+
+Turning **Auto Price** on and clicking **Save** asks you to confirm in **Turn on automatic
+quoting?**, because nobody reviews the price before it goes out. Leads already in the system are
+not affected. Click **Turn on automatic quoting** to go ahead.
 
 ### Choosing an engine
 
@@ -38,10 +44,22 @@ drives the manual add-vehicle / add-shipment estimates):
 | Engine | Notes |
 | --- | --- |
 | **BeRocker AI Price** | Always available. The default. |
-| **Super Dispatch Recommended Price** | Needs Super Dispatch connected, otherwise it shows **Not available**. |
-| **Central Dispatch Price** | Needs Central Dispatch connected. |
+| **Super Dispatch Recommended Price** | Needs Super Dispatch connected with a working Pricing Insights key. |
+| **Central Dispatch Price** | Needs Central Dispatch connected and the Market Intelligence add-on active on your Central Dispatch account. |
 
-Connect them in [Integrations](/settings/integrations).
+An engine that cannot price for you is greyed out with a tag saying why: **Not available**,
+**Not connected**, **Key not accepted** (Super Dispatch), **Add-on not active** (Central Dispatch)
+or **Reconnect needed**. If the engine Auto Price is saved on stops working, a red alert says so:
+new leads get a price issue instead of a quote until you fix it or pick another engine.
+
+### Pricing source status
+
+This box runs a real test against **Central Dispatch Market Intelligence** and **Super Dispatch
+Pricing Insights** and tags each one **Working**, **Not connected**, **Key not accepted**,
+**Add-on not active**, **Reconnect needed** or **Could not check**, with when it was last checked.
+Click **Check again** to test now. When Central Dispatch is not working yet, a short checklist shows
+what is left: connect Central Dispatch, have Central Dispatch turn on the Market Intelligence add-on
+(there is no key to enter), then press **Check again**.
 
 ### Correction factor
 
@@ -50,8 +68,9 @@ Under **Lead Auto Price**, the **Correction factor** (%):
 > Percentage applied to the recommended price. 100% uses it as-is; lower reduces the quote, higher
 > increases it.
 
-At 100% nothing changes. Set anything else and the app spells out the effect with a worked example of a recommended price and the quote it becomes. Click
-**Save** (shown only to roles that can set the auto price).
+At 100% nothing changes. Set anything else and the app spells out the effect with a worked
+example: what a $1,000 recommendation is quoted at. Click **Save** (shown only to roles that can set
+the auto price; it stays greyed out until you change something).
 
 <Tip>
   Change the correction factor in small steps and watch your booking rate on the
@@ -70,8 +89,8 @@ multiplier**.
 This setting is saved independently of Auto Price.
 
 <Info>
-  The bottom of this tab also shows the **Load boards** cards, so you can connect Super Dispatch or
-  Central Dispatch without leaving the page if their price is showing as **Not available**.
+  The bottom of this tab also shows the **Load boards** cards (**Integrate** for Central Dispatch,
+  **Configure** for Super Dispatch), so you can connect them without leaving the page.
 </Info>
 
 ---

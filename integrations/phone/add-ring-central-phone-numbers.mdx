@@ -29,7 +29,7 @@ providers in one important way.
 
     - **Channel** — **Call/SMS (same number)**, which saves one Call and one SMS contact in one go
     - **Provider** — RingCentral
-    - **Contact** — your RingCentral number
+    - **Contact** — your RingCentral number (10 digits, US format)
     - **Status** — Active
     - **Is Default?** — tick it if this is your main line
 
@@ -37,20 +37,42 @@ providers in one important way.
     **+ Add user contact** again with **Channel = Call** and the other number.
   </Step>
   <Step title="Click Register">
-    A **Register** button appears next to a RingCentral contact. Click it — a popup opens for you to
-    authorise the number on the RingCentral side.
+    A **Register** button appears next to every RingCentral contact that is not registered yet.
+    Click it. A new window opens on RingCentral's own sign-in page: sign in with the RingCentral
+    login that owns this number and allow access.
 
-    ![The Register button next to a RingCentral number](/images/steps/rc-register.png)
+    <Frame caption="1 Register · 2 Provider">
+      <img src="/images/help/ringcentral-register.png" alt="The User Contacts table with a RingCentral Call contact and a RingCentral SMS contact on (312) 555-0148, each with a small Register button, and a SendGrid Email contact, all Active." />
+    </Frame>
+
+    When you come back, BeRocker reads the phone numbers on that RingCentral login and registers
+    the matching contacts: numbers RingCentral allows as a caller ID are registered for **Call**,
+    numbers allowed to send texts are registered for **SMS**. Each matching contact's **Status** is
+    also updated from RingCentral (Active when RingCentral reports the number as normal, otherwise
+    Disabled).
   </Step>
   <Step title="Check it took">
-    The contact should no longer prompt you to register.
+    The **Register** button disappears from the contact. If it is still there, the number you typed
+    in BeRocker is not on the RingCentral login you signed in with, or that number is not enabled
+    for calling or texting in RingCentral.
   </Step>
 </Steps>
 
+<Info>
+  Until every RingCentral number of yours is registered, BeRocker shows a **Register your number**
+  warning in the top bar on every page. Click it and choose **Register** to start the same sign-in,
+  or **Later** to close the popup. The warning stays until the number is registered.
+
+  <Frame caption="1 Register your number">
+    <img src="/images/help/ringcentral-header-pill.png" alt="The top bar on the Profile page with the yellow Register your number warning pill." />
+  </Frame>
+</Info>
+
 <Warning>
   **If you skip Register, outbound calls and texts through RingCentral will fail.** This is the
-  single most common RingCentral support ticket. Every agent has to do it for their own number —
-  an admin cannot do it for them.
+  single most common RingCentral support ticket. Every agent has to do it for their own number:
+  registration always applies to the person who is signed in to BeRocker, so an admin cannot do it
+  for them.
 </Warning>
 
 ---
@@ -69,7 +91,9 @@ providers in one important way.
 
 ## If it stops working
 
-RingCentral authorisation can lapse. If calls or texts start failing for one agent:
+RingCentral authorisation can lapse. When it does, the **Register** button comes back next to the
+number and the **Register your number** warning reappears in the top bar. If calls or texts start
+failing for one agent:
 
 <Steps>
   <Step title="Check the number is still there">
@@ -78,8 +102,8 @@ RingCentral authorisation can lapse. If calls or texts start failing for one age
   <Step title="Register it again">
     Click **Register** and complete the popup.
   </Step>
-  <Step title="If the popup is blocked">
-    Allow popups for `app.berocker.com` and try again.
+  <Step title="If the window does not open">
+    Your browser blocked the popup. Allow popups for the BeRocker site and click **Register** again.
   </Step>
 </Steps>
 

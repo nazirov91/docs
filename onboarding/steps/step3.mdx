@@ -14,37 +14,73 @@ role you pick on the first screen:
 
 <Steps>
   <Step title="Account — name, email, role and team">
-    Email, name, role, team and the rest of the account details.
+    Email, name, password, role and team (the team is optional). You can also require two-step
+    verification for this person here.
   </Step>
   <Step title="Phone and SMS — how they reach customers">
-    For roles that talk to customers (a broker, for example): the numbers and email addresses this
-    agent will work from. Required for a broker — they cannot work without a phone number.
+    For brokers and dispatchers: the numbers and email addresses this person will work from.
+    Required for a broker ("Brokers need a call and SMS number to work leads"); optional for a
+    dispatcher.
   </Step>
   <Step title="Leads and pay — lead distribution and commission">
-    For those same roles: whether they receive leads, how many per day, and their commission.
+    For brokers and dispatchers: **Receives new leads**, **Most leads per day** (leave it empty for
+    no limit), the **Working hours time zone**, and their commission.
   </Step>
   <Step title="Pay — optional salary and commission">
-    For roles that do not talk to customers, this replaces the two steps above.
+    For every other role, this replaces the two steps above.
   </Step>
 </Steps>
 
 The **People** tab then shows each person with whether they are **Ready to work** and whether they
-**Receive leads**. The other tabs are **Teams**, **Two-step verification**, **Sign-in history** and
-**User contacts**.
+**Receives leads**. Depending on your permissions, the other tabs are **Teams**, **Roles**,
+**Two-step verification**, **Sign-in history**, **MCP** and **User contacts**.
+
+<Frame caption="1 Account · 2 Pay · 3 Ready to work?">
+  <img src="/images/help/step3-add-user-steps.png" alt="Step 1 of the Add a user wizard shown empty: the step list with Account (current) and Pay (optional salary and commission), the Account form with Full name, Work email, Role, Teams (Main), Display name, Password and the two-step checkbox, and the Ready to work? panel saying 1 item left before they can sign in." />
+</Frame>
 
 Full page: [Team and security](/settings/team-and-security)
 
 ---
 
-## Then set the rota properly
+## Then check lead distribution
 
-**Settings → Lead Management → Lead distribution**:
+**Settings → Lead Management → Lead distribution** decides who gets each new lead, with one rule:
+each lead goes to whoever is furthest behind their share over the last 7 days, and if two people
+are level, to the one who has waited longest. The **Next lead goes to** card shows who is next and
+why.
 
-- Quotas per agent per day — **0** means no leads that day.
-- **Working hours** per day, or leave **Available 24 hours** on.
-- **Can exceed limit** for the agents you trust with overflow.
-- An **after-hours fallback** person, so a lead arriving at 2am is not left unassigned.
-- Filter by **lead source** if different providers should go to different people.
+Under **Who takes leads**, each person has a card. Use **Add a person** to put someone on the list
+(they start switched on, with an equal share, any time, every day and no daily limit). Then, per
+person:
+
+- **Takes leads** — the switch that puts them in or out of the turns.
+- **Share of leads** — **Equal with everyone else**, or **A set share** as a percentage.
+- **Working hours** — their working days and **From** / **To** times (or the **Same hours every
+  working day**), plus their **Time zone**.
+- **Most leads per day** — once they reach it, the others get the leads first. If everyone working
+  has reached theirs, they keep taking turns, so a lead never waits.
+- **Take a break** — **1 hour**, **Rest of today**, or until a **Back on** date. The break ends by
+  itself.
+
+Below the people:
+
+- **When nobody is working** — for leads that arrive at night or on a day off: **Keep taking turns
+  between everyone who takes leads** (Recommended), **Give it to whoever starts work next**, or
+  **Always give it to one person**.
+- **Extras** — **Returning customers go back to the person who helped them before** (matched by
+  phone or email), and **Also email every new lead to** for anyone who should get a copy of every
+  new-lead email.
+- **A different team for one lead source** — if one provider's leads should go only to certain
+  people. A source whose team is all switched off falls back to the company-wide list.
+
+<Frame caption="1 Share of leads · 2 Most leads per day · 3 Take a break">
+  <img src="/images/help/step3-person-editor.png" alt="Grace Thompson's editor: Share of leads set to Equal with everyone else (56% today), Working hours with Same hours every working day on, all seven days and Any time, every day ticked, an empty Most leads per day box (No limit), the New York time zone, and Take a break with 1 hour, Rest of today and Until a date." />
+</Frame>
+
+<Frame caption="1 Recommended · 2 Always give it to one person">
+  <img src="/images/help/step3-when-nobody.png" alt="The When nobody is working card with Keep taking turns between everyone who takes leads selected and marked Recommended, and the other choices Give it to whoever starts work next and Always give it to one person." />
+</Frame>
 
 Full page: [Lead distribution](/settings/lead-distribution)
 
@@ -60,6 +96,11 @@ Full page: [Lead distribution](/settings/lead-distribution)
   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
   allowFullScreen
 ></iframe>
+
+<Info>
+  The lead distribution page changed in November 2026, so the video may show older screens. Where
+  they differ, follow the steps above.
+</Info>
 
 ---
 

@@ -48,14 +48,14 @@ Most support tickets are one of the things below. Try these first.
     1. Is the event actually **Automatic**? Open **Settings → Templates → Events** and look at the
        badge. Many events are **Manual** by design.
     2. Is at least one template for that event **Active**?
-    3. Is there a **Delay** set that has not elapsed yet?
+    3. Is there a **Send delay** set on the event that has not elapsed yet?
 
     → [Templates](/settings/templates)
   </Accordion>
 
   <Accordion title="A variable rendered as nothing">
-    The variable name does not match, or the lead has no value for that field. Copy the exact name
-    from the **Variables** tab.
+    The variable name does not match, or the lead has no value for that field. Insert variables from
+    the variable menus above the message in the template editor rather than typing them.
 
     → [Templates](/settings/templates)
   </Accordion>
@@ -96,15 +96,25 @@ Most support tickets are one of the things below. Try these first.
 
 <AccordionGroup>
   <Accordion title="A provider says they sent a lead and it is not here">
-    **Settings → Lead Management → Logs** records the raw incoming payload. If it is not there, it
-    never arrived. Check the provider is posting to the right endpoint URL.
+    Ask the provider what BeRocker answered. A request that was refused creates no lead, so nothing
+    shows in the CRM:
+
+    - `403` *Invalid credentials*: the URL's key is wrong, or the lead source's **Status** is
+      **Inactive** or **Blocked** (**Settings → Lead Management → Lead sources**).
+    - `422`: a field was rejected, and the answer names it. `first_name`, `phone` and one vehicle
+      are required.
+
+    Leads that were created are listed in **Settings → Lead Management → Logs**. Search there by
+    lead number to see how it arrived.
 
     → [Lead source API](/integrations/lead-source-api)
   </Accordion>
 
-  <Accordion title="Leads arrive but nobody is assigned">
-    Either every agent's quota for that day is 0, or the lead arrived outside everyone's shift hours
-    and there is no **after-hours fallback** set.
+  <Accordion title="Leads go to someone I did not expect">
+    Every lead is assigned to someone; none is left unassigned. In order: a returning customer goes
+    back to whoever handled them last, otherwise the lead goes to the person on shift who is furthest
+    behind their share. When nobody is on shift, your **When nobody is working** choice decides. Check
+    people's working hours and that choice.
 
     → [Lead distribution](/settings/lead-distribution)
   </Accordion>
@@ -119,7 +129,7 @@ Most support tickets are one of the things below. Try these first.
     → [Pricing](/settings/pricing)
   </Accordion>
 
-  <Accordion title="Every parsed email is Filtered out">
+  <Accordion title="Every parsed email shows filtered out">
     Your filter rules are stricter than reality. Open one of the rows on the **Activity** tab and
     read the actual email. The sender address is usually not what you assumed.
 
@@ -138,20 +148,24 @@ Most support tickets are one of the things below. Try these first.
     → [Carriers and Loadboards](/settings/carriers-and-loadboards)
   </Accordion>
 
-  <Accordion title="Central Dispatch will not connect">
-    The Central Dispatch API requires the **Premium** plan. The Core plan is not enough.
+  <Accordion title="Central Dispatch will not connect, or a feature is missing">
+    The Central Dispatch API requires the **Premium** plan. The Core plan is not enough. Once
+    connected, **Test Connection** on the CentralDispatch card shows which features your plan
+    includes (**Posting**, **Dispatching**, **Carrier rating**, **Offers**, **Market price add-on**).
+    If the card says **Needs reconnection**, click **Reconnect**.
 
     → [Central Dispatch](/integrations/loadboards/centraldispatch)
   </Accordion>
 
-  <Accordion title='Dispatch map says "Mapbox access token not configured"'>
-    The app has no Mapbox key, so it cannot draw the map. The dispatch queues still work.
-    [Contact support](/support/contact).
+  <Accordion title="Dispatch says the map needs a Mapbox key">
+    The message *The map needs a Mapbox key, which isn't set up yet. The tabs below work without it.*
+    means the map cannot be drawn. The dispatch tabs still work. [Contact support](/support/contact).
   </Accordion>
 
   <Accordion title="Loads show an estimated position, not live GPS">
-    Live GPS comes from Super Dispatch once a carrier is secured. Everything else is estimated from
-    the pickup and delivery dates. The map labels which is which.
+    Live GPS comes from Super Dispatch, for trucks whose driver shares their location. Everything
+    else is estimated from the pickup and delivery dates. Turn on **Live GPS** above the map to show
+    only trucks sharing a live location.
 
     → [Dispatch](/using/dispatch)
   </Accordion>
@@ -168,14 +182,17 @@ Most support tickets are one of the things below. Try these first.
 
 <AccordionGroup>
   <Accordion title="A payment link stopped working">
-    Authorize.Net links expire after **15 minutes** and can only be paid once. Stripe Checkout links
-    last 24 hours. Square and RevitPay links stay up until paid. Send a fresh link.
+    Stripe Checkout links last **24 hours**; after that, send a fresh link. Authorize.Net, Square and
+    RevitPay links stay open until they are paid or cancelled. An Authorize.Net payment page gives the
+    customer 15 minutes once it opens; if that runs out, they just open the same link again. A link
+    that was paid or cancelled says so when opened.
 
     → [Accounting](/using/accounting)
   </Accordion>
 
   <Accordion title="Customers do not recognise the charge on their statement">
-    Set the **descriptor on customer statements** in **Settings → Business → Business details**.
+    Set **Descriptor on customer statements** in **Settings → Business → Business details**, under
+    **Public details**.
     An unrecognisable descriptor is the most common cause of chargebacks.
 
     → [Business](/settings/business)
@@ -189,14 +206,17 @@ Most support tickets are one of the things below. Try these first.
 <AccordionGroup>
   <Accordion title="A menu item or button is missing for one user">
     It is their **role**, not a bug. Roles carry permissions, and permissions are what show or hide
-    screens. An admin can change the role, or **Request a new role** from Team and security.
+    screens. An admin can change their role, or create one with **New role** on the **Roles** tab of
+    **Settings → Team and security**.
 
     → [Team and security](/settings/team-and-security)
   </Accordion>
 
-  <Accordion title="My own notifications show up in Interactions">
-    Your notification SMS number or email is the same as a customer-facing contact. Use different
-    ones.
+  <Accordion title="I cannot save my notification number or email">
+    It is already one of your customer-facing contacts in **Profile → User Contacts**, and the page
+    says *This number is already used as a contact. Pick a different one or leave it empty.* (or the
+    same for an email). Use a different number or email, so your own notifications do not arrive as
+    messages in Interactions.
 
     → [Notifications](/settings/notifications)
   </Accordion>
@@ -207,8 +227,10 @@ Most support tickets are one of the things below. Try these first.
     → [Business](/settings/business)
   </Accordion>
 
-  <Accordion title="Billing says Past due">
-    Update the card on file before the grace window closes.
+  <Accordion title="Billing says a payment is overdue or an invoice is past due">
+    Open **Settings → Billing** and pay with a card, or add or update the card on file. Nothing is
+    locked while it is overdue, but reminders in the CRM can become more prominent the longer it
+    stays unpaid.
 
     → [Billing](/settings/billing)
   </Accordion>

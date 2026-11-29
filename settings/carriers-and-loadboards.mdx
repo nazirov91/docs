@@ -1,14 +1,14 @@
 ---
 title: "Carriers and Loadboards"
-description: "Auto-unposting, Super Dispatch order import, load board price updates, the minimum cargo coverage for carrier insurance, and the Super Dispatch sync list."
+description: "Auto-unposting, Super Dispatch order import, load board price updates, Central Dispatch offers, the minimum cargo coverage for carrier insurance, and the Super Dispatch sync list."
 ---
 
 **Settings → Carriers and Loadboards** governs how BeRocker and your load boards keep each other
 in step, and what insurance you require from carriers. Two tabs: **Settings** and **Super Dispatch
 sync**.
 
-<Frame>
-  <img src="/images/settings/carriers-and-loadboards.png" alt="The Carriers and Loadboards settings tab" />
+<Frame caption="1 Unpost from the other loadboard when dispatched · 2 Auto-import Super Dispatch orders · 3 Take Central Dispatch offers in the CRM">
+  <img src="/images/help/carriers-loadboards-settings.png" alt="The carriers and loadboards Settings tab with the Loadboards, Super Dispatch order import and Load board price updates sections; Unpost from the other loadboard when dispatched is on, and Auto-import Super Dispatch orders, both price-update switches and Take Central Dispatch offers in the CRM are off." />
 </Frame>
 
 Every switch on the Settings tab applies to your whole company. Each one is greyed out unless your
@@ -72,7 +72,8 @@ Orders that could not be imported are listed on the **Super Dispatch sync** tab.
   dispatch updates the CRM amount automatically.
 
 Both are **off by default**. When off, the CRM price is left unchanged and the incoming change is
-only noted on the timeline.
+only noted on the timeline. Flipping either switch asks you to confirm (**Turn on … price sync?** or
+**Turn off … price sync?**), because it applies to your whole company.
 
 <Info>
   Either way, the update is **always recorded on the lead's timeline**, showing the old price, the
@@ -84,6 +85,24 @@ only noted on the timeline.
   Leave these off if the CRM price is your source of truth for invoicing, and use the timeline entry
   to decide case by case. Turn them on if you routinely renegotiate on the board.
 </Tip>
+
+---
+
+## Take Central Dispatch offers in the CRM
+
+**Where:** **Settings tab → Load board price updates**, under the two price switches.
+
+When **Take Central Dispatch offers in the CRM** is on, loads you post or update on Central
+Dispatch let carriers send offers, and you answer them from the load's Offers panel.
+
+- Central Dispatch takes offers only on some marketplaces, and only when every vehicle has a VIN
+  and pickup and delivery have a street address. Those street addresses are then sent with the
+  listing.
+- A load that can't take offers, or one Central Dispatch refuses them on, is still posted without
+  offers, with a note on the lead.
+- Offer amounts are the carrier's balance after COD.
+
+It is off by default. When off, posts are sent exactly as before.
 
 ---
 

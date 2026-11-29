@@ -20,9 +20,9 @@ From the [Telnyx Portal](https://portal.telnyx.com/):
 | Value | Where it is |
 | --- | --- |
 | **API Key** | API Keys. Create one if you have none. |
-| **Public Key** | The account's public key — used to verify inbound webhooks. |
-| **Messaging Profile ID** | Messaging → Messaging Profiles, on the profile your numbers belong to. BeRocker can list these for you once the API Key is accepted. |
-| **Connection ID** | Voice → SIP Connections, on the connection you will call from. BeRocker can list these for you too. |
+| **Public Key** | Your account's public key, shown with your API keys in the Telnyx Portal. BeRocker requires it. |
+| **Messaging Profile ID** | Messaging → Messaging Profiles, on the profile your numbers belong to. Optional: BeRocker lists your profiles for you once the API Key is accepted. |
+| **Connection ID** | Voice → SIP Connections, on the connection you will call from. Optional: BeRocker lists these for you too. |
 
 <Warning>
   The API key is a credential for your whole Telnyx account. Paste it into BeRocker and nowhere else.
@@ -35,10 +35,15 @@ From the [Telnyx Portal](https://portal.telnyx.com/):
 <Steps>
   <Step title="Open Integrations">
     **Settings → Integrations** → **Communications** → **Telnyx → Configure**. The dialog is called
-    **Update Telnyx settings**.
+    **Update Telnyx settings** and has five fields: **API Key**, **Public Key**,
+    **Messaging Profile ID**, **Connection ID** and **Status**.
+
+    <Frame caption="1 API Key · 2 Public Key · 3 Messaging Profile ID">
+      <img src="/images/help/telnyx-dialog.png" alt="The empty Update Telnyx settings dialog before the first Apply, with API Key, Public Key, Messaging Profile ID (a plain text box), Connection ID and Status fields and Cancel and Apply buttons." />
+    </Frame>
   </Step>
   <Step title="Paste the API Key and Public Key, set Status to Active, click Apply">
-    **Messaging Profile ID** and **Connection ID** can be left empty at this point — or pasted in
+    **Messaging Profile ID** and **Connection ID** can be left empty at this point, or pasted in
     now if you already know them, in which case the next two steps are skipped.
   </Step>
   <Step title="Select the Messaging Profile ID and click Apply">
@@ -50,14 +55,19 @@ From the [Telnyx Portal](https://portal.telnyx.com/):
     **Connection ID** now becomes a dropdown (**Select Connection ID**) of your SIP connections.
     Pick the one you call from and click **Apply** a third time. BeRocker registers its webhooks on
     the account automatically.
+
+    <Info>
+      If your Telnyx account has no Messaging Profile or no SIP connection yet, BeRocker does not
+      show a dropdown for it. It creates one on your Telnyx account and uses it.
+    </Info>
   </Step>
   <Step title="Check the card">
     It should show **Status: Active** in green.
   </Step>
   <Step title="Point your number at it">
-    **Settings → Profile → User Contacts → Add user contact** → your Telnyx number with
+    **Settings → Profile → User Contacts → Add user contact** → your Telnyx number (10 digits) with
     **Provider = Telnyx**, **Channel = Call/SMS (same number)** (saves one Call and one SMS contact
-    in one go), **Status = Active**, and tick **Is Default?**.
+    in one go), **Status = Active**, and tick **Is Default?**. Click **Apply**.
 
     → [Profile](/settings/profile)
   </Step>
@@ -78,12 +88,12 @@ and they simply stop arriving.
 
 | Symptom | Check |
 | --- | --- |
-| Apply fails with "Could not setup Telnyx, please check your credentials." | A wrong or rotated API key, or the wrong Public Key. Regenerate the key in the Telnyx Portal and paste the new one. |
-| Status stays **Not connected** | The configuration was never saved — the last Apply was not completed. |
+| Apply fails with "Could not setup Telnyx, please check your credentials." | A wrong or rotated API key. Regenerate the key in the Telnyx Portal and paste the new one. |
+| Status stays **Not connected** | The configuration was never saved. A dropdown appeared and the next **Apply** was not clicked. |
+| Status shows **Disabled** | **Status** was set to Disabled in the dialog. Set it to Active and click **Apply**. |
 | Calls fail, texts work | The **Connection ID** is wrong, or the number is not on that connection. |
 | Texts fail, calls work | The **Messaging Profile ID** is wrong, or the number is not on that profile. |
 | Messages send but never arrive | 10DLC registration, then [Messaging health](/settings/messaging-health). |
-| Inbound messages never appear | The **Public Key** is wrong, so inbound webhooks fail verification. |
 
 ---
 

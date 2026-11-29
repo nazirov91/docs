@@ -23,15 +23,19 @@ system sender.
     dialog; click **Connect my Gmail**. Or connect your own mailbox from
     **Settings → Profile → Gmail connection → Connect Gmail**.
 
+    <Frame caption="1 Connect Gmail">
+      <img src="/images/help/gmail-profile-card.png" alt="The Gmail connection card on the Profile page, not yet connected, with the Connect Gmail button." />
+    </Frame>
+
     <Info>
       The Gmail card and the profile section only appear when Gmail is enabled for your
       organization. If you cannot see them, ask [support](/support/contact).
     </Info>
   </Step>
   <Step title="Sign in with Google">
-    Choose the account you want to send and receive from. A Gmail address can be connected by one
-    BeRocker user only — if it is already linked to a colleague you get
-    *"This Gmail address is already connected by another user."*
+    Choose the account you want to send and receive from. Each BeRocker user connects one mailbox,
+    and a Gmail address can be connected by one BeRocker user only. If it is already linked to a
+    colleague you get *"This Gmail address is already connected by another user."*
   </Step>
   <Step title="Approve BOTH permissions">
     <Warning>
@@ -40,13 +44,18 @@ system sender.
       - **"Read your email messages"**
       - **"Send email on your behalf"**
 
-      Without both, the connection cannot complete. Google's screen lets you untick one — if you do,
-      BeRocker will tell you permissions are missing and you will have to reconnect.
+      Google's screen lets you untick one. If you do, the mailbox is saved as
+      **Needs reauthorization**, BeRocker tells you a permission is missing, and nothing is sent or
+      received until you reconnect and approve both.
+
+      **Which permissions do I need?** in the Gmail accounts dialog shows the consent screen, and
+      explains what to do if Google says it *hasn't verified this app*.
     </Warning>
   </Step>
   <Step title="Test the connection">
     **Test** (next to the account in the Gmail accounts dialog) or **Test connection** (on your
-    profile) confirms Gmail is reachable and that both permissions were granted.
+    profile) confirms Gmail is reachable and that both permissions were granted. A healthy mailbox
+    shows *Gmail connection for … is healthy.*
   </Step>
 </Steps>
 
@@ -54,25 +63,44 @@ system sender.
 
 ## Connected accounts
 
-The **Gmail accounts** dialog lists every connected mailbox in your organization with its status —
-**Connected**, **Needs reauthorization**, **Error** or **Disconnected** — and a **Test** and
-**Disconnect** action for each. You can manage your own mailbox; admins can manage everyone's.
-A **Reconnect** button appears on your own account when it needs reauthorization.
+The **Gmail accounts** dialog lists every mailbox in your organization with its owner and status:
+**Connected**, **Needs reauthorization**, **Error** or **Disconnected**. Your own mailbox is tagged
+**You**. Each one that is not disconnected has **Test** and **Disconnect**. You can manage your own
+mailbox; administrators can manage everyone's. A **Reconnect** button appears on your own account
+when it shows **Needs reauthorization** or **Error**. On your profile the same button reads
+**Reconnect Gmail**.
 
-If you see **"Some accounts need to be reconnected"**, one or more mailboxes lost their
-authorisation — Google revokes tokens when a password changes, when a Workspace admin changes
-policy, or after long inactivity. Reconnect them; those agents cannot send email until you do.
+
+If you see **"Some accounts need to be reconnected"**, one or more mailboxes are in
+**Needs reauthorization**: either a permission was not approved when they connected, or Google
+stopped accepting the saved authorisation (Google revokes it when a password changes, when a
+Workspace admin changes policy, or after long inactivity). Each owner has to reconnect their own
+mailbox; until they do, BeRocker cannot send or receive email through it.
+
+The **Gmail** card on **Settings → Integrations** shows **Status: Active** while at least one
+mailbox in your company is connected, and **Not connected** otherwise.
 
 ---
 
 ## Using it
 
-Once connected, add a contact in **Settings → Profile → User Contacts → Add user contact** with
-**Channel = Email**, **Provider = Gmail**, pick your address in the **Gmail mailbox** dropdown
-(only your connected mailboxes are offered), set **Status = Active** and tick **Is Default?**.
+You do not need to add a contact by hand. As soon as your mailbox connects with both permissions,
+BeRocker adds (or re-activates) an **Email / Gmail** contact for that address in
+**Settings → Profile → User Contacts** and makes it your **default** email contact. Your existing
+conversations switch to sending from it right away. If you would rather send from another email
+contact by default, edit that contact and tick **Is Default?**.
+
+If you connect a different Gmail address later, BeRocker moves your Gmail contact to the new
+address, so your conversations keep working.
+
+You can still add a Gmail contact manually (**Add user contact** → **Channel = Email**,
+**Provider = Gmail**). The **Gmail mailbox** dropdown then offers only your connected mailboxes.
 See [Profile](/settings/profile).
 
-Disconnecting a mailbox also disables its user contact and hands the default to another contact.
+
+Disconnecting a mailbox (it asks *Disconnect this Gmail account?* first) also disables its Gmail
+user contact, and if that was your default, makes your most recent other active email contact the
+default.
 
 Outbound emails then go through your mailbox, and replies come back into the conversation thread.
 

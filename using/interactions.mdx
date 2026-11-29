@@ -24,10 +24,11 @@ Typical arrivals:
 | --- | --- |
 | **All** | Every unmatched conversation. |
 | **Unread** | Only ones with messages nobody has read. |
-| **Untagged** | Ones nobody has linked to a lead or driver yet. Your working queue. |
+| **Untagged** | Ones not linked to a lead yet. Your working queue. |
 | **Drivers** | Conversations already identified as a driver. |
 
-Sort by **Newest activity** or **Oldest activity**, and search by name, phone or lead #.
+Sort by **Newest activity** or **Oldest activity**, and search by name, phone or lead #. Each row
+shows a blue badge with the number of unread messages.
 
 ---
 
@@ -42,23 +43,26 @@ Open the conversation and you can:
   </Step>
   <Step title="Link it to an existing shipment">
     If it is a customer on a different phone, click **+ Lead** in the conversation header. **Add as
-    a lead** asks you to search for the lead and **Save**. The conversation attaches to that lead
-    and stops being "unknown".
+    a lead** asks you to search for the lead and **Save**. The conversation stays in Interactions,
+    now showing that lead's number, and leaves the **Untagged** tab.
   </Step>
   <Step title="Mark it as a driver">
     If it is a driver, click **+ Driver**. **Set Driver** asks for the lead they are hauling, the
-    carrier's **company name**, the **load board**, and the driver's **full name** and **phone**.
-    The conversation moves to the **Drivers** tab and future calls from that number arrive already
-    identified.
+    carrier's **company name**, the **load board**, and the driver's **full name** and **phone**
+    (all but the load board are required). The conversation is marked **Driver**, shows the
+    carrier's company and load board in its header, and appears under the **Drivers** tab.
   </Step>
   <Step title="Start a conversation yourself">
-    **Create new chat** opens a form (**Full name**, **Phone**, **Email**) for texting a number
-    that has not written to you yet. The same form lets you **Edit chat** later.
+    **Create new chat** (the round button at the bottom of the list) opens a form (**Full name**,
+    **Phone**, **Email**) for texting a number that has not written to you yet. The pencil next to
+    the contact's name in the conversation header opens the same form as **Edit chat** (needs
+    permission to update leads).
   </Step>
 </Steps>
 
 Both header buttons are permission-gated, so an agent whose role cannot assign leads or drivers
 will not see them.
+
 
 <Tip>
   Work the **Untagged** tab like an inbox. Every conversation you tag once saves you identifying that
@@ -82,7 +86,7 @@ Use a different number and email in **Settings → Notifications**. See
 
 <CardGroup cols={2}>
   <Card title="Inbox" icon="comments" href="/using/inbox">
-    Where a conversation goes once it is matched to a lead.
+    Every conversation with a known customer.
   </Card>
   <Card title="Carriers" icon="truck" href="/using/carriers">
     Save drivers against the carrier record.

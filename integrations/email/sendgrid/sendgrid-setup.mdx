@@ -5,14 +5,21 @@ description: "Register a SendGrid account, authenticate your sending domain and 
 
 Setting up SendGrid requires three main steps: **Registering your account, Authenticating your domain, and Generating an API key**. Follow this guide to complete each stage.
 
+<Info>
+  **You may not need this page.** When BeRocker sets up your company, it usually creates a SendGrid
+  sending domain for you, authenticates it and switches the **SendGrid** card on
+  **Settings → Integrations** to **Active** once the domain is verified. Check the card first. Follow
+  this guide only if you want to send from your own domain with your own SendGrid account. Saving
+  your own API Key and Domain replaces the ones BeRocker set up.
+</Info>
+
 ---
 
 ## 1. Register for SendGrid Account
 
 <Steps>
   <Step title='Go to the Sign-Up Page'>
-    Visit [SendGrid Sign-Up](https://signup.sendgrid.com/). Choose **Domain Authentication**
-    (recommended for businesses).
+    Visit [SendGrid Sign-Up](https://signup.sendgrid.com/).
   </Step>
   <Step title='Create Your Account'>
     Enter your **name, company name, email, and password**. Agree to the terms and click **Create
@@ -78,13 +85,17 @@ An API key is required for integration with applications (e.g., CRMs, servers, o
     Click **Create API Key** and give it a clear name (e.g., “Production Mail”).
   </Step>
   <Step title='Set Permissions'>
-    - **Full Access**: Grants all permissions (not recommended unless required). - **Restricted
-    Access**: Recommended — select only what you need, e.g., **Mail Send**. - **Read Access**:
-    View-only.
+    BeRocker does two things with this key: it **sends** your emails, and it sets up SendGrid
+    **Inbound Parse** on your domain so customer replies come back into BeRocker. The key needs
+    permission for both.
+
+    - **Full Access**: simplest, and works.
+    - **Restricted Access**: give it full access to **Mail Send** and **Inbound Parse**. A key with
+      Mail Send only can send, but replies will not reach BeRocker.
   </Step>
   <Step title='Save the Key'>
-    Click **Create & View**. Copy the key immediately (example: `SG.xxxxx.yyyyy`). Store it securely
-    in environment variables or a secret manager.
+    Click **Create & View**. Copy the key immediately (it starts with `SG.`). SendGrid shows it only
+    once. Paste it into BeRocker and nowhere else.
   </Step>
 </Steps>
 
@@ -102,23 +113,27 @@ An API key is required for integration with applications (e.g., CRMs, servers, o
 ## 4. Connect SendGrid to BeRocker
 
 <Steps>
-  <Step title='Open BeRocker Dashboard'>
-    Log in to your [BeRocker Dashboard](https://app.berocker.com).
-  </Step>
   <Step title='Go to Integrations'>
-    Navigate to **Settings → Integrations** from the sidebar menu.
+    In BeRocker, open **Settings → Integrations**.
   </Step>
   <Step title='Configure SendGrid'>
-    Locate the **SendGrid integration** item. Click **Configure** to open the setup window.
+    In the **Email** section, find the **SendGrid** card and click **Configure**. The dialog is
+    called **Update SendGrid settings**.
   </Step>
   <Step title='Add API Key and Domain'>
-    Paste your generated SendGrid API key into the **API Key** field and your authenticated
-    sending domain into the **Domain** field. Set the **Status** to **Active**.
+    Paste your SendGrid API key into **API Key** and your authenticated sending domain into
+    **Domain**. Set **Status** to **Active**. All three fields are required.
   </Step>
   <Step title='Apply Changes'>
-    Click **Apply** to save your configuration. Your BeRocker system will now send emails using your
-    authenticated SendGrid account.
+    Click **Apply**. BeRocker saves the settings and sets up Inbound Parse for that domain on your
+    SendGrid account. BeRocker does not test the key when you click Apply, so send yourself a test
+    email afterwards.
   </Step>
 </Steps>
 
-## ![Placing Sendgrid API key](/images/sendgrid-key-placement.png)
+<Frame caption="1 API Key · 2 Domain · 3 Apply">
+  <img src="/images/help/sendgrid-setup-dialog.png" alt="The empty Update SendGrid settings dialog with API Key, Domain and Status fields and Cancel and Apply buttons." />
+</Frame>
+
+Full details, including pointing your own email address at SendGrid, are on
+[SendGrid — connect it to BeRocker](/integrations/email/sendgrid/configure-sendgrid-key).

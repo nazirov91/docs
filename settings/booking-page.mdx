@@ -9,15 +9,19 @@ next to the controls.
 
 The page has two tabs: **Overview** (look, feel and wording) and **Payments**.
 
-<Frame>
-  <img src="/images/settings/booking-page.png" alt="The Booking Page editor with the live preview on the right" />
+<Frame caption="1 step picker · 2 Open preview in new tab · 3 Save">
+  <img src="/images/help/booking-page-editor.png" alt="The Booking Page Overview tab: the step picker (Step 1 to Tracking, Step 1 selected), Refresh preview, Open preview in new tab, Reset all and Save, a working live preview of Step 1 with the ACME AUTO logo and the Information block, and the Style panel with Color palette and the color fields (swatches render grey here)." />
+</Frame>
+
+<Frame caption="1 show/hide switch · 2 Rich text edit · 3 Reset to default">
+  <img src="/images/help/booking-page-content.png" alt="One text field in the Content panel for Step 1: Risk-free text with its show/hide switch turned on and its ⋯ menu open showing Rich text edit and a greyed Reset to default." />
 </Frame>
 
 ---
 
 ## The preview
 
-The right-hand side is the real booking page rendering as you change things. Use the step picker to
+The left-hand side is the real booking page rendering as you change things; the controls sit on the right. Use the step picker to
 check each screen:
 
 **Step 1 · Step 2 · Step 3 · Step 4 · Success · Tracking**
@@ -40,8 +44,10 @@ Every piece of text on the page is editable, grouped by where it appears:
 
 **Header · Step 1 · Buttons · Step 2 · Step 3 · Step 4 · Details · Success · Tracking**
 
-Each text has a menu with **Rich text edit** (on slots that support it, so you can bold a line or
-add a link) and **Reset to default**. Clicking a piece of text in the preview jumps to its field.
+Each text has a **⋯** menu with **Rich text edit** (on texts that support it: bold, italic,
+underline and line breaks) and **Reset to default** (available once you have changed that text).
+Some texts also have a switch that shows or hides them on the booking page; a hidden text can't be
+edited until you show it again. Clicking a piece of text in the preview jumps to its field.
 
 <Info>
   Keep it short. This page is mostly read on a phone, halfway through a decision.
@@ -80,8 +86,14 @@ automatically on booking**.
 Switching it on or off asks you to confirm first (**Turn on automatic payments?** / **Turn off
 automatic payments?**). With **Full payment**, the full total is charged now; with **Reservation fee
 only**, only the reservation amount is charged now and the balance is paid directly to the carrier.
+A partial payment sends the customer the partial-invoice message and a full payment sends the
+full-invoice / receipt message.
 
 The switch is greyed out unless your role allows changing automatic payments.
+
+<Frame caption="1 Charge the card automatically on booking">
+  <img src="/images/help/booking-page-auto-payments.png" alt="The Automatic payments card on the Payments tab, with its explanation and the Charge the card automatically on booking switch turned off." />
+</Frame>
 
 Which processor is used comes from
 [Settings → Integrations → Payment Gateways](/settings/integrations).
@@ -95,7 +107,8 @@ Which processor is used comes from
 
 ## Tracking page
 
-The same editor covers the tracking page customers land on after booking, so the wording there
+The same editor covers the tracking page customers use after booking: pick **Tracking** in the
+preview's step picker and edit its texts under **Tracking** in the Content panel, so the wording there
 matches the rest of your brand instead of reading like a system message.
 
 ---
