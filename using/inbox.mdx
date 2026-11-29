@@ -15,8 +15,8 @@ shipment itself: its details, its booking and its carrier.
 
 ## The conversation list
 
-<Frame caption="The controls at the top of the conversation list.">
-  <img src="/images/app/inbox-list-annotated.png" alt="Inbox conversation list with the Broker/AI chats switch, All/Unread filter and search labelled" />
+<Frame caption="1 Broker · 2 Unread · 3 filter button">
+  <img src="/images/help/tour-inbox.png" alt="The top of the Inbox conversation list with the Broker and AI chats switch, the search button, All and Unread, the Everyone person filter, the filter button, and conversations below, #10331 Brian Foster selected." />
 </Frame>
 
 | Control | What it does |
@@ -25,20 +25,25 @@ shipment itself: its details, its booking and its carrier.
 | **All / Unread** | Shows everything, or only threads with unread customer messages. |
 | **Search** | The magnifier opens a **Search conversations...** box. |
 | **Whose conversations** | Shown if your role can see other people's conversations. Pick **My conversations**, **Everyone**, or one teammate. |
-| **Filter** | Narrows the list to **Awaiting reply**, or to one lead status: **New leads**, **Order**, **Signed**, **Paid**, **Posted**, **Picked Up**, **Dispatched**, **Completed** or **Archived**. **Clear Filter** removes it. |
+| **Filter** (sliders icon) | Narrows the list to **Awaiting reply**, or to one lead status: **New leads**, **Order**, **Signed**, **Paid**, **Posted**, **Picked Up**, **Dispatched**, **Completed** or **Archived**. Picking the option that is already on turns it off; **Clear Filter** removes everything. |
 
-Each row shows the lead number, the customer's name and number, the last message, and a blue badge
-with the count of unread messages.
+The list answers one question at a time: choosing a filter, a status or **Unread** replaces the one
+that was on before rather than stacking on top of it, so two filters never combine into an empty
+list.
+
+Each row shows the lead number, the customer's name and number, the time of the last message, the
+lead's status, the last message itself, and a blue dot plus a blue badge with the count of unread
+messages.
 
 ---
 
 ## Who owns the conversation: you or the AI
 
-Every conversation has a **responsible** party: either **AI** or **Worker** (you).
+Every conversation is handled either by the AI or by a person.
 
-- While the AI is responsible it answers the customer using your templates and pricing.
+- While the AI handles it, the AI Agent replies to the customer automatically.
 - When you turn the **AI** switch off in the conversation header, the AI stops replying on that
-  thread and you handle it.
+  thread and you handle it. The switch shows only if your role may switch who handles a chat.
 
 Use the **Broker / AI chats** switch at the top of the list to see each set.
 
@@ -53,47 +58,57 @@ texts:
 - **Calls** (inbound, outbound and AI calls) with the recording and, where available, a
   **transcription** you can read instead of listening.
 - **Files** such as photos, PDFs and documents, with previews.
-- **Quotes and templates** that were sent, and which template version went out.
+- **Quotes and templates** that were sent.
 
-Above the thread sits the **conversation summary** bar: the deal stage and an AI headline of what
-is going on. **Details** opens the full **Conversation summary**: the timeline of key moments, the
-customer's **vibe**, what is blocking, and a **suggested reply**. It updates on its own as new
-messages arrive.
+Each message you send carries a small delivery mark next to its time. Click it to see the message's
+status in plain words and, when something went wrong, **How to fix it**.
+
+The **conversation summary** bar shows an AI headline of what is going on, an arrow for which way
+the customer's mood is heading, and the deal stage. **Details** opens the full **Conversation
+summary**: **What's going on**, a **Timeline** of key moments, the customer's **Vibe**, **Blocking /
+next** and, when there is one, a **Suggested reply**. It updates on its own as new messages arrive.
 
 ---
 
 ## The conversation header and composer
 
-<Frame caption="Everything around the message thread.">
-  <img src="/images/layouts/chat-window-layout.png" alt="The chat window with the header controls and the message composer labelled" />
+<Frame caption="1 AI · 2 Schedule a follow-up call · 3 ⋮ menu">
+  <img src="/images/help/inbox-chat-header.png" alt="The conversation header for #10331 (Daniel Kim, customer Brian Foster with the edit pencil, email and phone), the call button, the AI switch turned off, Refresh conversation, Schedule a follow-up call, Lifecycle logs and the ⋮ menu open showing AI Call, Reminder and Follow-up messages (both switched off)." />
 </Frame>
 
-**Along the top:** the lead number and the broker's name, the customer's contact details (with a
-pencil to edit them), the **Interested / Not Interested** button (marking **Not Interested** stops
-all further automated messages to that customer), the phone number you are calling from, a
-**call** button, and the controls:
+**Along the top:** the lead number (click it to copy) and the broker's name, the customer's name
+(with a pencil to edit the contact details), email and secondary ID, the line you are calling from
+(a picker when you have more than one), a **call** button (greyed out when the lead has no phone
+number), and the controls:
 
 | Control | What it does |
 | --- | --- |
 | **AI** switch | When on, the AI Agent replies to this customer automatically. Turn it off to handle the chat yourself. |
-| **AI Call** | Have the AI agent place a call. |
-| **Reminder** switch | When on, the AI Agent sends follow-up reminders automatically if the customer stops responding. |
-| **Follow-up messages** switch | When on, your follow-up sequence is sent to this customer over time. Turn it off to stop it; turn it back on to resume where it left off. |
 | **Refresh conversation** | Reloads the thread. |
-| **Schedule a follow-up call** (calendar icon) | Sets a time for your team to call this customer. Once set, the tooltip shows **Next call:** and the time. See [Schedule a follow-up call](/using/follow-up). |
+| **Schedule a follow-up call** (calendar icon) | Sets a time for your team to call this customer. Once set, the icon turns blue and the tooltip shows **Next call:** and the time. See [Follow up](/using/follow-up). |
 | **Lifecycle logs** | The record of everything that happened to this lead. |
+| **⋮** menu → **AI Call** | Have the AI agent call the customer. You confirm first. |
+| **⋮** menu → **Reminder** switch | When on, the AI Agent sends follow-up reminders automatically if the customer stops responding. |
+| **⋮** menu → **Follow-up messages** switch | When on, your follow-up sequence is sent to this customer over time. Turn it off to stop it; turn it back on to resume where it left off. |
 
-Some of these depend on your role, so not every role sees all of them.
+Some of these depend on your role, so not every role sees all of them. On a narrower screen most
+controls move into the **⋮** menu.
 
-**Along the bottom:** **Select template**, **Send quote**, **Generate response** (the AI drafts a
-reply from the chat history), type a custom message, attach a file, switch between **SMS** and
-**Email**, and send.
+**Along the bottom:** the **+** menu holds **Select template**, **Send quote** and **Generate
+response** (the AI drafts a reply from the chat history). Then type your message, attach a file,
+pick the channel to send on (for example SMS or Email), and send.
+
+If your company uses the AI Sales assistant in suggest mode, its draft reply can already be waiting
+in an empty message box, marked **AI draft**. Edit it and send, or click **×** to clear it. If your
+company lets drafts send themselves, the label counts down (*sends itself in 12 min*) and **Keep as
+draft** stops it from going out on its own.
 
 **Send quote** builds the quote from your [pricing](/settings/pricing) settings.
 
 <Warning>
-  If you see **"No SMS / email sender available"**, you have not set a default contact yet. Fix it
-  in **Settings → Profile → User Contacts**. See [Profile](/settings/profile).
+  If you see **"No SMS / email sender available"**, the broker assigned to this lead has no active
+  default SMS or email contact. Add one under **User Contacts** on **Settings → Profile** (see
+  [Profile](/settings/profile)), or reassign the lead to a broker who has one.
 </Warning>
 
 ---
@@ -101,25 +116,13 @@ reply from the chat history), type a custom message, attach a file, switch betwe
 ## The lead panel
 
 The right-hand panel is the shipment itself, with three tabs: **Details**, **Booking** and
-**Carrier**. The sections below describe each part.
+**Carrier**. The **Details** tab holds, from top to bottom, **Lead Info**, **Addresses**, **Tags**,
+**Vehicles**, **Customer comments**, **Notes** and the timeline. The sections below describe each
+part.
 
-<AccordionGroup>
-  <Accordion title="Details tab">
-    <img src="/images/layouts/lead-panel.png" alt="The lead panel showing lead info, addresses, vehicles, notes and timeline" />
-  </Accordion>
-  <Accordion title="Booking tab, before the customer books">
-    <img src="/images/layouts/order-panel-before-booking.png" alt="The booking tab before the customer has booked" />
-  </Accordion>
-  <Accordion title="Booking tab, after booking">
-    <img src="/images/layouts/order-panel-after-booking.png" alt="The booking tab showing the contract, payments and transactions" />
-  </Accordion>
-  <Accordion title="Carrier tab, before posting">
-    <img src="/images/layouts/carrier-before-posting.png" alt="The carrier tab before the load is posted" />
-  </Accordion>
-  <Accordion title="Carrier tab, after posting">
-    <img src="/images/layouts/carrier-after-posting.png" alt="The carrier tab showing the assigned driver and carrier offers" />
-  </Accordion>
-</AccordionGroup>
+<Frame caption="1 status chip · 2 Actions · 3 Convert to Order">
+  <img src="/images/help/inbox-lead-info.png" alt="The Lead Info card of New lead #10331 with its header chips (Interested, Hot, New status and the Pricing history clock), Total Price (Open Trailer) $950, Deposit (Profit Margin) $250, Carrier fee $700, Price per mile, Lead source Referral Partners, and the Actions and Convert to Order buttons." />
+</Frame>
 
 ---
 
@@ -133,10 +136,11 @@ The right-hand panel is the shipment itself, with three tabs: **Details**, **Boo
   to confirm the new price.
 - **Deposit (Profit Margin)**, **Ocean freight** (ocean shipping companies only) and **Carrier
   fee** (what is left to pay the carrier).
-- **Price per mile**, **Lead source**, **Carrier payment** (how the carrier gets paid, as posted)
-  and **Payment type** (what the customer chose at booking), when known.
+- **Lead source**, plus **Price per mile**, **Carrier payment** (how the carrier gets paid, as
+  posted to the load board) and **Payment type** (what the customer chose at booking) when known.
 
-The chips in the header show the customer's interest (**Interested** / **Not Interested**), **Hot**,
+The chips in the header show the customer's interest (**Interested** / **Not Interested**; click it
+to change it, and choosing **Not Interested** stops all communication with that customer), **Hot**,
 **Manual price** (a custom vehicle that must be priced by hand), the lead status, and a clock that
 opens **Pricing history**.
 
@@ -156,8 +160,8 @@ update leads.
 
 - Choosing **Paid** when no payment has succeeded asks **Payment not completed**. Click **Yes,
   change** to go ahead.
-- Choosing **Dispatched** when no carrier is attached opens **Attach Carrier**, where you search
-  for and pick the carrier first.
+- Choosing **Dispatched** when no carrier is attached opens **Attach Carrier**. Search for the
+  carrier and click **Save**, or click **Skip** to mark it Dispatched without one.
 
 ---
 
@@ -202,6 +206,9 @@ Click **Actions** on the **Details** tab. Items depend on your role.
 | **Pricing history** | Every price change on the lead. |
 | **Reassign** | Moves the lead to another user. See [Reassign a lead](#reassign-a-single-lead). |
 
+**Change to Enclosed/Open Trailer** and **Switch to Full Payment / Reservation Only** need permission
+to update leads.
+
 ---
 
 ## Get a pricing estimate for a lead
@@ -215,10 +222,14 @@ Click **Actions** on the **Details** tab. Items depend on your role.
   time to dispatch where available.
 - **Central dispatch**: needs permission for Central Dispatch pricing, Central Dispatch connected
   in **Settings → Pricing**, and the Market Intelligence add-on on your Central Dispatch account.
-  Shows the market price and current listings per vehicle.
+  Shows the market price and current listings per vehicle, with an **Enclosed only** switch. When
+  your company has used all of this month's Central Dispatch price checks, the tab says so and
+  offers **Check anyway**.
 
-Click **Apply prices to lead** to write those prices onto the vehicles. The window closes. A tab
-you have no permission for is greyed out.
+On the **BeRocker AI Price** and **Super dispatch** tabs, click **Apply prices to lead** to write
+those prices onto the vehicles; the window closes. If the lead is on a higher price tier, the
+applied prices become Tier 1 and the tier markup is added. A tab you have no permission for is
+greyed out.
 
 ---
 
@@ -243,9 +254,9 @@ switch the plan.
 ## See a lead's pricing history
 
 Click the clock in the **Lead Info** header, or **Actions → Pricing history**. **Pricing History**
-lists every recorded price change with its **Total price**, **Deposit**, **Carrier fee** and
-**Ocean freight**. If nothing changed yet it says *No pricing changes have been recorded for this
-lead yet.*
+opens with the current **Total price**, **Deposit**, **Carrier fee** (and **Ocean freight** on ocean
+shipping accounts), then lists every recorded price change with what changed, when, and who made
+it. If nothing changed yet it says *No pricing changes have been recorded for this lead yet.*
 
 ---
 
@@ -291,8 +302,9 @@ favorites.
 
 ### Add an address to favorites
 
-In **Edit Address**, click **Add address to favorites** (needs permission to add favorites), give
-it a name, and click **Save**. It then appears under **Fill from favorites** for everyone.
+In **Edit Address**, click **Add address to favorites** (needs permission to add favorites). In
+**Add to favourite**, give it a name and click **Save**. It then appears under **Fill from
+favorites** for everyone in your company.
 
 ---
 
@@ -321,12 +333,13 @@ vehicle to open **Edit vehicle**.
 When adding, **Qty** adds several of the same vehicle at once; add their VINs later from **Edit
 fleet**.
 
-The bin on a vehicle removes it after you confirm (needs permission to delete vehicles).
+The bin on a vehicle removes it after you confirm **Remove this vehicle?** (needs permission to
+delete vehicles).
 
 ### Vehicle not in the catalog
 
-If the make or model is not in the list, tick the **Not in our catalog** box and type the year,
-make and model yourself; they are added for you. Or click **Add to catalog** to open **Add Custom
+If the make or model is not in the list, tick **Not in our catalog — type it in and we'll add it**
+and type the year, make and model yourself; they are added for you. Or click **Add to catalog** to open **Add Custom
 Vehicle** and add it. A vehicle entered by type only shows **Needs make & model**: add the year,
 make and model before posting it to a load board.
 
@@ -355,15 +368,16 @@ Click **Apply**.
 ## Tag a lead
 
 The **Tags** card on the **Details** tab shows the lead's tags. Click **Add** to pick tags (needs
-permission to assign tags). A lead can carry up to the set maximum of tags; at the limit, remove
-one to add another. Click the cross on a tag to remove it.
+permission to assign tags). A lead can carry up to 5 tags; at the limit, remove one to add another.
+Click the cross on a tag to remove it.
 
 ### Manage tags
 
 The small settings button on the **Tags** card (tooltip **Create or delete tags**) opens **Manage
 tags**. Shown to roles that can create or delete tags. Type a **Tag name**, pick a colour and click
 **Create**. To delete a tag, click its bin and confirm; the warning says how many shipments carry
-it, and deleting removes it from all of them. Your company has a maximum number of tags.
+it, and deleting removes it from all of them. Your company can have up to 200 tags, and a tag name
+can be up to 40 characters.
 
 ---
 
@@ -377,8 +391,9 @@ leads.
 3. Write the note and, if needed, **Attach file** (JPG, PNG, PDF, DOC or DOCX).
 4. Click **Save**.
 
-The card shows the latest notes; **Show all** lists every note and **Latest** goes back. Delete a
-note with its bin after confirming. If the lead came from an email, **View email** shows the
+The card shows the latest notes; **Show all** lists every note and **Latest** goes back. Each note
+shows its type, author and time, with **Copy link** to share it with a teammate. Delete a note with
+its bin after confirming **Delete note?**. If the lead came from an email, **View email** shows the
 original email with its attachments.
 
 The **Customer comments** card shows what the customer wrote when they asked for a quote.
@@ -408,8 +423,10 @@ the IP address and the time. A tag shows **Awaiting signature** or **Voided**, a
 When the order changed after signing (a price fix, an inoperable vehicle, a new payment plan),
 click **Issue new contract** (needs permission to void contracts). The new contract is built from
 the order's current price, vehicles, payment plan and addresses. A signed contract is voided, not
-deleted, and stays in the history. Optionally write **Why is a new contract needed?**, choose
-**Send the customer the signing link**, and click **Issue new contract**.
+deleted, and stays in the history. In **Issue a new contract**, optionally write **Why is a new
+contract needed?**, choose **Send the customer the signing link**, and click **Issue new
+contract**.
+
 
 ### Previous contract versions
 
@@ -440,15 +457,16 @@ shown), a comment and the **Purpose type** (**Full shipment cost**, **Deposit / 
 **Additional charge**). On a manual method (Zelle, Venmo, PayPal, Cash App or other) the button is
 **Add payment** and records money already received. Needs permission to charge.
 
-**Attach receipt** records a manual payment with its **Payment method**, **Amount**, purpose and a
-receipt file.
+**Attach receipt** records a manual payment with its **Payment method**, **Amount**, **Purpose type**
+and a receipt file. The bin on a saved method removes it after you confirm (needs permission to
+deactivate payment methods).
 
 ---
 
 ## Payment links
 
-**Create link** on the **Booking** tab opens **Create link**. Enter the amount and purpose and
-submit; the link is created and copied to your clipboard (if the browser blocks the copy, copy it
+**Create link** on the **Booking** tab opens **Create link**. Enter the **Amount** (any credit card
+fee and the total are shown) and the **Purpose type** and submit; the link is created and copied to your clipboard (if the browser blocks the copy, copy it
 from the window). Needs permission to create payment links, and a gateway that supports links.
 
 The **Payment links** card lists every link with its state: **Live**, **Expired**, **Paid**,
@@ -461,8 +479,8 @@ already sent stays payable until the gateway expires it).
 ## Transactions and refunds
 
 The **Transactions** card lists every payment with its amount, method, status and any error. Click
-a transaction for the cardholder, billing address, comment and **Receipt**. **Refund** (needs
-permission to refund) opens **Refund**: choose **Full** or **Partial**, enter the amount for a
+**View details** on a transaction for the cardholder, billing address, comment and **Receipt**.
+**Refund** (needs permission to refund) opens **Refund**: choose **Full** or **Partial**, enter the amount for a
 partial refund, give a reason (required) and confirm.
 
 ---
@@ -477,18 +495,19 @@ permission to post.
 - **Post to Super Dispatch** opens **Post to Super Dispatch Loadboard**. Click **Post**.
 - **Post to Central Dispatch** opens **Post to Central Dispatch**.
 
-The forms hold the tariff, deposit, carrier price, payment method and terms, dates and
-instructions. **Learning Mode** in the Super Dispatch form shows a short explanation on every
+The forms hold the **Total Price (Tariff)**, **Deposit**, carrier price, payment method and terms,
+dates and instructions (load board instructions that every carrier sees, and order instructions
+for the carrier who takes the load). **Learning Mode** in the Super Dispatch form shows a short explanation on every
 field. A board that is not connected shows **Not connected**; connect it in **Settings →
 Integrations**.
 
 Once posted, each board shows a card such as **Posted to Super Dispatch**, **Dispatched on**,
 **No longer posted to**, **Order only, not listed on** or **Failed to post to**, with:
 
-- The pencil: **Edit details & update the post**. Not offered once the load is picked up or
-  delivered, or when the load already has a carrier.
-- The bin: **Remove post from the load board**. Not offered once the load is picked up or
-  delivered.
+- The pencil: **Edit details & update the post**. Greyed out once the load is picked up or
+  delivered, or when the load already has a carrier; its tooltip says why.
+- The bin: **Remove post from the load board**. Not available once the load is picked up or
+  delivered, because the post keeps the shipment's documents and delivery record.
 - For Central Dispatch, how long the listing stays up (Central Dispatch removes listings on the
   delivery date) and **Post to CD again** for an expired listing.
 - For Super Dispatch, **Super Dispatch BOL**, **Delivery BOL** and **Proof of Delivery** when
@@ -496,6 +515,7 @@ Once posted, each board shows a card such as **Posted to Super Dispatch**, **Dis
 
 If a carrier was secured on the other board but this post is still active, a warning asks you to
 **Delete post** so the load is not picked up twice.
+
 
 ---
 
@@ -528,7 +548,8 @@ needing a carrier. Once the carrier accepts, the card shows **Dispatched to** an
 
 The **Offers** card on the **Carrier** tab lists the requests carriers sent, with the requested
 price compared to your posted price, their proposed dates and their note. Click **Sync SD** to pull
-the latest from Super Dispatch.
+the latest from Super Dispatch, or **Refresh CD** to read the latest offers on a Central Dispatch
+post. Accepting a Central Dispatch offer dispatches the load automatically.
 
 - **Accept** takes the offer (needs permission to accept offers). Not possible once the load is
   dispatched.
@@ -540,6 +561,14 @@ the latest from Super Dispatch.
 
 Once an offer is accepted it is pinned on top and the rest fold into **Other offers**. Rejected
 and declined requests are hidden; turn on **Show rejected** to see them.
+
+### Send a Central Dispatch load to preferred carriers
+
+On a load posted to Central Dispatch, **Send to preferred carriers** offers the listing straight to
+up to five Central Dispatch carriers at one price. The amount is the carrier's balance after the
+COD, and the line under it shows the COD and the total the carrier gets. Pick the carriers and
+click **Send**. While such an offer is still pending, **Withdraw offer** takes it back so the carrier
+can no longer accept it.
 
 ### Offer details and blacklisting a carrier
 
@@ -577,8 +606,9 @@ On the **Carrier** tab:
   **Owed to the carrier** and the load margin.
 
 **Record payment** opens **Record carrier money**. Pick **Paid to carrier**, **Carrier paid us** or
-**Adjustment**, then the **Amount**, **Date**, **Method**, **Reference** and a **Note** (a reason is
-required for an adjustment). Click **Save**. A recorded payment can be voided with a reason. The
+**Adjustment**, then the **Amount** and **Date**. A payment also takes a **Method**, a **Reference**
+and an optional **Note**; an adjustment takes a **Reason** instead (required), and its amount can
+be negative to lower what is owed. Click **Save**. A recorded payment can be voided with a reason. The
 button shows only to people allowed to record. If carrier payment tracking is off, the card says to
 switch it on in **Accounting → Payables & Receivables**.
 
@@ -593,11 +623,12 @@ The **Driver** card shows the driver on the load, with **Add** or **Edit** depen
 
 ## Calling from the Inbox
 
-Click the phone icon on a conversation to call the customer with whichever provider you have
-connected: Twilio, RingCentral, Telnyx, Vonage or Zoom Phone. The call is recorded against the
+Click the call button in the conversation header to call the customer with whichever provider you
+have connected: Twilio, RingCentral, Telnyx, Vonage, Zoom Phone or Dialpad. When you have more than
+one line, pick the one to call from first. The call is recorded against the
 conversation, so the recording and transcript land in the thread when it ends.
 
-Your call history and dialer are also always available from the phone icon in the top bar.
+Your call history and dialer are also always available from the **Calls** button (phone icon) in the top bar.
 
 ---
 

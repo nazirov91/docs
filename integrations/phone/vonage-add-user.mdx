@@ -20,8 +20,9 @@ three values and one key file from the Vonage dashboard, plus an optional signat
 
 <Warning>
   The API secret is a credential for your whole Vonage account. BeRocker never shows a saved secret
-  or key again: the fields read **Saved. Type a new one to replace it**. Leave them empty to keep
-  what is saved.
+  or key again. Once saved, **API secret** and **Signature secret** read
+  **Saved. Type a new one to replace it** (leave them empty to keep what is saved), and the key file
+  shows **A key is saved** with a **Replace** button.
 </Warning>
 
 <Note>
@@ -41,6 +42,10 @@ three values and one key file from the Vonage dashboard, plus an optional signat
   <Step title="Paste the values and upload the key file">
     API key, API secret, Application ID, then **Upload** the `private.key` file. Paste the
     **Signature secret** if you have one. Set **Status** to Active and click **Save**.
+
+    <Frame caption="1 Application private key (private.key) · 2 Signature secret · 3 Backup ring and voicemail">
+      <img src="/images/help/vonage-settings-dialog.png" alt="The empty Vonage settings dialog with API key, API secret (showing API secret is required.), Application ID, the Application private key (private.key) Upload button, Signature secret, Status Active, and the Backup ring and voicemail and Send texts with the Messages API switches off." />
+    </Frame>
   </Step>
   <Step title="Point your number at it">
     **Settings → Profile → User Contacts → Add user contact** → your Vonage number with
@@ -52,6 +57,7 @@ three values and one key file from the Vonage dashboard, plus an optional signat
   <Step title="Test the connection">
     Back on the Vonage card, click **Test Connection**. Fix anything marked in red, then use
     **Register webhooks** and **Provision users** in the same dialog if the checks ask for them.
+
   </Step>
 </Steps>
 

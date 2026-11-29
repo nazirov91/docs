@@ -29,7 +29,8 @@ Each endpoint is called with a signed JSON body whenever one of the events it su
   </Step>
   <Step title="Fill in New endpoint">
     - **Name** (required): for example *Zapier*, *Google Sheet* or *our CRM bridge*.
-    - **URL**: the web address to call, for example `https://example.com/berocker-webhook`.
+    - **URL**: the web address to call, for example `https://example.com/berocker-webhook`. It must
+      start with `https://` and point to a public server; private and local addresses are refused.
     - **Events** (required): **All events**, or pick the ones to send, such as a shipment being
       created, changing status or being assigned, a customer message, a payment, or an accepted
       carrier offer. When Marketing is on for your company, campaign and reply events are listed too.
@@ -87,6 +88,7 @@ Actions on each endpoint:
 
 ## The delivery log and Replay this delivery
 
+
 The **Deliveries** card lists every delivery with every try and its answer. Filter by
 **Any endpoint**, **Any status** and **Any event** (which also offers **Automation step** and
 **Test**), and click **Refresh** to reload.
@@ -112,6 +114,7 @@ people who can manage webhooks.
 ---
 
 ## Create an API key
+
 
 <Steps>
   <Step title="Click Create key">
@@ -177,6 +180,8 @@ What you can call, and the scope each needs:
 | GET | `/users` | The people on the team, to assign by id. | `users:read` |
 | GET | `/lead-sources` | Your lead sources, to create shipments under one. | `leads:read` |
 | GET | `/statuses` | Every shipment status. | `leads:read` |
+| GET | `/marketing/campaigns`, `/marketing/contacts`, `/marketing/replies`, `/marketing/suppressions` | Marketing campaigns with their stats, contacts, replies and the suppression list. Only while Marketing is on for your company. | `marketing:read` |
+| POST | `/marketing/suppressions` | Add email addresses to the Marketing suppression list. Only while Marketing is on. | `marketing:write` |
 
 Limits and rules:
 
@@ -187,6 +192,10 @@ Limits and rules:
 - A key without the scope an endpoint needs gets `403` with the code `insufficient_scope`.
 - Shipments created through the API have the same shape as every webhook body, so one integration
   understands both.
+- A shipment created with `POST /leads` goes through the same intake as a lead from a lead source:
+  it is checked for duplicates, priced, and given to someone by
+  [Lead distribution](/settings/lead-distribution). Without a source it is filed under a source
+  called *API*.
 
 ---
 

@@ -53,12 +53,29 @@ mint broken-links
 
 ## Screenshots
 
-Screenshots are captured at 1600×1000 with a 2× device scale factor, in light mode, using demo data
-— never a real customer's account. Keep them consistent: same viewport, same theme, no personal
-information.
+Screenshots are captured from the real app in a BeRocker demo account (invented people and
+shipments), never a real customer's account, in light mode, at a 1600-pixel-wide window. Keep them
+consistent: same theme, same style, no personal information.
 
-Annotated screenshots (arrows and callouts) live alongside the plain ones with an `-annotated`
-suffix.
+### The help-screenshot style (`images/help/`)
+
+Every image in `images/help/` follows one style, chosen from research on screenshots in software
+documentation:
+
+| Choice | Why |
+| --- | --- |
+| A real screen, never a drawing | Manuals with screen captures were preferred over text-only manuals (Gellevij & van der Meij, 2002, *IEEE Transactions on Professional Communication* 45(2)). |
+| Zoomed in to the one card, dialog or bar the step is about | Crop to what matters rather than the whole window (Unity documentation style guide, "Screenshot guidelines"). |
+| 1–3 numbered blue callouts around the exact controls, with a matching caption under the image | Signaling (cues that point at what matters) improves learning (signaling-principle meta-analysis, Schneider et al., 2018, *Educational Research Review*). |
+| The image sits right after the step it shows | Instructions next to the screen image they refer to help learners (van der Meij, 2000, *Journal of Computer Assisted Learning*). |
+| Short steps, one idea per image | Breaking instructions into short segments helps (segmenting meta-analysis, Rey et al., 2019, *Educational Psychology Review* 31). |
+
+Callouts are drawn in the brand blue (`#2B73FF`), on a white card with a soft shadow, so they read
+in both light and dark mode. Each image is wrapped in `<Frame caption="1 … · 2 … · 3 …">` with
+alt text that says what the screen shows.
+
+Older screenshots live in `images/app/`, `images/settings/` and other folders. Annotated older
+screenshots have an `-annotated` suffix.
 
 ## Publishing
 

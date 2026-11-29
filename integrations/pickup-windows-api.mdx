@@ -4,11 +4,14 @@ description: "The complete guide for a quote form of your own on editions with t
 ---
 
 <Warning>
-  **This page applies only to editions with the Pickup windows feature.** Check your CRM for
-  **Settings → Feature Flags** with a **Pickup windows** switch. If that page is not there, your
-  edition takes the single `ship_date` only, the pickup fields below are silently ignored, and the
-  `quote-config` endpoint answers `404`. Nothing here is required — every pickup field on this page
-  is optional everywhere.
+  **This page applies only to white-label editions that have the Pickup windows feature.** The
+  standard BeRocker CRM does not have it: there is no **Settings → Feature Flags** page,
+  `quote-config` answers `404`, the pickup fields below are ignored (never refused), and the save
+  response carries no pickup fields. On BeRocker, use the single `ship_date` and follow
+  [Build your own quote form](/integrations/custom-quote-form) instead.
+
+  Check your CRM for **Settings → Feature Flags** with a **Pickup windows** switch. Nothing here is
+  required — every pickup field on this page is optional everywhere.
 </Warning>
 
 This page is self-contained: it has everything a form of your own needs, from the first request to
@@ -21,7 +24,7 @@ reference lists every optional field the save endpoint accepts if you need more 
 
 <Steps>
   <Step title="Create a lead source for the form">
-    **Settings → Lead Management → Lead sources → + Add new source**. Only the name is required.
+    **Settings → Lead Management → Lead sources → Add new source**. Only the name is required.
     Set **Per Lead Price** to 0 for your own website. One source per form or page if you want
     their leads and cost tracked separately.
 
@@ -147,8 +150,8 @@ Content-Type: application/json
 | --- | --- | --- |
 | `vehicle_model_year` | integer | |
 | `vehicle_make`, `vehicle_model` | string | |
-| `vehicle_type` | string | `Car`, `SUV`, `Van`, `Pickup`, `Motorcycle`, `ATV`, `Boat`, `RV`, `Travel Trailer`, `Other`. |
-| `vehicle_inop` | boolean | `true` if the vehicle does not run. |
+| `vehicle_type` | string | `Car`, `sedan`, `Coupe`, `Convertible`, `SUV`, `Van`, `Pickup`, `pickup_2_doors`, `pickup_4_doors`, `Motorcycle`, `ATV`, `Boat`, `RV`, `Travel Trailer`, `Other`. |
+| `vehicle_inop` | boolean | `true` if the vehicle does not run. Send a real boolean: any non-empty value, including `"false"`, counts as inoperable. |
 | `is_custom` | boolean | `true` for a free-text vehicle that is not in the catalogue. Such leads skip the automatic quote and go to an agent for manual pricing. |
 
 ### Pickup — pick one of the three
@@ -254,8 +257,8 @@ A validation failure answers `422`:
 { "message": "The last pickup date cannot be before the first available date.", "errors": { "pickup_window_end": "The last pickup date cannot be before the first available date." } }
 ```
 
-`message` is the first few field messages joined together; `errors` maps each field to its own.
-A key that does not exist, or whose lead source is Disabled, answers `403` with
+`message` is up to three field messages joined together; `errors` maps each field to its own.
+A key that does not exist, or whose lead source's **Status** is not **Active**, answers `403` with
 `"message": "Invalid credentials"`.
 
 ---
@@ -343,8 +346,8 @@ it would for a widget lead.
 | Window or timeframe `null` in the response | The matching switch is off; the field was ignored on purpose. |
 | `422` naming `pickup_window_start` or `pickup_window_end` | Dates in the past, out of order, an end without a start, or not a date. |
 | `422` naming `pickup_timeframe` | The value names none of the four options. Use the `value` from `quote-config`. |
-| Lead arrives but is not assigned | Distribution quotas are 0, or you are outside shift hours with no fallback. |
-| Nothing arrived at all | **Settings → Lead Management → Logs** records the raw payload. |
+| Lead goes to an unexpected person | Check people's shifts and **When nobody is working** in [Lead distribution](/settings/lead-distribution). |
+| Nothing arrived at all | A refused request (`403`, `422`) creates no lead; the response tells you why. Leads that were created are listed in **Settings → Lead Management → Logs**. |
 
 ---
 

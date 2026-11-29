@@ -6,15 +6,17 @@ description: "The table of every lead and order in your pipeline, grouped into s
 **Shipments** is the working table of every lead and order. If Inbox is where you talk,
 Shipments is where you see the whole book at once.
 
-<Frame>
-  <img src="/images/app/shipments.png" alt="The Shipments table with status tabs, filters and the leads table" />
+<Frame caption="1 All Items · 2 Filter · 3 Add Shipment">
+  <img src="/images/help/shipments-overview.png" alt="The Shipments page with the status tabs All Items, New, Order, Posted, Dispatched, Picked Up and Delivered, then Completed, Canceled and Archived after the divider, the search and filter toolbar, and the first four demo shipments." />
 </Frame>
 
 ---
 
 ## The status tabs
 
-The tabs across the top are the pipeline, each with a live count:
+The tabs across the top are the pipeline. A tab shows its count as a small badge (a tab with
+nothing in it shows no badge), and the counts refresh about every 30 seconds while you are on the
+page:
 
 **All Items · New · Order · Posted · Dispatched · Picked Up · Delivered · Completed · Canceled · Archived**
 
@@ -27,6 +29,11 @@ The closed stages (**Completed**, **Canceled** and **Archived**) sit at the end,
 </Info>
 
 See [How a lead becomes a load](/get-started/lead-journey) for what each status means.
+
+<Note>
+  The counts follow the owner, team, tag, search and filter choices on the toolbar, so they always
+  describe the list you are looking at.
+</Note>
 
 ---
 
@@ -41,8 +48,21 @@ tab: their counts add up to the tab total.
 | **Order** | All Orders · Needs Contract · Contract Sent · Signed · Paid |
 | **Posted** | All Posted · No Offers · Has Offers |
 
-None of these are set by hand. They are worked out from things that already exist (the quote
-message that went out, the contract, the payment, the carrier offers), so they cannot go stale.
+None of these are set by hand. They are worked out from things that already exist, so they cannot
+go stale:
+
+- **Quoted** means a quote message actually reached the customer. A price saved on the lead, or a
+  quote message that failed to send, does not count.
+- **Needs Contract** means no live contract has been sent (a cancelled contract does not count).
+  **Contract Sent** means a contract is out but not signed. **Signed** means the contract is signed
+  but the customer has not paid in full. **Paid** means payments cover the full price.
+- **Has Offers** means at least one carrier has sent an offer on the load.
+
+Switching tabs always clears the sub-filter.
+
+<Frame caption="1 Order · 2 Needs Contract · 3 Paid">
+  <img src="/images/help/shipments-subfilters.png" alt="The Order tab of Shipments selected, with its sub-filters All Orders 27, Needs Contract 27, Contract Sent 0, Signed 0 and Paid 0 under the status tabs." />
+</Frame>
 
 ---
 
@@ -56,7 +76,7 @@ The sub-filters are the fastest way to answer "what is waiting on me":
 | Which orders have no agreement out? | **Order → Needs Contract** |
 | Who has signed but not paid? | **Order → Signed** |
 | Which posted loads are getting no interest? | **Posted → No Offers** |
-| What is paid but has no carrier? | **Order → Paid**, then check the **Carrier** column |
+| What is paid but not posted or dispatched yet? | **Order → Paid** |
 
 <Tip>
   The tab bar is sticky. It stays put while the list scrolls, so you can switch status or search a
@@ -73,43 +93,67 @@ The sub-filters are the fastest way to answer "what is waiting on me":
 | **Filter by tags** | Narrow to shipments carrying one or more tags (shown if your role can read tags). |
 | **Owner** | Show only one agent's shipments, or everyone's (shown if your role can view other people's leads). |
 | **Team** | Show the shipments owned by anyone on one team (shown if your role can see teams and your company has teams). |
-| **Filter** | Opens the filter form: **Lead status**, **Lead Provider**, **Tags**, **PU from date** / **PU to date**, **From (zip, state)**, **To (zip, state)**, **Created at**, plus two switches: **Email leads only** (leads created from parsed emails) and **Unaccepted carrier offers** (a carrier offer still waiting to be accepted). |
-| **+ Add Shipment** | Create a shipment by hand. |
+| **Filter** | Opens **Filter leads by extra information**: **Lead status**, **Lead Provider**, **Tags**, **PU from date** / **PU to date**, **From (zip, state)**, **To (zip, state)**, **Created at** (with quick picks **Today**, **This week**, **Last week**, **This month** and **All**), plus two checkboxes: **Email leads only** (leads created from inbound parsed emails) and **Unaccepted carrier offers** (a carrier offer still waiting to be accepted). **Reset Filter** clears the form; **Apply** runs it. |
+| **Add Shipment** | Create a shipment by hand. |
 | **Manage columns** (list icon) | Choose which columns the table shows and in what order. Your choice is remembered. |
-| **Table settings** (gear) | **Compact view** (one field per column) on or off, your **Default user view** (which owner the table opens on: **Myself**, a named user, or **No User Filter** for admins), **Select rows** for bulk actions, and **Export…**. |
+| **Table settings** (gear) | **Compact view** (one field per column) on or off, your **Default user view** (which owner the table opens on: **Myself**, a named user, or **No User Filter** for admins; shown if your role can view other people's leads), **Select rows** for bulk actions, and **Export...**. |
+
+When the list opens on your own shipments and your role can see everyone's, a strip under the
+toolbar says so (for example *Your shipments: 12 of 80*). **Show everyone's** lifts the owner
+filter; the **×** (*Keep showing mine*) hides the strip for good.
 
 **Select rows** puts a checkbox on every row. A bar appears at the bottom with the count selected,
 a **Select status** box with **Apply** to change the status of every selected shipment, and
-**Reassign** to move them to another owner.
+**Reassign** to move them to another owner. When every row on the page is ticked, a line above the
+table offers **Select all N leads matching this filter**, so a bulk change can cover every page.
+
+<Warning>
+  Reassigning also switches each shipment's contact settings to the new owner, so the customer
+  starts getting messages from that person's number or sender. The **Reassign leads** window warns
+  you before you confirm.
+</Warning>
+
+
+<Tip>
+  On a phone, shipments show as cards. The pinned bar keeps the tabs, the search and a **+** to add a
+  shipment; the sliders button opens a **Filters** sheet with the tag, owner and team pickers, **More
+  filters**, and **Show shipments as** **Cards** or **Table**.
+</Tip>
 
 ---
 
 ## The table
 
 In the default compact view the columns are **Lead #**, **Status** (with milestone chips),
-**Secondary ID**, **Name**, **Phone**, **Origin**, **Destination**, **Vehicle**, **Created At**,
-**Pickup Date** and **Total Price**. With compact view off, the table folds those into wider
+**Name**, **Phone**, **Origin**, **Destination**, **Vehicle**, **Created At**, **Pickup Date** and
+**Total Price**. With compact view off, the table folds those into wider
 cells: **Origin & Destination**, **Contact**, **Vehicle & Shipping Type**, **Created & Pickup
-Date**, **Pricing**. **Open** takes you to the conversation; the eye icon (**Quick view**) gives a
-preview without leaving the table.
+Date**, **Pricing** and **Status**. **Open** takes you to the conversation in Inbox, and the lead number
+opens it in a new browser tab; the eye icon (**Quick view**) shows the customer, route, vehicles
+and pricing without leaving the table. Clicking elsewhere on a row does nothing. Click a column
+heading with arrows to sort by it, and pick 20, 50, 100 or 200 rows per page at the bottom.
 
-The milestone chips (**✓ Quoted**, **✓ Signed**, **✓ Paid**) accumulate and never go backwards,
-so a Dispatched shipment still shows all three.
+The milestone chips are facts, not statuses: they say what has happened without moving the
+shipment to another tab. **✓ Quoted** shows only on New shipments. **✓ Signed** and **✓ Paid** stay
+on the row through the later stages, so a Dispatched shipment that was signed and paid shows both.
+A chip that would only repeat the status (for example ✓ Paid on a Paid shipment) is left off.
 
 <Tip>
-  You can add columns for **Booking #**, **Shipping Type**, **Trailer Type**, **Broker Fee**,
+  Use **Manage columns** to show, hide and reorder columns, or search to add one. You can add
+  columns for **Secondary ID**, **Booking #**, **Shipping Type**, **Trailer Type**, **Broker Fee**,
   **Carrier Fee**, **Lead Source**, **Tags**, **Email**, **Additional Phone**, **First Name** /
   **Last Name**, **Comment**, **Drop-off Date**, **Open Trailer Price** / **Enclosed Trailer
   Price**, **Distance**, **Driver Location**, **User Agreement**, **Not interested / opted out**,
   **Customer ID #** / **Customer ID Type**, **Vehicle Year**, **Vehicle VIN**, **Vehicle Runs?**,
-  **Internal ID** and **Chat ID**. Set the table up once for how your desk actually works.
+  **Internal ID** and **Chat ID**. **Reset** puts the default columns back. Set the table up once for
+how your desk actually works.
 </Tip>
 
 ---
 
 ## Add a shipment by hand
 
-**+ Add Shipment** on the toolbar (or **New shipment** in the top bar) opens **Add Shipment**:
+**Add Shipment** on the toolbar (or **New shipment** in the top bar) opens **Add Shipment**:
 customer, vehicles, pick-up and delivery, dates, trailer type and price. You need permission to add
 shipments.
 
@@ -152,9 +196,11 @@ why it stopped.
 
 ## Exporting
 
-Open the gear on the Shipments toolbar and choose **Export…** to export the current list with its
-filters. Shipments can also be exported from **Settings → Reports**, where you can filter first and
-save the export configuration for next time. See [Reports](/settings/reports).
+Open the gear on the Shipments toolbar and choose **Export...**. In **Export Leads**, pick
+**Current view** (the rows on this page) or **All matching leads** (every lead that matches your
+filters), name the file and click **Export**. The file is a CSV whose columns match the visible
+columns of the table. Shipments can also be exported from **Settings → Reports**, on the **Overview** tab, where you
+can tick **Save this export configuration** and reuse it later from **Saved exports**. See [Reports](/settings/reports).
 
 ---
 

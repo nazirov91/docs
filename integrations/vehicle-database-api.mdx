@@ -44,8 +44,15 @@ your page works.
   The key is visible to anyone who reads your page's source, exactly like the widget's own key.
   That is fine — it can only *read* a public catalogue and it is rate-limited — but tell us the
   domain(s) your form runs on and we will **pin the key to them**. A pinned key refuses requests
-  from any other website, so a copied key is useless elsewhere.
+  from any other website, so a copied key is useless elsewhere. A pin like `*.example.com` covers
+  `example.com` and every subdomain.
 </Warning>
+
+<Note>
+  A pinned key checks the request's `Origin` (or `Referer`) header, which browsers send for you. A
+  request with neither, such as one from a server-side script, is refused with `origin_not_allowed`.
+  Call a pinned key from the visitor's browser.
+</Note>
 
 ---
 
@@ -64,7 +71,7 @@ GET /api/v1/vehicles/years
 { "data": [2027, 2026, 2025, 2024, "…", 1950] }
 ```
 
-Newest first.
+Newest first. Only the curated catalogue is served, not every vehicle a lead provider ever posted.
 
 ### Makes for a year
 
@@ -107,12 +114,15 @@ GET /api/v1/vehicles/models?year=2021&make=Honda
 `id` from the makes call. `type` is the vehicle type BeRocker prices by; pass it along as
 `vehicle_type` when you save the lead and the quote is exact.
 
-An unknown make answers `422` with `"code": "unknown_make"`. A real make that simply has no models
-in that year answers `200` with an empty `data`.
+An unknown make answers `422` with `"code": "unknown_make"` and `"errors": { "make": "Unknown make." }`.
+A real make that simply has no models in that year answers `200` with an empty `data`.
+
+`year` is required on `makes`, `models` and `lookup`, and must be a whole number from 1900 to 2100.
+`make` is required on `models` and `lookup`, and `model` on `lookup`.
 
 <Tip>
-  Both `makes` and `models` take an optional `q` parameter that filters by substring — handy for a
-  type-ahead field: `GET /api/v1/vehicles/models?year=2021&make=Honda&q=civ`.
+  Both `makes` and `models` take an optional `q` parameter (up to 64 characters) that filters by
+  substring, ignoring case — handy for a type-ahead field: `GET /api/v1/vehicles/models?year=2021&make=Honda&q=civ`.
 </Tip>
 
 ---
@@ -201,8 +211,9 @@ to your [Lead save URL](/integrations/custom-quote-form):
 </script>
 ```
 
-The lists come back with an `ETag` and a `Cache-Control: max-age`, so the browser reuses them for
-the next visitor without another request; you do not need to cache anything yourself.
+The lists come back with an `ETag` and a `Cache-Control: private, max-age` (10 minutes), so the
+browser reuses them without another request; you do not need to cache anything yourself. A request
+that sends the `ETag` back in `If-None-Match` gets an empty `304` when the list has not changed.
 
 ---
 
@@ -213,13 +224,13 @@ Every error is JSON with a human `message` and a stable `code`:
 | Status | `code` | Meaning |
 | --- | --- | --- |
 | `401` | `missing_api_key` | No key in the header, bearer token or `api_key` parameter. |
-| `401` | `invalid_api_key` | The key does not exist. Repeated guesses from one IP are throttled. |
+| `401` | `invalid_api_key` | The key does not exist. After 30 such requests in a minute from one IP, that IP gets `429` `rate_limited`. |
 | `401` | `api_key_expired` / `api_key_revoked` | The key is no longer valid — ask for a new one. |
 | `403` | `api_key_suspended` | We paused the key. Contact support. |
 | `403` | `origin_not_allowed` | The key is pinned to other domain(s). Tell us the new one. |
-| `422` | `unknown_make`, or `errors` naming the field | A parameter is missing or wrong. |
+| `422` | `unknown_make`, or no `code` and `errors` naming the field | A parameter is missing or wrong. |
 | `429` | `rate_limited` | Too many requests this minute. Wait `Retry-After` seconds. |
-| `429` | `daily_limit_exceeded` | The key's daily cap is reached; resets at midnight UTC. |
+| `429` | `daily_limit_exceeded` | The key's daily cap is reached; resets at midnight UTC. `Retry-After` says how long until then. |
 
 Each key has a **per-minute rate limit** (300 by default — a form makes three requests per visitor,
 so that is a busy site) and, if we agreed one, a daily cap. Successful responses carry

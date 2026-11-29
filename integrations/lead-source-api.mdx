@@ -13,16 +13,20 @@ an agent.
 
 <Steps>
   <Step title="Create the source">
-    **Settings → Lead Management → Lead sources → + Add new source**. Give it a name; optionally a
-    plan name and per-lead price.
+    **Settings → Lead Management → Lead sources → Add new source**. Only **Lead source name** is
+    required. Choose a **Lead cost model** (**Fixed price per lead** or **% split of collected
+    payments**) if the source costs you money.
+
+    If the leads come from an outside provider, **Add lead provider** does the same and also emails
+    the provider the URL and the instructions in one step.
   </Step>
   <Step title="Copy the URL">
     In the **URLs** column, click the copy icon next to **Lead save URL**.
   </Step>
 </Steps>
 
-<Frame>
-  <img src="/images/lead-source-copy.png" alt="Copying a lead source endpoint URL from the URLs column" />
+<Frame caption="1 Add new source · 2 Lead save URL · 3 Status">
+  <img src="/images/help/lead-source-api-copy-url.png" alt="The Lead Source table with two active sources, Northstar Leads and Social Media, each with a Lead save URL copy icon in the URLs column, and the Add lead provider and Add new source buttons at the top right." />
 </Frame>
 
 The URL looks like:
@@ -45,7 +49,8 @@ https://app.berocker.com/api/v1/auto-logistics/client/webhooks/lead/<your-api-ke
 
 <Warning>
   Treat the URL like a password. Anyone who has it can create leads in your account. If it leaks,
-  delete the source and create a new one.
+  delete the source and create a new one. Setting the source's **Status** to **Inactive** or
+  **Blocked** also stops the URL from accepting leads.
 </Warning>
 
 ---
@@ -67,14 +72,14 @@ Content-Type: application/json
 | --- | --- | --- |
 | `first_name` | string | Must not be empty. |
 | `phone` | string | Normalised on arrival; any common US format is fine. |
-| `vehicles` | array | At least one vehicle. |
+| `vehicles` | array | At least one vehicle. `Vehicles` (capital V) is accepted too. |
 
 ### Customer and route
 
 | Field | Type | Notes |
 | --- | --- | --- |
 | `last_name` | string | |
-| `email` | string | |
+| `email` | string | Not checked for format. |
 | `additional_phone` | string | A second number for the customer. |
 | `origin_city`, `origin_state` | string | Optional if you send a ZIP — BeRocker back-fills city and state from it. |
 | `origin_postal_code` | string | |
@@ -90,25 +95,32 @@ Content-Type: application/json
 | --- | --- | --- |
 | `ship_date` | date | The requested pickup date. |
 | `drop_off_date` | date | |
-| `transport_type` | string | `open` (default) or `enclosed`. |
+| `transport_type` | string | `enclosed` (or `Enclosed`) for enclosed. Anything else, or nothing, means open. |
 | `comment_from_shipper` | string | Free text from the customer. |
 | `customer_comments` | string | |
 | `secondary_id` | string | Your own reference — shown as **Secondary ID** in the CRM. |
 | `booking_number` | string | |
-| `customer_id_type` | string | `passport`, `driver_license` or `national_id`. |
+| `customer_id_type` | string | `passport`, `driver_license` or `national_id`. Any other value is refused. |
 | `customer_id_number` | string | |
 
 <Note>
-  The cost of a lead is not taken from the payload — it is always the source's **Per Lead Price**
-  from the Lead sources table. Send leads with a different price through a different source.
+  The cost of a lead is not taken from the payload. It comes from the source's **Lead cost model**:
+  the **Per Lead Price** for a fixed-price source, or nothing at first for a **% split of collected
+  payments** source, whose cost then follows the payments collected on the lead. Send leads with a
+  different price through a different source.
 </Note>
 
+<Warning>
+  On the source named **Website** (your own website form), a lead whose `phone`,
+  `additional_phone` or `email` is one of your company's own is refused with a `422` naming that
+  field, because automated messages to it would loop back to you. Test with a personal number.
+</Warning>
+
 <Note>
-  Some BeRocker editions can also take a **pickup window** (a first and last day) or a **pickup
-  timeframe** ("how soon") instead of a single date. Those fields are optional, are ignored by every
-  other edition, and are documented separately in
-  [Lead Source API with pickup windows](/integrations/pickup-windows-api). If you are a lead provider
-  posting on behalf of a customer, `ship_date` is all you need.
+  BeRocker takes a single pickup date, `ship_date`. Fields it does not know, such as a pickup window,
+  are ignored rather than refused. Some white-label editions built on BeRocker take a pickup window
+  or timeframe as well; that is described separately in
+  [Lead Source API with pickup windows](/integrations/pickup-windows-api).
 </Note>
 
 ### Each vehicle
@@ -119,9 +131,9 @@ Content-Type: application/json
 | `vehicle_make` | string | Also accepted as `make`. |
 | `vehicle_model` | string | Also accepted as `model`. |
 | `vehicle_type` | string | See the list below. |
-| `vehicle_inop` | boolean | `true` if the vehicle does not run. |
+| `vehicle_inop` | boolean | `true` if the vehicle does not run. Send a real boolean: any non-empty value, including the text `"false"`, counts as inoperable. |
 | `vin` | string | |
-| `is_custom` | boolean | `true` for a free-text vehicle that is not in the catalogue. |
+| `is_custom` | boolean | `true` for a free-text vehicle that is not in the catalogue. `"false"` and `0` count as false. |
 
 **Vehicle types:** `Car`, `sedan`, `Coupe`, `Convertible`, `SUV`, `Van`, `Pickup`,
 `pickup_2_doors`, `pickup_4_doors`, `Motorcycle`, `ATV`, `Boat`, `RV`, `Travel Trailer`, `Other`.
@@ -191,20 +203,22 @@ A validation failure answers `422`. `message` is the first few field messages jo
 { "message": "The first name field is required.", "errors": { "first_name": "The first name field is required." } }
 ```
 
-A key that does not exist, or whose lead source is **Disabled**, answers `403` with
-`"message": "Invalid credentials"`.
+A key that does not exist, or whose lead source's **Status** is not **Active**, answers `403`
+with `"message": "Invalid credentials"`.
 
 <Note>
   The same submission (same contact, route, date and vehicles) posted again within 30 minutes —
   a provider retry, for instance — is answered with the lead already created rather than a
-  duplicate.
+  duplicate. This holds across all of your company's sources, so the same enquiry sent through two
+  of your forms becomes one lead.
 </Note>
 
 ---
 
 ## 6. Checking the price — `booking-status`
 
-One read-only endpoint sits next to the save URL, under the same key. Your own quote form uses it
+Two read-only endpoints sit next to the save URL, under the same key. This one is the one most forms
+need. Your own quote form uses it
 to know when the automatic quote is ready; the walkthrough is in
 [Build your own quote form](/integrations/custom-quote-form).
 
@@ -227,6 +241,16 @@ Whether the automatic quote for a lead you just saved is ready.
 
 The endpoint answers `404` for a lead that belongs to another organization.
 
+### Ports — `ports`
+
+```http
+GET /api/v1/auto-logistics/client/webhooks/lead/<api-key>/ports
+```
+
+Lists the ports your company works with, each with `id`, `name`, `city`, `state`, `zip`,
+`country`, `type`, `address`, `hours` and `storage_policy`. For a port-to-port shipment, send the
+chosen port's `id` as `origin_port_id` or `destination_port_id` in the save payload.
+
 ---
 
 ## 7. What happens next
@@ -236,8 +260,9 @@ The endpoint answers `404` for a lead that belongs to another organization.
     Attributed to the source whose URL you posted to.
   </Step>
   <Step title="It is assigned">
-    Per your [lead distribution](/settings/lead-distribution) rota — quotas, shift hours, and the
-    after-hours fallback.
+    By your [lead distribution](/settings/lead-distribution) rule. Every lead goes to someone: a
+    returning customer to the person who handled them last, otherwise whoever on shift is furthest
+    behind their share, and outside working hours your **When nobody is working** choice.
   </Step>
   <Step title="It may be quoted automatically">
     If **Auto Price** is on in [Pricing](/settings/pricing), and no vehicle is custom.
@@ -256,12 +281,12 @@ Send one lead with your own name and phone number and watch it arrive.
 | Symptom | Check |
 | --- | --- |
 | 404 | The URL path, including the trailing `/save`. |
-| 403 "Invalid credentials" | The key is wrong, or the lead source's **Status** is Disabled. |
-| 422 | `first_name`, `phone` and at least one vehicle are all required. |
-| Lead arrives but is not assigned | Distribution quotas are 0, or you are outside shift hours with no fallback. |
+| 403 "Invalid credentials" | The key is wrong, or the lead source's **Status** is **Inactive** or **Blocked**. |
+| 422 | `first_name`, `phone` and at least one vehicle are all required. On the **Website** source, the phone or email may be one of your company's own. |
+| Lead goes to an unexpected person | Check **When nobody is working** and people's shifts in [Lead distribution](/settings/lead-distribution). A returning customer goes back to whoever handled them last. |
 | Vehicle type is wrong | `vehicle_type` is not one of the listed values — BeRocker matches loosely, but exact values are safest. |
 | City and state are empty | Send `origin_postal_code` / `destination_postal_code` and they will be filled in. |
-| Nothing arrived at all | Check **Settings → Lead Management → Logs** — the raw payload is recorded there. |
+| Nothing arrived at all | A refused request (`403`, `422`) creates no lead and leaves nothing in the CRM; the response your sender got says why. Leads that were created are listed in **Settings → Lead Management → Logs** with their intake events. |
 
 <Tip>
   If your provider emails leads instead of posting them, use

@@ -6,8 +6,8 @@ description: "Connect the phone, email, load board, accounting, marketing and pa
 **Settings → Integrations** is where BeRocker plugs into the outside world. Nothing goes out (no
 text, no email, no load board post) until something here is connected.
 
-<Frame>
-  <img src="/images/settings/integrations.png" alt="The Integrations page grouped into Communications, Email, Load boards and Other" />
+<Frame caption="1 Status · 2 Configure · 3 Dialpad">
+  <img src="/images/help/integrations-communications.png" alt="The Communications group on the Integrations page with all seven cards loaded: Twilio, Vonage, Telnyx and Quo with Configure, RingCentral with Status: Active, Zoom Phone with Connect Zoom and Manual setup, and Dialpad with Connect, every other card showing Status: Not connected." />
 </Frame>
 
 The page is grouped into **Communications**, **Email**, **Load boards**, **Marketing** (only when
@@ -16,7 +16,8 @@ is turned on for your account) and **Other**. You see only the cards your role a
 
 Every card shows the provider, a one-line description, its **Status** (**Active**, **Disabled**
 or **Not connected**) and its buttons. Most cards have **Configure**; the exceptions are listed
-with each group below.
+with each group below. People whose role can see a card but not set it up see the card without its
+buttons.
 
 <Info>
   You only need the services you actually use. For a working CRM you need at least **one
@@ -92,7 +93,7 @@ key** and save a new one.
 | Provider | What it does |
 | --- | --- |
 | **SendGrid** | An email service by Twilio for bulk campaigns and transactional email automation. |
-| **Gmail** | Send and receive chat emails through each team member's own Gmail or Google Workspace mailbox. |
+| **Gmail** | Send and receive chat emails through each team member's own Gmail or Google Workspace mailbox. Shown only when Gmail is available for your company. |
 | **Mailgun** | A developer-friendly API platform for transactional and marketing email deliverability. |
 
 Setup guides: [SendGrid](/integrations/email/sendgrid/sendgrid-setup) ·
@@ -119,7 +120,23 @@ Card buttons that differ from **Configure**:
 
 - **CentralDispatch**: **Integrate** until connected; then **Test Connection** and **Disconnect**; **Reconnect** and **Disconnect** when the connection has expired.
 - **SuperDispatch**: **Configure**, and once connected **Test Connection** and **Webhook Status**.
-- **LongMile**: **Connect LongMile** (or **Reconnect LongMile**) and **Disconnect**.
+- **LongMile**: **Connect LongMile** (or **Reconnect LongMile**) while not connected, **Test
+  Connection**, and **Disconnect** once connected. LongMile lookups work on a free allowance before
+  you connect (*Lookups work on the LongMile free allowance. Connect your account for the full
+  quota.*); **About LongMile** explains more. Disconnecting puts you back on the free allowance.
+
+### Central Dispatch: Test Connection
+
+**Test Connection** on the CentralDispatch card opens **Central Dispatch Connection**. It shows the
+connected account, **Your Central Dispatch plan** and what it includes, **Live dispatch updates**
+with a **Turn on live updates** button when they are off, **Price checks this month** (*… of …
+used*), **Token Health** and the **API Tests** with their results.
+
+<Tip>
+  Turn on live updates so loads dispatched on Central Dispatch move to picked up and delivered by
+  themselves.
+</Tip>
+
 
 Setup guides: [Central Dispatch](/integrations/loadboards/centraldispatch) ·
 [Super Dispatch](/integrations/loadboards/superdispatch) ·
@@ -152,8 +169,8 @@ Shown only when your account has Marketing and your role manages Marketing setti
 | **QuickBooks** | Sends booked orders, payments and refunds to QuickBooks Online automatically, as invoices, payments and refund receipts. |
 
 The card shows a **Status** (**Not connected**, **Connected, finish setup**, **Sending orders**, **Paused**,
-**Reconnect needed** or **Turned off**) and **Connect**, **Finish setup** or **Configure**, and
-**Disconnect** buttons. **Disconnect** asks you to confirm: nothing more will be sent, and what is
+**Reconnect needed** or **Turned off**) and **Connect** (or **Reconnect**), **Finish setup** or
+**Configure**, and **Disconnect** buttons. Only people whose role can connect QuickBooks see it. **Disconnect** asks you to confirm: nothing more will be sent, and what is
 already in QuickBooks stays there. The card appears once QuickBooks is turned on for your account;
 contact BeRocker support if you do not see it.
 
@@ -171,19 +188,24 @@ Under **Other**. The card also shows the **Connected CC Gateway** and whether yo
 **Configure** opens **Settings → Integrations → Payment Gateways**, where you connect the
 processors. Each card has a **Set as default card payment option** radio and a **Payment fee
 (%)** field. The fee is a percentage added on top of what you charge, and only the default
-processor's fee is applied.
+processor's fee is applied, whatever card the customer uses. Leave it empty or 0 for no fee; enter
+3 and charging $200 bills the customer $206.00. The customer sees the breakdown on the charge screen
+and on their emailed receipt. Click **Update Info** at the top to save; **Back** returns to
+Integrations.
 
-<Frame>
-  <img src="/images/settings/payment-gateways.png" alt="The Payment Gateways page" />
+<Frame caption="1 Set as default card payment option · 2 Payment fee (%) · 3 Update Info">
+  <img src="/images/help/integrations-payment-gateways.png" alt="The top of the Payment Gateways page: Back and Update Info buttons, the How the payment fee works box with its $200 examples, and the Stripe card with Set as default card payment option selected, an empty Payment fee (%) box and the Integrate button." />
 </Frame>
 
-| Card (in page order) | Type |
+| Card (in page order) | What you enter |
 | --- | --- |
-| [Stripe](/integrations/payment/stripe) | Charges the card |
-| [Square](/integrations/payment/square) | Charges the card |
-| [RevitPay](/integrations/payment/revitpay) | Charges the card (Username, Password, Source Key) |
-| [AuthorizeNet](/integrations/payment/authorize-net) | Charges the card |
+| [Stripe](/integrations/payment/stripe) | Connect with **Integrate**; charges the card |
+| [Square](/integrations/payment/square) | Connect with **Integrate**; charges the card |
+| [AuthorizeNet](/integrations/payment/authorize-net) | **Login ID**, **Transaction Key**, **Signature Key**; charges the card |
 | [Zelle](/integrations/payment/zelle) | Record-only bank transfer (**Zelle Email** and **Zelle Number**) |
+
+Each processor card shows only to people whose role can connect that processor. The RevitPay card is
+currently not shown on this page.
 
 <Info>
   Only **Stripe**, **Square** and **Authorize.Net** can tell whether a saved card is credit, debit or

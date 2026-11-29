@@ -1,131 +1,276 @@
 ---
 title: "Lead distribution"
-description: "Decide who gets which leads, how many a day, during which hours, and where leads go when nobody is on shift."
+description: "How BeRocker decides who gets each new lead: shares, working hours, daily maximums, breaks, returning customers and what happens when nobody is working."
 ---
 
-**Settings → Lead Management → Lead distribution** is the rota for incoming leads. Every lead that
-arrives is assigned to an agent according to what you set here.
+**Settings → Lead Management → Lead distribution** decides which person gets each new lead. You
+add the people who should take leads, and BeRocker shares new leads between them by one rule:
 
-<Frame>
-  <img src="/images/settings/lead-distribution.png" alt="The Lead distribution table with a row per agent and a column per day" />
+> Each lead goes to whoever is furthest behind their share over the last 7 days. If two people are
+> level, it goes to the one who has waited longest.
+
+The screen also shows you, live, who gets the next lead and why, and warns you when something on the
+list means every lead is about to land on one person.
+
+<Frame caption="1 Next lead goes to · 2 Who takes leads · 3 Add a person">
+  <img src="/images/help/lead-distribution-overview.png" alt="The Lead distribution tab with the Nobody is working right now notice and its fix buttons, the Next lead goes to card (Priya Patel, Taking leads now 0 of 10, 33 leads in the last 7 days, last lead 10 h ago to Daniel), and the first three person cards under Who takes leads, all switched off; the Add a person button is greyed out." />
 </Frame>
 
 ---
 
-## The table
+## Which leads are shared out
 
-One row per **Team / Broker**, one column per day:
+The rule places every lead that arrives on its own: leads from your website quote form and your
+lead providers, leads created by [Email parsing](/settings/email-parsing), replies to
+[Marketing](/using/marketing) emails, shipments created through the [API](/settings/developer),
+and leads you bring in with **Import data**
+([Lead management](/settings/lead-management)). A lead you add yourself in the CRM stays with the
+person you choose; the rule does not touch it.
 
-**Mon · Tue · Wed · Thu · Fri · Sat · Sun · Timezone · Can exceed limit · Status**
+---
 
-People are grouped under their team. Each day cell is that agent's **leads per day** quota, and a
-**Total leads** row at the bottom adds up each day.
+## How a new lead is assigned
+
+When a lead arrives, BeRocker works through these steps in order and stops at the first one that
+names somebody.
+
+<Steps>
+  <Step title="Pick the list">
+    If the lead's source has [its own team](#a-different-team-for-one-lead-source) and at least one
+    person on that team with an active account is switched on, the lead uses that team. Otherwise it
+    uses the company-wide list (everyone under **Who takes leads**).
+  </Step>
+  <Step title="Same customer, same route">
+    If the same customer already sent you the same route, the person who has that earlier lead keeps
+    the new one. This only happens when **Returning customers go back to the person who helped them
+    before** is on, and that person is on the list, switched on and not on a break.
+  </Step>
+  <Step title="Returning customer">
+    If the customer's phone number or email matches a lead from the last 365 days, the lead goes back
+    to the person who handled that customer most recently, as long as they are on the list, switched
+    on and not on a break. If that person no longer qualifies, the one before them is tried. Working
+    hours and daily maximums do not matter here. This step is skipped when the returning customers
+    switch is off.
+  </Step>
+  <Step title="Take turns between the people working now">
+    Everyone on the list who is switched on, not on a break, working today, inside their working
+    hours and under today's maximum is in the running. The lead goes to the one furthest behind their
+    share over the last 7 days. If two are level, it goes to whoever has waited longest since their
+    last lead (someone who has never had one goes first).
+  </Step>
+  <Step title="Everyone working is at their maximum">
+    If people are working but every one of them has reached today's maximum, the maximum gives way:
+    they keep taking turns by the same rule, so the lead still goes to someone who is working.
+  </Step>
+  <Step title="Nobody is working">
+    If nobody on the list is working right now (night, a day off, everyone on a break), your choice
+    under [When nobody is working](#when-nobody-is-working) decides.
+  </Step>
+  <Step title="Nobody is switched on at all">
+    If nobody on the list is switched on, the lead still goes to someone so it is never lost: the
+    person saved under **Always give it to one person**, if there is one and their account is active;
+    otherwise someone on the list with an active account, by the same turn rule; otherwise someone
+    in the company who can hold a lead.
+  </Step>
+</Steps>
+
+Every lead the rule places gets a **Lead assigned** entry in its lifecycle log (the **Logs** tab of
+Lead Management) with one plain sentence saying why, for example *"Sam was furthest behind over the last 7 days: 3 of 12 leads, against a share of
+33.3%."* or *"Returning customer. Sam has handled this customer before."*
+
+<Note>
+  Only leads that arrived on their own count towards the 7 days and towards today's number. Leads
+  added by hand are not counted. "Today" starts at midnight in your company's time zone.
+</Note>
 
 <Info>
-  A quota of **0** means that agent gets no leads that day. That is how you exclude someone without
-  deactivating them.
+  When several leads arrive at the same moment (a provider sending a batch, a mailbox read in one
+  pass), they are placed one at a time, so each one sees the turn the previous one took.
 </Info>
 
 ---
 
-## Working hours per day
+## Next lead goes to
 
-Click a day cell and you get a small panel with:
+The card at the top is a live preview of the rule for a brand-new customer:
 
-| Control | What it does |
+| Item | What it shows |
 | --- | --- |
-| **Available 24 hours** | On by default. Leads can arrive for this agent at any hour. |
-| **Start / End** | Turn the switch off to set a shift window instead. |
-| **Apply M-F** | Copy this cell to Monday to Friday. |
-| **Apply to all** | Copy this cell to every day of the week. |
+| **Next lead goes to** | The person who would get a new lead right now, and the reason in one sentence. **Nobody right now** if no one could get it. |
+| **Taking leads now** | How many people on the list can take a lead at this moment, out of everyone on it. |
+| **Leads, last 7 days** | Leads this list received in the last 7 days. |
+| **Last lead** | When the most recent lead arrived and who got it. |
 
-Under each cell you will see either `24h` or the window you set, so the rota is readable at a
-glance.
+<Frame caption="1 Next lead goes to · 2 Taking leads now · 3 Last lead">
+  <img src="/images/help/lead-distribution-next.png" alt="The Next lead goes to card showing Priya Patel with the reason Nobody was working. Priya Patel was next in turn, and the facts Taking leads now 0 of 10, Leads, last 7 days 33 and Last lead 10 h ago, to Daniel." />
+</Frame>
 
-**Timezone** is per agent, so someone working from another state gets leads during *their* hours.
-Leave it on **Org default** to use your company's time zone.
+### Warnings
+
+When something needs your attention, a notice appears above the list, for example **Nobody is set
+up to take leads**, **Nobody is switched on**, **Nobody is working right now**, **Only Sam is on the
+list** or **Only Sam can get leads right now**. It says where new leads will go until that changes
+and, when you can change lead distribution, offers buttons that fix it in one click, such as
+**Switch Sam on**, **End Sam's break**, **Change Sam's hours** or **Raise Sam's daily max**.
+
+<Frame caption="1 Nobody is working right now · 2 Switch Ethan Brooks on · 3 Change Priya Patel's hours">
+  <img src="/images/help/lead-distribution-notice.png" alt="The Nobody is working right now notice saying new leads go to Priya Patel, next in turn, with fix buttons to switch several people on and to change Priya Patel's, Maria Lopez's and Jake Turner's hours." />
+</Frame>
 
 ---
 
-## Can exceed limit
+## Who takes leads
 
-Ticked, an agent can be given leads beyond their daily quota when volume spikes and nobody else is
-available. Unticked, the quota is a hard ceiling.
+Each person on the list has a card. The next in line comes first, then everyone taking leads, then
+everyone else.
+
+| Part of the card | What it means |
+| --- | --- |
+| **Status** | **Next in line**, **Taking leads**, **Switched off**, **On a break until …**, **Day off · back …**, **Off until …**, **Reached today's N** or **Account not active**. |
+| **Takes leads** | The switch that puts the person in or out of the turns on this list. Their settings are kept while they are off. |
+| **Last 7 days** | How many of this list's leads they got in the last 7 days, as a count and a percentage. The mark on the bar is their share, so you can see at a glance who is behind. |
+| **Share** | **Equal** or **Set**, with the percentage they are aiming for. |
+| **Working hours** | A summary such as *Any time* or *Mon–Fri, 9:00 AM–6:00 PM*. |
+| **Most per day** | Their daily maximum, or **No limit**. |
+
+Click **Share**, **Working hours** or **Most per day** to open that person's settings.
+
+<Frame caption="1 Takes leads · 2 Last 7 days · 3 Most per day">
+  <img src="/images/help/lead-distribution-person-card.png" alt="Jake Turner's person card with the status pill Off until Sun 10:00 AM, the Takes leads switch on, the Last 7 days bar at 9 of 33 (27%) with its share mark, and the rows Share Set 33%, Working hours Different by day and Most per day Different by day." />
+</Frame>
+
+### Add a person
+
+Click **Add a person** and pick someone. Only people with an active account can be added. They start
+switched on, with an equal share, working any time every day, with no daily limit. You can change
+that straight after.
+
+### A person's settings
+
+The settings window has three parts. Changes apply to the next lead once you click **Save**.
+
+**Share of leads**
+
+- **Equal with everyone else** splits the leads evenly. The window shows what that is today.
+- **A set share** gives this person a fixed percentage (0.01% to 100%) of new leads.
+
+People without a set share split whatever the set shares leave over. If the set shares already add
+up to the whole, each person without one gets the average set share, so nobody is left with nothing.
+When someone is not in the running, their slice is spread over the others in proportion.
+
+**Working hours**
+
+- **Same hours every working day** on: pick the working days, set **From** and **To**, and a
+  **Most leads per day**. Tick **Any time, every day** for someone who takes leads around the clock.
+- **Same hours every working day** off: each day has its own **Working** / **Day off** switch,
+  **From**, **To** and **Most per day**.
+- Leave **From** and **To** empty for any time that day. Set both or neither.
+- An overnight shift such as 10:00 PM to 6:00 AM works; it belongs to the day it starts on.
+- Leave **Most leads per day** empty for no limit. Once the person reaches it, the others get the
+  leads first; if everyone working has reached theirs, the turns carry on. The lowest maximum is 1.
+  To stop someone getting leads on a day, make it a **Day off** instead.
+- **Time zone**: the zone their hours are read in. **Company time zone** uses your company's.
+
+**Take a break**
+
+Pause someone without changing their schedule: **1 hour**, **Rest of today** (until midnight in your
+company's time zone) or **Until a date** (back at the start of the day you pick). They come back into
+the turns automatically when the break ends, or click **End break now**. While on a break they are
+skipped, returning customers included.
+
+**Remove from the list** at the bottom takes the person off this list. They stop getting new leads
+from it.
+
+<Frame caption="1 Same hours every working day · 2 Most leads per day · 3 Time zone">
+  <img src="/images/help/lead-distribution-editor-hours.png" alt="The Working hours part of Grace Thompson's settings window with Same hours every working day switched on, Any time, every day ticked so the day buttons and From/To show Any time, Most leads per day empty (No limit), and Time zone New York – Eastern (UTC-05:00)." />
+</Frame>
 
 <Tip>
-  Give it to your strongest closers and leave it off for new agents. Nothing burns a good lead like
-  giving it to someone with fifteen already open.
+  The **Takes leads** switch is the quickest way to take someone out for a while. A break is better
+  when you know when they are back, because it ends by itself.
 </Tip>
 
 ---
 
-## After-hours fallback
+## When nobody is working
 
-> Leads that arrive when no agent is on shift are assigned to this person.
+This card decides where a lead goes when it arrives at night, on a day off, or whenever nobody on
+the list is working.
 
-Pick a user, or leave it as **No fallback (hold)** and leads wait until someone comes on shift.
-Only people whose role can change lead distribution can change it.
+| Choice | What happens |
+| --- | --- |
+| **Keep taking turns between everyone who takes leads** (Recommended) | Everyone who is switched on takes turns by the same rule, ignoring hours, days off and daily maximums. People on a break sit it out unless everyone is on a break. A company that never chose gets this. |
+| **Give it to whoever starts work next** | The person whose next working window opens soonest in the coming week. If several start at the same minute, they take turns. If nobody has hours coming up, it falls back to taking turns. |
+| **Always give it to one person** | Pick the **Person**. If that person's account is no longer active, it falls back to taking turns. |
 
-<Warning>
-  If you set shift windows but no fallback, a lead arriving at 2am sits unassigned until morning. If
-  you sell on speed of response, name a fallback.
-</Warning>
+Choosing **Always give it to one person** saves nothing until you pick the person.
 
 ---
 
-## Filtering by lead source
+## Extras
 
-If you buy leads from several providers and want them to go to different people:
+- **Returning customers go back to the person who helped them before** (on by default). Matched by
+  phone or email. Turn it off to share returning customers out like any other lead.
+- **Also email every new lead to**: click **Add someone** to copy up to 10 active people, such as
+  the owner, on the new-lead email the assigned person gets. The copy goes out only when the
+  new-lead email to your team is switched on in [Notifications](/settings/notifications).
+
+<Frame caption="1 Keep taking turns between everyone who takes leads · 2 Returning customers go back to the person who helped them before · 3 Also email every new lead to">
+  <img src="/images/help/lead-distribution-rules.png" alt="The When nobody is working card with Keep taking turns between everyone who takes leads (Recommended) selected and two other choices, beside the Extras card with the returning-customers switch on and Also email every new lead to with nobody else added and an Add someone button." />
+</Frame>
+
+These two cards appear only on the company-wide list, and apply to every list, source teams
+included.
+
+---
+
+## A different team for one lead source
+
+If you buy leads from several providers and want one provider's leads to go to particular people,
+open **A different team for one lead source** at the bottom of the screen.
 
 <Steps>
-  <Step title="Add the source">
-    Above the table is a row of tags starting with **LP Not specified**: the general rota used
-    for every source without its own. Click **Add specified lead provider**, pick the source in
-    the **Add custom distribution for** dialog and **Apply**. It appears as a new tag.
+  <Step title="Set up a source">
+    Click **Set up a source** and choose an active lead source. The screen switches to that source
+    (**Showing** at the top) and opens **Add a person**.
   </Step>
-  <Step title="Set quotas for that source only">
-    Click the tag to switch the table to that source. Set 0 for the agents who should never get
-    that provider's leads, and a real quota for the ones who should.
+  <Step title="Add that source's people">
+    Add the people who should get this source's leads and set their shares, hours and maximums.
+    These settings are separate from the company-wide list, and the 7-day counts here are this
+    source's leads only.
   </Step>
-  <Step title="Repeat per source">
-    Each source keeps its own rota. The **×** on a tag removes that source's custom rota after you
-    confirm *Are you sure delete this provider?*, and the source falls back to **LP Not specified**.
+  <Step title="Go back">
+    Click **Back to everyone** to return to the company-wide list. Sources with their own team are
+    listed in the card; click one to see and change its team.
   </Step>
 </Steps>
 
-This is how you keep expensive provider leads on your best agents while your website leads spread
-across the team.
+Leads from that source go only to its own people, by the same steps as above. If nobody on the team
+is switched on, its leads go to the company-wide list until somebody is, and the screen tells you
+so. To stop using a team, open the source and click **Remove this source's own team**; its leads
+follow the company-wide list again.
+
+<Frame caption="1 A different team for one lead source · 2 Set up a source">
+  <img src="/images/help/lead-distribution-sources.png" alt="The A different team for one lead source card expanded, with its explainer text and the Set up a source button; no source is set up yet." />
+</Frame>
 
 ---
 
-## Status
+## Other places that change lead distribution
 
-The per-row status switch turns distribution on or off for that agent without touching their
-quotas. Useful for holidays.
-
-The **Receives leads** switch on the People list in
-[Team and security](/settings/team-and-security) does the same thing from the other screen.
-
----
-
-## Setting it up for a new agent
-
-For brokers and dispatchers, the **Leads and pay** step of the **Add user** flow has a
-**Receives new leads** switch with **Leads per day** and **Working hours timezone**, so a new agent
-gets a rota at the moment you create them. See [Team and security](/settings/team-and-security).
+- The **Receives leads** switch on the People list in [Team and security](/settings/team-and-security)
+  switches a person on or off on every list at once. It only works for someone who is already set up
+  here.
+- For brokers and dispatchers, the **Leads and pay** step of adding or editing a user has
+  **Receives new leads**, **Most leads per day** and **Working hours time zone**. These change the
+  person's place on the company-wide list. Share, working hours and breaks are only on this screen.
 
 ---
 
-## Video: users, teams and lead distribution
+## Who can see and change it
 
-<iframe
-  className="w-full aspect-video rounded-xl"
-  src="https://www.youtube.com/embed/D5YYnlA0qu4"
-  title="Manage Your Team and Security Settings in BeRocker CRM"
-  frameBorder="0"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-></iframe>
+The tab is visible to people whose role can view lead distribution. Only people whose role can
+change lead distribution can edit; everyone else sees the same screen read-only.
 
 ---
 
@@ -136,6 +281,6 @@ gets a rota at the moment you create them. See [Team and security](/settings/tea
     Where the leads come from.
   </Card>
   <Card title="Team and security" icon="users" href="/settings/team-and-security">
-    The agents being assigned to.
+    The people being assigned to.
   </Card>
 </CardGroup>

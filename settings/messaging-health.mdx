@@ -11,9 +11,11 @@ description: "What your automated messaging is doing right now: the queue, how e
 > figures count only messages the network gave a definite answer about, and how much of the traffic
 > that was is shown beside them.
 
-<Frame>
-  <img src="/images/settings/templates-health.png" alt="The Messaging health tab showing the queue tiles, sending numbers table and sending limits" />
+<Frame caption="1 Texts per number per minute · 2 Quiet hours · 3 Spread the morning backlog over (minutes)">
+  <img src="/images/help/messaging-health-limits.png" alt="The Sending limits card with empty fields showing the default hints (Default 6, Default 8 AM to 10 PM, Default 90 minutes, Default 30%), the Quiet hours switch turned off, News goes out at night turned on, Rest a failing number automatically off, and a greyed Save button." />
 </Frame>
+
+In the New style of Templates, the same information is under **Delivery health**.
 
 ---
 
@@ -22,7 +24,7 @@ description: "What your automated messaging is doing right now: the queue, how e
 | Tile | What it tells you |
 | --- | --- |
 | **Waiting to send** | How many messages are queued, with how many are **due now**. |
-| **Backlog** | Roughly how long the queue takes to clear, at the current per-number-per-minute rate. |
+| **Backlog** | Roughly how long the queue takes to clear, at the current per-number-per-minute rate (shown underneath). |
 | **Held for the morning** | Messages the quiet window is holding. They go out when quiet hours open. |
 | **Opted out** | People asking to be left alone. |
 
@@ -47,7 +49,8 @@ One row per number, with a **"N need attention"** counter in the corner.
 | **Failure rate** | Failures as a share of messages with a definite answer. |
 | **Confirmed** | How much of this number's traffic got a definite answer at all. |
 
-A number in trouble is flagged **Needs attention** in red.
+A number in trouble is flagged **Needs attention** in red: its failure rate is over your **Failure
+rate worth flagging (%)** and at least 50 of its messages have a definite answer.
 
 <Info>
   Read the two together, as the screen itself says:
@@ -70,22 +73,21 @@ A number in trouble is flagged **Needs attention** in red.
 
 | Setting | What it does |
 | --- | --- |
-| **Texts per number per minute** | *Default 4.* Anything over this waits a few minutes and goes out in a later one, never dropped, never counted as a failure. Zero removes the limit. |
-| **Quiet hours** | Follow-ups and reminders send only between the hours below, in the **customer's** local time. Outside them they hold and go out the next morning. |
-| **Sending starts at** / **Last sends by** | The open window. *Customer's local time, not yours. Default 8 AM to 10 PM.* |
-| **Spread the morning backlog over (minutes)** | *Default 45.* Not a delay: messages held overnight go out between 8:00 and 8:45 instead of all at once on the hour. One number firing its whole backlog in a minute is what gets numbers flagged. Zero releases everything at opening. |
-| **Failure rate worth flagging (%)** | *Default 10%.* A number is only judged once **50** of its messages have a definite answer. |
-| **Opt-out line** | Added to the first automated text of a conversation and again once a month, not to every message, which would push many of them over a length boundary for nothing. |
-| **News goes out at night** | Quotes, confirmations, dispatches and delivery updates send when they happen. Follow-ups and reminders still wait for the morning. |
+| **Texts per number per minute** | *Default 6.* Anything over this waits a few minutes and goes out in a later one, never dropped, never counted as a failure. Zero removes the limit. |
+| **Quiet hours** | A switch, **off** until you turn it on. When on, follow-ups and reminders send only between the hours below, in the **customer's** local time. Outside them they hold and go out the next morning. News is separate (see **News goes out at night**). |
+| **Sending starts at** / **Last sends by** | The open window. *Customer's local time, not yours. Default 8 AM to 10 PM* (**Last sends by** 9 PM means sending stops at 10 PM). |
+| **Spread the morning backlog over (minutes)** | *Default 90.* Not a delay: messages held overnight go out between 8:00 and 9:30 instead of all at once on the hour. One number firing its whole backlog in a minute is what gets numbers flagged. Zero releases everything at opening. |
+| **Failure rate worth flagging (%)** | *Default 30%.* A number is only judged once **50** of its messages have a definite answer. |
+| **Opt-out line** | The wording added to texts; leave it empty for *Reply STOP to opt out*. It is added to the first automated text of a conversation and again once a month, not to every message, which would push many of them over a length boundary for nothing. |
+| **News goes out at night** | *On by default.* Quotes, confirmations, dispatches and delivery updates send when they happen. Follow-ups and reminders still wait for the morning. |
 | **Rest a failing number automatically** | *Off by default.* With it on, a number over the threshold stops sending until it recovers; its messages wait rather than fail. Leave it off to be told first. |
 
-Click **Save** when you are done.
+Click **Save** when you are done (it is greyed out until you change something).
 
-<Warning>
-  Quiet hours are worked out in the **customer's** local time, using your organization's time zone
-  as the base. If the time zone in [Business settings](/settings/business) is wrong, this is wrong
-  too.
-</Warning>
+<Info>
+  The **customer's** local time is worked out from the pickup (origin) address first, then the area
+  code of their phone number, and only if neither gives an answer, your company's working time zone.
+</Info>
 
 ---
 
@@ -99,7 +101,8 @@ Work down this list:
     not yet.
   </Step>
   <Step title="Is the quiet window holding it?">
-    A large **Held for the morning** count means exactly that.
+    A large **Held for the morning** count means exactly that. It only applies while **Quiet hours**
+    is switched on.
   </Step>
   <Step title="Is a number resting?">
     Look for **Needs attention**, and whether **Rest a failing number automatically** is on.

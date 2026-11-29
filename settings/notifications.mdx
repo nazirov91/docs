@@ -1,32 +1,43 @@
 ---
 title: "Notifications"
-description: "Choose which events notify you, and where, by email or SMS. Each person sets their own."
+description: "Set where your own alerts go by email or SMS, choose which events alert your team, and edit the wording of team alerts."
 ---
 
-**Settings → Notifications** controls what BeRocker tells *you* about. It is per-user: your settings
-do not affect anyone else on your team.
+**Settings → Notifications** controls the alerts BeRocker sends your team about leads, chats,
+payments and orders. Two parts work differently:
+
+- **Your notification channels** (the SMS number and email address your alerts go to) are yours
+  alone. Each person saves their own.
+- **The event switches** are shared by the whole company. Ticking or unticking an event on a channel
+  changes it for everyone, not only for you.
 
 <Frame>
   <img src="/images/settings/notifications.png" alt="The Notifications settings page with delivery details and the event list" />
 </Frame>
 
 <Info>
-  Notifications only fire for **leads assigned to you**. No assigned leads, no notifications.
+  Lead alerts go to the person the lead is **assigned to**, at the SMS number and email address that
+  person saved here. No assigned leads, no lead alerts.
 </Info>
+
+Everyone can open this page. Changing the event switches and sending a test need a role that can
+change notification settings.
 
 ---
 
 The page has two tabs: **Overview** (the settings below) and **Templates**, where you *edit the email & SMS
 messages your team receives for internal events (new lead, new offer, payments, orders…). Changes
 apply to your organization.* The Templates tab works like [Templates → Events](/settings/templates):
-pick an event, switch **Email / SMS**, edit and **Save changes**.
+pick an event, switch **Email / SMS**, edit and **Save changes**. Each team alert says *When it
+fires*, *Who receives it* and on which *Channels*. If you use the New style of Templates, this tab
+shows **Team alerts** (*What your team is told.*) in the same new look.
 
 ---
 
 ## Set where your notifications go
 
 Under **Notifications channels** there are two fields: an **SMS** number and an **Email address**.
-Fill them in and click **Save**.
+Fill them in and click **Save** (it is greyed out until you change one).
 
 Then use **Send test SMS** and **Send test email** (*Send yourself a test to confirm a channel
 works*) to confirm the destination actually receives something. Each is greyed out until the field
@@ -65,7 +76,7 @@ Below that is **Notifications events**, split into five tabs: **Leads**, **Chats
 
 Each row is one event (its name and description under **Options**), and each has a tick box per
 channel: **Email**, **SMS** and **Slack**. Tick the combinations you want; each tick is saved
-immediately. A channel whose contact detail is not saved yet shows a greyed box. Hovering says
+immediately and applies to the whole company. A channel whose contact detail is not saved yet shows a greyed box. Hovering says
 why, and clicking it offers to jump to the fields above.
 
 The Slack column reads **Slack (unavailable)**: Slack is disconnected for your organization, so it
@@ -135,7 +146,7 @@ There is no Save button for events: a tick applies as soon as you make it.
 
 Start narrow and add rather than starting wide and drowning:
 
-| If you are | Turn on |
+| If your team is | Turn on |
 | --- | --- |
 | A broker working leads | New Lead, New Hot Lead, New Message, User Wants Call, User Agree |
 | Handling money | Payment Failed, Payment Dispute, Payment Refund |
@@ -143,8 +154,8 @@ Start narrow and add rather than starting wide and drowning:
 | Watching the AI | Empty AI Response, AI Final Price Request, Price Issue |
 
 <Tip>
-  If you find yourself ignoring notifications, turn some off. An alert you ignore is worse than no
-  alert.
+  If your team finds itself ignoring notifications, turn some off. An alert you ignore is worse than
+  no alert. Remember that a switch changes it for everyone.
 </Tip>
 
 ---
@@ -157,6 +168,7 @@ Start narrow and add rather than starting wide and drowning:
 | A channel box is greyed out | That channel's number or email is not saved yet. Hover it for the reason; click it to jump to the fields. |
 | Too many | Untick event types. Payments and Orders are usually the noisy ones for a broker. |
 | Only some events arrive | Those events are unticked on that channel, or the lead is not assigned to you. |
+| A colleague changed what I get | The event switches are shared by the whole company. Agree as a team what stays on. |
 | Slack column is greyed out | Slack is unavailable for your organization, so it cannot be turned on. |
 
 ---

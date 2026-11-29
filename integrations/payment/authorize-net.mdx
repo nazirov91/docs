@@ -48,6 +48,12 @@ Authorize.Net is a payment gateway that sits in front of your own merchant accou
   </Step>
 </Steps>
 
+<Frame caption="1 Set as default card payment option · 2 Signature Key · 3 Payment fee (%)">
+  <img src="/images/help/authorize-net-card.png" alt="The AuthorizeNet card on the Payment Gateways page, not set as the default card payment option, with empty Login ID, Transaction Key and Signature Key boxes and a Payment fee (%) box showing 0." />
+</Frame>
+
+To remove Authorize.Net, clear all three credentials and click **Update Info**.
+
 ---
 
 ## Good to know
@@ -55,10 +61,11 @@ Authorize.Net is a payment gateway that sits in front of your own merchant accou
 Authorize.Net does not report card funding directly, but its Accept.js response exposes the card
 BIN, which BeRocker resolves — so it **can** honour a credit-cards-only processing fee.
 
-<Warning>
-  Authorize.Net payment links **expire after 15 minutes** and can only be paid once. A link an agent
-  sent half an hour ago is a dead URL — send a fresh one.
-</Warning>
+**Payment links stay open until they are paid or cancelled.** The link a customer receives is a
+BeRocker address, not Authorize.Net's own. Each time the customer opens it, BeRocker asks
+Authorize.Net for a fresh payment page, and that page gives them **15 minutes** to pay. A link sent
+yesterday still works; a customer who leaves the page open too long just opens the link again.
+Once the request is paid or cancelled, the link says so instead of showing a payment page.
 
 ---
 

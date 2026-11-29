@@ -30,6 +30,21 @@ Good deliverability is not one trick. It is the result of five systems working t
   </Card>
 </CardGroup>
 
+## In BeRocker
+
+- **A sending domain BeRocker set up for you.** When BeRocker creates a SendGrid sending domain
+  for your company, it also publishes that domain's SendGrid authentication records, an MX record
+  for replies, and a DMARC record in monitoring mode (`p=none`). There is nothing for you to add.
+- **Your own domain** (your own SendGrid or Mailgun account, configured on
+  **Settings → Integrations**). The SPF, DKIM and DMARC records are yours to publish at your DNS
+  provider, as described below.
+- **Gmail.** Mail sent through a connected Gmail mailbox goes out through Google. For a Google
+  Workspace address on your own domain, make sure SPF and DKIM are set up for Google Workspace.
+
+See [SendGrid — connect it to BeRocker](/integrations/email/sendgrid/configure-sendgrid-key),
+[Mailgun](/integrations/email/mailgun/how-to-configure-mailgun-in-berocker-settings) and
+[Gmail](/integrations/email/gmail).
+
 ## Why deliverability matters
 
 Inbox placement is mostly about trust. Mailbox providers look at whether your domain is authenticated, whether recipients expect your emails, whether they complain, and whether your sending patterns look stable.

@@ -6,7 +6,9 @@ description: "Get your BeRocker account from empty to taking live leads in about
 Work through these seven steps in order. Each one links to the full page if you want the detail.
 
 <Info>
-  Steps 1–3 are for **every user**. Steps 4–7 need an admin or manager role.
+  Steps 1–3 are for **every user**. Steps 4–7 change company-wide settings, so they need a role
+  that can open those Settings pages (an admin has them by default). The **Get started** checklist
+  in the sidebar walks admins through steps 4–7 too.
 </Info>
 
 ---
@@ -16,8 +18,9 @@ Work through these seven steps in order. Each one links to the full page if you 
 Go to [app.berocker.com](https://app.berocker.com) and sign in with the email and password your
 admin gave you.
 
-If your company requires two-factor authentication you will be asked for a code the first time.
-See [Team and security](/settings/team-and-security).
+If two-step authentication is required for you, the first sign-in asks you to choose how to get
+codes (Google Authenticator or Telegram). After that, every sign-in asks for a code. See
+[Team and security](/settings/team-and-security).
 
 ---
 
@@ -25,13 +28,19 @@ See [Team and security](/settings/team-and-security).
 
 **Settings → Profile.**
 
-Under **User Contacts**, add the phone number and email address you will use to talk to customers
-(pick **Call/SMS (same number)** so one number covers both calls and texts), and tick **Is
-Default?** on one of each. If you use RingCentral, click **Register** next to the number to
-authorise it.
+Under **User Contacts**, click **Add user contact** and add the phone number and email address you
+will use to talk to customers (pick **Call/SMS (same number)** so one number covers both calls and
+texts), and tick **Is Default?** on one of each. If you use RingCentral, click **Register** next to
+the number to authorise it.
+
+<Frame caption="1 Channel · 2 Provider · 3 Is Default?">
+  <img src="/images/help/quickstart-user-contacts.png" alt="The Add new user contact window shown empty: Channel, Provider (greyed until a channel is picked), Contact with its phone placeholder, Status, the Is Default? checkbox, and Cancel and Apply." />
+</Frame>
 
 <Warning>
-  Until you add a default SMS/call contact you cannot text or call customers from a chat.
+  Until you have an active default SMS or email contact, conversations assigned to you have nothing
+  to send from: the channel picker in the message box shows **No sender**. If you are a broker, the
+  top bar keeps reminding you until you have both a default Call and a default SMS contact.
 </Warning>
 
 Full page: [Profile](/settings/profile)
@@ -43,8 +52,9 @@ Full page: [Profile](/settings/profile)
 Five minutes here saves hours later — [Tour the CRM](/get-started/tour).
 
 The short version: **Inbox** is where you talk to customers, **Shipments** is the table of every
-lead, **Follow up** tells you who needs you today, and **Dispatch** is the live map of loads on the
-road.
+lead, **Follow up** tells you who needs you today, and **Dispatch** shows loads to post, carrier
+offers and loads on the road. Stuck? **Help** at the bottom of the sidebar has how-to videos, this
+Help Center and support tickets.
 
 ---
 
@@ -52,8 +62,9 @@ road.
 
 **Settings → Business.**
 
-Account name, address, time zone, MC and DOT numbers, logo and brand colours. These appear on every
-quote, contract, invoice and email you send.
+**Account details** (account name, address and time zone), **Business details** (website, privacy
+policy, support contacts, M.C and US DOT numbers) and **Branding** (logo, icon, brand and accent
+colours). Your address, website and logo appear on quotes, emails, contracts and your booking page.
 
 Full page: [Business](/settings/business)
 
@@ -67,11 +78,14 @@ Connect at least one from each row you need:
 
 | What for | Options |
 | --- | --- |
-| Calls and SMS | Twilio, RingCentral, Telnyx, Vonage, Quo, Zoom Phone |
-| Email | SendGrid, Mailgun, Gmail |
-| Load boards | Central Dispatch, Super Dispatch, LongMile |
-| Payments | Stripe, Square, Authorize.Net, RevitPay |
-| Accounting | QuickBooks |
+| Calls and SMS (**Communications**) | Twilio, Vonage, Telnyx, RingCentral, Quo, Zoom Phone, Dialpad |
+| **Email** | SendGrid, Gmail, Mailgun |
+| **Load boards** | Central Dispatch, Super Dispatch (plus LongMile for carrier checks) |
+| Payments (**Other → Payment Gateway**) | Stripe, Square, RevitPay, Authorize.Net, and Zelle details |
+| **Accounting** | QuickBooks, where it is available for your company |
+
+Phone and SMS, Email and a card payment gateway are the three steps the **Get started** checklist
+marks as required.
 
 Full page: [Integrations](/settings/integrations)
 
@@ -82,7 +96,8 @@ Full page: [Integrations](/settings/integrations)
 **Settings → Lead Management → Lead sources.**
 
 Create one lead source per website or provider, then copy its endpoint URL and give it to that
-provider — or POST your website form to it.
+provider — or POST your website form to it. **Add lead provider** creates the source and drafts the
+instructions email to the provider for you.
 
 Full pages: [Lead sources](/settings/lead-sources) · [Lead source API](/integrations/lead-source-api)
 
@@ -90,9 +105,18 @@ Full pages: [Lead sources](/settings/lead-sources) · [Lead source API](/integra
 
 ## 7. Add your team and split the leads
 
-**Settings → Team and security → People → Add user** to create agents (a broker's leads per day is
-set right there, on the **Leads and pay** step), then
-**Settings → Lead Management → Lead distribution** to adjust the rota per day and per source.
+**Settings → Team and security → People → Add user** to create agents. For a broker or
+dispatcher, the **Leads and pay** step has **Receives new leads** and **Most leads per day**.
+
+Then open **Settings → Lead Management → Lead distribution**. Each new lead goes to whoever is
+furthest behind their share over the last 7 days, and the page shows who the **Next lead goes to**.
+Set each person's share, working hours and breaks there, choose what happens **When nobody is
+working**, and give a lead source **A different team for one lead source** if its leads should go
+to different people.
+
+<Frame caption="1 Next lead goes to · 2 Takes leads · 3 Add a person">
+  <img src="/images/help/quickstart-lead-distribution.png" alt="The Next lead goes to card naming Priya Patel with the Taking leads now, Leads last 7 days and Last lead tiles, and below it Who takes leads with the first three person cards, each with its Takes leads switch turned off, and a greyed Add a person button." />
+</Frame>
 
 Full pages: [Team and security](/settings/team-and-security) · [Lead distribution](/settings/lead-distribution)
 

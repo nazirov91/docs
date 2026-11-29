@@ -24,7 +24,7 @@ tab it comes from.
 | Tile | What it shows | Opens |
 | --- | --- | --- |
 | **Cash in this week** | Customer payments kept this week, with the change against last week (for example *+$1,200 vs last week*, or *Same as last week*). | **Transactions** |
-| **We owe carriers** | What you still owe carriers. Underneath: the amount **past due** in red, **Nothing past due**, or *Not tracking yet, set it up* when carrier tracking has not been started. | **Payables & Receivables** |
+| **We owe carriers** | What you still owe carriers. Underneath: the amount **past due** in red, **Nothing past due**, or *Not tracking yet — set it up* when carrier tracking has not been started. | **Payables & Receivables** |
 | **Carriers owe us** | Money carriers owe you, with the number of loads. | **Payables & Receivables** |
 | **Commissions this week** | Commission credited to your reps this week, with the change against last week. | **Commissions** |
 
@@ -32,7 +32,12 @@ Below the tiles, **Cash in, last 8 weeks** is a bar chart of customer payments k
 Weeks start on Monday and the lighter bar is the current week.
 
 Every figure on the Overview is the same number its own tab shows. Once carrier tracking is on, the
-page also says the date carrier money is tracked from.
+page also says the date carrier money is tracked from. The tab you are on is kept in the address, so
+a link or a page refresh opens the same tab.
+
+<Frame caption="1 Cash in this week · 2 We owe carriers · 3 Cash in, last 8 weeks">
+  <img src="/images/help/accounting-overview.png" alt="The Accounting Overview tab: four tiles (Cash in this week $0, −$650 vs last week; We owe carriers $0, Not tracking yet — set it up; Carriers owe us $0; Commissions this week $0) above the Cash in, last 8 weeks bar chart with payments in the weeks of Nov 2, Nov 9 and Nov 16." />
+</Frame>
 
 ---
 
@@ -56,6 +61,10 @@ Above the strip, a row of buttons narrows the list in one click: **All**, **Paid
 **Failed**, **Pending** (processing, or a link sent and not yet paid) and **Disputes**. Each shows a
 count. **Disputes** only appears when there is at least one dispute.
 
+<Frame caption="1 status chips · 2 Filters · 3 Export CSV">
+  <img src="/images/help/accounting-transactions-filters.png" alt="The Transactions tab header with the search box, the Filters popover open (Date range, Status, Provider, Purpose, Agent, Amount and Clear filters) partly covering the status chips row (All 9, Paid 9, Refunded 0 visible), Export CSV and the gear button, above the summary tiles and the first payments." />
+</Frame>
+
 ### Transaction statuses
 
 | Status | Meaning |
@@ -69,9 +78,10 @@ count. **Disputes** only appears when there is at least one dispute.
 | **Dispute opened** / **Dispute closed** | A chargeback was raised, and its outcome. |
 
 <Warning>
-  **Link sent** is not money yet. Authorize.Net payment links expire after **15 minutes** and can
-  only be paid once, so a link sent half an hour ago no longer works. Send a fresh one. Stripe
-  Checkout links last 24 hours; Square and Revit Pay links stay open until they are paid.
+  **Link sent** is not money yet. A Stripe payment link stops working 24 hours after it is sent, so
+  send a fresh one if the customer comes back later. Square and Revit Pay links stay open until they
+  are paid or cancelled. When Authorize.Net is your default processor, **Create link** is not
+  offered: take the card through your booking page instead.
 </Warning>
 
 ### What each charge was for
@@ -210,6 +220,7 @@ transit shows **After delivery** as its due date. Past-due amounts are red.
     $…* or *The load will be settled*.
   </Step>
 </Steps>
+
 
 A payment is always a positive amount. To correct what is owed, use an adjustment. If the save
 fails, the form stays open with what you typed and nothing is recorded.

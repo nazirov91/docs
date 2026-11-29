@@ -6,31 +6,36 @@ description: "Your company's details, branding, terms and conditions, website wi
 **Settings → Business** is your company as customers and carriers see it. Fill it in before you send
 a single quote, because every one of these fields shows up on documents that go out under your name.
 
-<Frame>
-  <img src="/images/settings/business.png" alt="The Business settings page showing the Account details tab" />
+<Frame caption="1 Business details · 2 Public details · 3 Edit">
+  <img src="/images/help/business-tabs.png" alt="The Business page tab bar (Account details, Business details, Branding, Terms & Conditions, Widget, Hawaii shipping) with Business details open, showing the Business details block for Lakeshore Vehicle Shipping and the Public details block with Customer support information, each with an Edit button." />
 </Frame>
 
 The tabs are **Account details**, **Business details**, **Branding**, **Terms & Conditions**,
-**Widget** and **Hawaii shipping**. Each tab is shown only to people whose role allows it.
+**Widget** and **Hawaii shipping**. Each tab is shown only to people whose role allows it, and
+only people whose role can change a tab see its **Save** or **Edit** buttons.
 
 ---
 
 ## Account details
 
+Despite its place on the Business page, this tab holds **your own** details, the person signed in,
+not the company's:
+
 | Field | Notes |
 | --- | --- |
-| **Account name** | Your business or brand name. |
-| **ID** | Your organization ID: read-only, with a copy button. Support will ask for it. |
-| **Business address** | Street 1, Street 2, City, State, Zip. |
-| **Time zone** | The one your office works in. |
+| **Account name** | Your own name (the same name as on your Profile). |
+| **ID** | Your user ID, read-only. |
+| **Business address** | Street 1, Street 2, City, State, Zip: your own address. |
+| **Time zone** | The time zone *you* see dates and times in. |
 
-Click **Save** (or **Cancel**) under the form.
+Click **Save** under the form.
 
-<Warning>
-  Get the **time zone** right before you build any follow-up sequences. Quiet hours, scheduled
-  messages and reminders are all worked out from it, so a wrong time zone means texts going out at
-  the wrong hour.
-</Warning>
+<Info>
+  The **Time zone** here only changes how times are shown to you (conversations, timelines,
+  transaction history). If you leave it empty you see your company's time zone. It does not move
+  when anything is sent, and it does not change lead distribution working hours, which follow the
+  company's time zone.
+</Info>
 
 ---
 
@@ -47,33 +52,33 @@ Two blocks, each with its own **Edit** button that turns into **Cancel** / **Sav
 
 **Public details**, under the heading *Customer support information*:
 
-| Field | Where it shows up |
+| Field | Notes |
 | --- | --- |
-| **Business name** | Customer-facing documents and emails. |
-| **Support address**, **Support phone**, **Support email** | Invoices, payment pages, message footers. |
-| **Descriptor on customer statements** | What appears on the customer's card statement. |
+| **Business name** | Your business name for customers. |
+| **Support address** | Your support address for customers. |
+| **Support phone** | A US or Canadian number. It is the company phone in your message templates, automated messages and contracts (`[organization_phone]`). |
+| **Support email** | The company email in your message templates, automated messages and contracts (`[organization_email]`). |
+| **Descriptor on customer statements** | The name you want customers to recognise on their card statement. |
 | **Also provided** | A short description of what you do. |
-| **M.C number** and **US DOT number** | Contracts and load board posts. |
+| **M.C number** and **US DOT number** | Required to save this block, 6 to 8 digits each. Available in templates and contracts as `[organization_mc_number]` and `[organization_dot_number]`. |
 
-<Tip>
-  The **statement descriptor** is worth getting right. A charge that shows an unrecognisable name on
-  a card statement is a chargeback waiting to happen.
-</Tip>
+Your **URL** and **Address** from the Business details block fill `[organization_website]` and
+`[organization_address]`.
 
 ---
 
 ## Branding
 
-<Frame>
-  <img src="/images/branding-tab.png" alt="The Branding tab" />
+<Frame caption="1 Icon · 2 Logo · 3 Prefer logo over icon">
+  <img src="/images/help/business-branding.png" alt="The Brand elements card with no icon or logo uploaded yet (an upload button for Icon and an Upload Logo button), Prefer logo over icon unticked, and the Brand color and Accent color swatches, which render grey in this capture." />
 </Frame>
 
 Under **Brand elements**:
 
-- **Icon**: used in compact places. A square image works best.
-- **Logo**: a PNG, used on documents and email templates.
+- **Icon**: after you pick a file, the **Adjust icon** window lets you crop it to a square.
+- **Logo**: a PNG of up to 1 MB. The **Adjust logo** window lets you crop it to a wide shape.
 - **Prefer logo over icon**: tick this if your logo already contains your business name.
-- **Brand color** and **Accent color**: buttons and links in emails and on the booking page.
+- **Brand color** and **Accent color**.
 
 There is no Save button on this tab: each change is saved as soon as you make it.
 
@@ -81,8 +86,9 @@ There is no Save button on this tab: each change is saved as soon as you make it
 
 ## Terms & Conditions
 
-One rich-text document: the terms that go out with your contracts. Edit the text in the editor
-and click **Save**. *"Terms and Conditions saved successfully"* confirms it.
+One rich-text document: your terms and conditions, which customers see on your
+[booking page](/settings/booking-page). Edit the text in the editor and click **Save** above it.
+*"Terms and Conditions saved successfully"* confirms it.
 
 Message templates are a different thing and live in [Templates](/settings/templates).
 
@@ -97,12 +103,13 @@ The quote form you put in front of customers. Three cards sit next to a live **P
   setting on the tab is saved against that lead source, so each site or campaign can have its own
   form.
 - **Put it in front of your customers**: three install routes: **Share a link** (a hosted page,
-  nothing to install; copy the link), **Add to your site** (choose your site builder, follow the
+  nothing to install; copy the link and paste it in texts, your email signature or social profiles,
+  or turn it into a QR code), **Add to your site** (choose your site builder, follow the
   steps, **Copy the code**) or **Ask someone** (enter your web developer's email and click **Write
   the email**; it opens in your own mail program, nothing is sent from BeRocker).
 - **After someone submits**: the switch **Send them straight to the booking page** sends
   visitors to your booking page as soon as their price is ready; off, they stay on the form and see
-  a confirmation. Under the **Advanced** section for website conversion tracking, **Send conversion events to my
+  a confirmation. Under **Advanced — website conversion tracking**, **Send conversion events to my
   website** lets the embedding page record a lead as a conversion, optionally restricted to the
   **Allowed website origins** you list (**Save origins**), with a **Copy the listener** snippet for
   GA4.
@@ -162,12 +169,12 @@ Only people whose role can change business settings can use this tab's switch an
 
 ## Why this matters
 
-Your business settings are used automatically in:
+Your business details are used automatically in:
 
-- Contracts and quotes sent to carriers and shippers
-- Email templates, notifications and reminders
-- Payment pages and card statements
-- Your [booking page](/settings/booking-page)
+- Message templates, automated messages and contracts (company phone, email, website, address, MC
+  and DOT numbers)
+- Your [booking page](/settings/booking-page) (branding and terms)
+- The website quote form (privacy policy link)
 
 Skipping it means documents go out with gaps in them.
 

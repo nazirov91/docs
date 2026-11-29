@@ -27,8 +27,12 @@ connection gives your AI tool a read-first window into your CRM.
 ## Turn on MCP and choose who can use it
 
 Access is managed in **Settings → Team and security → MCP**. The tab is shown only to people whose
-role may manage MCP access (administrators by default). Everyone else can still connect if their
-role allows it; they just cannot change these settings.
+role may manage MCP access. Everyone else can still connect if their role allows it; they just
+cannot change these settings.
+
+<Frame caption="1 MCP · 2 Allow changes · 3 Your MCP address">
+  <img src="/images/help/mcp-connection-switches.png" alt="The top of the MCP tab: the MCP switch turned on, the Allow changes and Full CRM access switches turned off, and the Your MCP address box showing https://app.berocker.com/mcp with its Copy button." />
+</Frame>
 
 <Steps>
   <Step title="Turn on MCP for the company">
@@ -40,37 +44,61 @@ role allows it; they just cannot change these settings.
   <Step title="Decide whether MCP may change things">
     Two more company switches start off:
 
-    - **Allow changes**: lets roles with the matching permission change lead sources and lead
-      distribution through MCP, each change confirmed first. Turning it on asks
-      **Allow changes through MCP?**
-    - **Full CRM access**: lets roles with the matching permission do what they can do on screen
-      through MCP, each change confirmed first. Turning it on asks **Turn on full CRM access?**
+    - **Allow changes** (*Change lead sources and distribution, each confirmed.*): roles with the
+      **Changes** permission can change lead sources and lead distribution through MCP. Turning it
+      on asks **Allow changes through MCP?**
+    - **Full CRM access** (*Do what the person can do on screen, each confirmed.*): roles with the
+      **Full CRM** permission can do anything their CRM role allows through MCP. Turning it on asks
+      **Turn on full CRM access?**
+
+    Turning either switch off saves at once, with no question.
   </Step>
   <Step title="Set what each role can do">
     **What each role can do through MCP** is a table with one row per role and one switch per
-    permission (hover a column name to see what it allows). Every role can connect and read what it
-    sees on screen. Without the first permission in the table, a role cannot use MCP at all.
+    permission (hover a column name to see what it allows):
+
+    | Column | What it allows |
+    | --- | --- |
+    | **Connect** | May connect an AI tool at all. Without it, nothing else in the row applies. |
+    | **All shipments** | Reads everyone's shipments and conversations. Without it, only their own. |
+    | **Same customer** | Also reads other shipments of a customer they already work with. |
+    | **Reports** | The dashboard, performance, lead sources and company settings. |
+    | **Payments** | Customer payments and transactions. |
+    | **Load boards** | Posts loads and dispatches, each after the person confirms. |
+    | **Changes** | Changes lead sources and distribution. Works only while **Allow changes** is on. |
+    | **Full CRM** | Does what the person may do on the CRM screens. Works only while **Full CRM access** is on. |
+
     Administrators are marked **Always on**. A column that needs a company switch that is off shows
     *Company switch off*.
+
+    <Frame caption="1 Connect · 2 Always on · 3 Company switch off">
+      <img src="/images/help/mcp-connection-role-table.png" alt="The What each role can do through MCP table: the column headers from Connect to Full CRM, with Changes and Full CRM marked Company switch off, an Admin row marked Always on with every switch on and greyed, and a Broker row with Connect and Same customer on." />
+    </Frame>
   </Step>
   <Step title="Check the people">
     **People** lists everyone with their role, an **MCP** switch and status (**Allowed**,
     **No access**, **Blocked** or **Off for the company**), and whether they are **Connected**.
     Switch a person off to block them and end their connection; blocking overrides their role.
-    **End connection** disconnects someone now (and revokes their access keys); they can connect
-    again unless blocked. People with no role cannot connect.
+    **End connection** disconnects someone now (and revokes their access keys, if they have any);
+    they can connect again unless blocked. People shown with **No role** cannot connect.
   </Step>
 </Steps>
 
 ### Access keys for scripts
 
-Where your company has access keys, the MCP tab also has **Access keys** with **Create key**. A key
-lets a script call MCP as one person and see what their login sees. Keys are read-only unless you
-give them **Powers**, which must expire within 90 days and apply at most a set number of
-**Changes per hour**. Only an administrator can create a key that acts as someone else. The key is
-shown once (*Copy this key now. It won't be shown again.*) and is sent as
+Where your company has access keys, the MCP tab also has **Access keys** with **Create key** (MCP
+must be on). A key lets a script call MCP as one person and see what their login sees.
+
+**Create access key** asks for a **Name**, an optional **Purpose**, who it **Acts as**, and **What it
+can reach**. Keys are read-only unless they get **Powers**, and only an Administrator can give
+powers or create a key that acts as someone else. A key with powers also needs **What it can
+change**, a **Changes per hour** budget (past it, the key waits), and an **Expires** date within 90
+days; each power works only while its person still holds it. Any other key may expire **Never**.
+
+The key is shown once (*Copy this key now. It won't be shown again.*) and is sent as
 `Authorization: Bearer <key>`. Every key a person holds and their own chat share 600 calls a minute.
-Use **Revoke** to stop a key; this cannot be undone.
+The table shows each key's status (**Active**, **Revoked**, **Expired** or **Not working**, with the
+reason on hover) and when it was last used. Use **Revoke** to stop a key; this cannot be undone.
 
 ---
 
@@ -78,6 +106,10 @@ Use **Revoke** to stop a key; this cannot be undone.
 
 Copy the connection address from **Your MCP address** on the MCP tab (it ends in `/mcp`), then open
 **How to connect** for ready-to-copy steps. Connections made on the older address keep working.
+
+<Frame caption="1 How to connect · 2 Copy">
+  <img src="/images/help/mcp-connection-how-to.png" alt="How to connect opened under the MCP address, with setup steps and a Copy button for Claude (web, desktop or phone), ChatGPT, Claude Code and Cursor and other MCP clients." />
+</Frame>
 
 <Steps>
   <Step title="Claude (web, desktop or phone)">
@@ -89,9 +121,13 @@ Copy the connection address from **Your MCP address** on the MCP tab (it ends in
     it `BeRocker`, paste the address and choose OAuth authentication. Sign in with your CRM email and
     password, and allow.
   </Step>
-  <Step title="Claude Code, Cursor and other MCP clients">
-    The MCP tab gives you the exact command for Claude Code and the settings block for Cursor and
-    other clients. Add it, then sign in when asked.
+  <Step title="Claude Code">
+    Copy the command from **How to connect** and run it once in a terminal. Then type `/mcp`, pick
+    **berocker-crm**, choose **Authenticate** and sign in.
+  </Step>
+  <Step title="Cursor and other MCP clients">
+    Copy the settings block from **How to connect** into the client's MCP settings, then sign in when
+    asked.
   </Step>
 </Steps>
 
@@ -160,7 +196,7 @@ that is missing is not broken; an administrator can grant it there. These are so
 | --- | --- |
 | `get-lead-posts` | Existing load board posts for a lead. |
 | `prepare-loadboard-post` | A read-only preview of what would be posted to SuperDispatch or CentralDispatch. |
-| `execute-loadboard-action` | Post, repost or delete listings, or create or cancel a dispatch, after you confirm the preview. Needs your role's load board permission. |
+| `execute-loadboard-action` | Post, repost or delete listings, or create (Central Dispatch only) or cancel a dispatch, after you confirm the preview. Needs the **Load boards** permission. |
 
 ### Pricing
 
@@ -189,5 +225,5 @@ bar) answers the same kind of questions.
 
 ## Need help?
 
-Contact the BeRocker team through your Slack support channel, call `302-313-0966`, or email
-`info@berocker.com`.
+Open a ticket from **Help → Support tickets** at the bottom of the CRM sidebar, message us in your Slack support channel, call `302-313-0966`,
+or email `info@berocker.com`.

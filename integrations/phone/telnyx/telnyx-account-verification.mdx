@@ -1,7 +1,11 @@
 ---
-title: "Telnyx - Account Setup & Team Management"
-description: "Complete guide to verifying your Telnyx account and managing team members with the right roles."
----
+title: "Telnyx — account verification and team members"
+description: "Verify your Telnyx account so it can send production traffic, and invite a developer without sharing your login."
+<Info>
+  Everything on this page happens in the Telnyx Portal, not in BeRocker. Telnyx changes its screens
+  from time to time, so labels may differ slightly. When you are done, connect Telnyx to BeRocker:
+  [Telnyx — connect it to BeRocker](/integrations/phone/telnyx/telnyx-setup).
+</Info>
 
 ---
 
@@ -79,12 +83,11 @@ Team management ensures the right people have the right level of access, such as
 ### Overview of Steps
 
 1. Log in to the Telnyx Portal
-2. Navigate to **Account Settings → Team**
-3. Click **Invite Team Member**
-4. Enter the new member’s email
-5. Assign the **Developer** role
-6. Send the invitation
-7. Member accepts and joins your account
+2. Open **Account settings → Advanced Features → Organization and Members**
+3. Open the **Invitations** tab and click **Invite member**
+4. Enter the new member’s email and give them only the access they need (API and integration work, not billing)
+5. Send the invitation
+6. The member accepts and joins your account
 
 ### Step-by-Step Instructions
 
@@ -94,24 +97,37 @@ Team management ensures the right people have the right level of access, such as
 
 #### 2. Go to Organization and Members
 
-- In the left-hand sidebar, click **Account Settings → Advanced Features → Organization and Members**.
-- This shows all current team members.
+- Open the profile menu at the top right and click **Account settings**.
+- In the left-hand sidebar, open **Advanced Features → Organization and Members**. The
+  **Members** tab lists everyone who already has access.
 
-![Alt text describing the image](/images/telnyx-account-settings.png)
+![The Telnyx profile menu with Account settings highlighted](/images/telnyx-account-settings.png)
 
 #### 3. Invite a New Member
 
-- Click **Invite Team Member** and enter their **email address**.
+- Open the **Invitations** tab and click **Invite member**, then enter their **email address**.
+- Give them only the permissions they need. **Member Permissions**, in the same sidebar, controls
+  what each member can do.
 
-![Alt text describing the image](/images/telnyx-invite-members.png)
+![The Organization and Members page with the Invitations tab and the Invite member button](/images/telnyx-invite-members.png)
 
-#### 4. Send Invitation
+#### 4. Send the Invitation
 
-- Click **Send Invite**.
-- The user receives an email to join.
+- Send it. The person receives an email to join.
 
 #### 5. Member Accepts
 
-- After accepting, they appear in your **Team Members** list.
+- After accepting, they appear on the **Members** tab.
 
 ---
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Connect Telnyx" icon="plug" href="/integrations/phone/telnyx/telnyx-setup">
+    The values BeRocker needs.
+  </Card>
+  <Card title="10DLC setup" icon="shield" href="/integrations/phone/telnyx/telnyx-10dlc-setup">
+    Register before you send at volume.
+  </Card>
+</CardGroup>

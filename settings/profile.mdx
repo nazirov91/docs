@@ -1,37 +1,56 @@
 ---
 title: "Profile"
-description: "Your personal settings: name and password, two-factor authentication, your own Gmail mailbox, the numbers and addresses you talk to customers from, and your active sessions."
+description: "Your personal settings: your picture, name and password, two-step authentication, your own Gmail mailbox, the numbers and addresses you talk to customers from, and your sign-in sessions."
 ---
 
 **Settings → Profile** is your own account. Everything on this page affects only you, not the rest
 of the team.
 
-<Frame>
-  <img src="/images/settings/profile.png" alt="The Profile settings page with User Info, Two Step authentication, User Contacts and Login Sessions" />
+<Frame caption="1 Upload picture · 2 Edit Profile · 3 Two Step authentication">
+  <img src="/images/help/profile-overview.png" alt="The top of the Profile page: the User Info block with the picture placeholder and Upload picture button, Email, Full name, Display name, masked Password, the admin Role tag and Edit Profile, and the Two Step authentication block with Add authentication method." />
 </Frame>
 
-The page has five blocks, in this order: **User Info**, **Two Step authentication**,
-**Gmail connection**, **User Contacts** and **Login Sessions**.
+The page has up to five blocks, in this order: **User Info**, **Two Step authentication**,
+**Gmail connection** (only when Gmail is switched on for your company), **User Contacts** and
+**Login Sessions** (only if your role can view sign-in sessions).
 
 ---
 
 ## User Info
 
-Your full name, display name, email, password and role.
+Shows your **Email**, **Full name**, **Display name**, **Password** (always hidden) and **Role**.
 
-**Display name** is what customers see when a message goes out under your name. Use the name you
-actually introduce yourself with, not your legal name.
+### Your profile picture
 
-Click **Edit Profile** to change any of it, including your password.
+Click **Upload picture** (or **Change picture** once you have one) and choose a JPG, PNG or WebP
+file of up to 5 MB. The **Adjust picture** window opens: drag the picture, zoom in or out and pick
+the part that shows in the circle, then press **Apply**. **Reset** starts over and **Cancel** keeps
+the picture you had. Your picture shows on this page and in the top bar of the CRM.
+
+**Remove** takes the picture away; your initials show instead. Only you can change your own
+picture.
+
+### Edit your details
+
+Click **Edit Profile**. The window has **Full name**, **Display name**, **email** and **Password**.
+
+- **Display name** is what customers see when a message goes out under your name. It fills the
+  `[assistant_display_name]` field in templates. Leave it empty to use your full name.
+- The window won't save with **Password** empty, and what you type there becomes your password, so
+  enter a new password (at least 8 characters) each time you save.
+
+Click **Save**.
 
 ---
 
 ## Two Step authentication
 
-Adds a second step to your sign-in.
+Adds a second step to your sign-in. What you see depends on whether you have set up a method:
 
-- Click **Enable**, then confirm. **Disable** turns it off again.
-- Use **Add authentication method** to register how you receive the code.
+- **Add authentication method** shows until you set one up. It walks you through choosing
+  **Google Authenticator** or **Telegram** and entering a code.
+- Once a method is set up, **Enable** turns two-step sign-in on and **Disable** turns it off. Each
+  asks you to confirm.
 
 <Tip>
   Strongly recommended for admins and anyone who can see customer payment data. Your company can
@@ -48,19 +67,24 @@ This is the block that makes messaging work at all. Each contact is one **channe
 The table lists each contact's **Channel**, **Provider**, **Contact**, **Default** (Yes / No),
 **Status** and **Actions** (edit, delete).
 
+<Frame caption="1 Channel · 2 Provider · 3 Is Default?">
+  <img src="/images/help/profile-add-contact.png" alt="The Add new user contact window shown empty: Channel, Provider (greyed until a channel is picked), Contact with its phone placeholder, Status, the Is Default? checkbox, and Cancel and Apply." />
+</Frame>
+
 <Steps>
   <Step title="Click Add user contact">
-    The **Add new user contact** dialog opens.
+    The **Add new user contact** window opens.
   </Step>
   <Step title="Fill it in">
     - **Channel**: **Call/SMS (same number)**, **SMS**, **Call**, **WhatsApp** or **Email**.
       *Call/SMS (same number)* is a shortcut: enter one number once and it is saved as two
       contacts, one for calls and one for texts.
     - **Provider**: depends on the channel. Call or SMS: Twilio, RingCentral, Telnyx, Vonage,
-      Quo, Zoom Phone or Dialpad. WhatsApp: Twilio. Email: Mailgun, SendGrid or Gmail.
+      Quo, Zoom Phone or Dialpad. WhatsApp: Twilio. Email: Mailgun, SendGrid or Gmail (Gmail only
+      when it is switched on for your company).
     - **Contact**: the phone number (for Email the field is labelled **Email**). With Provider =
-      Gmail the field becomes a **Gmail mailbox** picker listing the mailboxes connected in the
-      Gmail connection block above. With Provider = Dialpad it becomes a **Dialpad number** picker
+      Gmail the field becomes a **Gmail mailbox** picker listing the mailbox connected in the
+      Gmail connection block. With Provider = Dialpad it becomes a **Dialpad number** picker
       listing the numbers in your company's Dialpad account.
     - **Status**: Active or Disabled.
     - **Is Default?**: tick it to make this your main line for that channel.
@@ -75,7 +99,7 @@ The table lists each contact's **Channel**, **Provider**, **Contact**, **Default
 <Warning>
   **One entry covers one channel.** A number you use for both calls and texts needs a Call entry
   *and* an SMS entry. Pick **Call/SMS (same number)** when you add it and both are created for
-  you. Editing an existing contact only offers the single channels.
+  you. Editing an existing contact (**Update user contact**) only offers the single channels.
 </Warning>
 
 - You can have **one default per channel**: one default call number, one default SMS number, one
@@ -86,14 +110,15 @@ The table lists each contact's **Channel**, **Provider**, **Contact**, **Default
 
 ### RingCentral needs registering
 
-If the contact's provider is RingCentral, a **Register** button appears next to the number.
+If the contact's provider is RingCentral and the number is not registered yet, a **Register**
+button appears next to the number.
 
-<Frame>
-  <img src="/images/steps/rc-register.png" alt="The Register button next to a RingCentral number in User Contacts" />
+<Frame caption="1 Register · 2 Provider">
+  <img src="/images/help/ringcentral-register.png" alt="The User Contacts table with a RingCentral Call contact and a RingCentral SMS contact on (312) 555-0148, each with a small Register button, and a SendGrid Email contact, all Active." />
 </Frame>
 
-Click it, complete the RingCentral sign-in in the popup, and the number is authorised. Until you do,
-calls and texts through RingCentral will fail.
+Click it and complete the RingCentral sign-in in the popup. The button disappears once the number is
+registered. Until you do, calls and texts through RingCentral will fail.
 
 ---
 
@@ -101,18 +126,24 @@ calls and texts through RingCentral will fail.
 
 > Connect your own Gmail or Google Workspace mailbox to send and receive chat emails as yourself.
 
-This block only appears when the Gmail integration is enabled for your organization. Click
-**Connect Gmail** and complete the Google sign-in. Once linked, the block shows the mailbox address
-with a status tag (**Connected**, **Needs reauthorization**, **Error** or **Disconnected**), plus
-**Test connection**, **Disconnect**, and **Reconnect Gmail** when the status is not Connected.
+This block only appears when the Gmail integration is switched on for your company. Click
+**Connect Gmail** and complete the Google sign-in. If Google shows a "this app isn't verified"
+screen, the page explains how to get past it.
 
-After connecting, add the mailbox as an **Email** user contact with **Provider = Gmail** (below) so
-chat emails go out from it.
+Once linked, the block shows the mailbox address with a status tag (**Connected**, **Needs
+reauthorization**, **Error** or **Disconnected**), plus **Test connection** and **Disconnect**.
+**Reconnect Gmail** appears when the status is not Connected.
+
+You don't have to add the mailbox by hand: connecting it creates an **Email** contact with
+**Provider = Gmail** in User Contacts (or switches an existing one back on) and makes it your
+default email. **Disconnect** switches that contact off and, if it was your default, makes your most
+recent other active email contact the default.
+
 
 <Warning>
   On Google's consent screen, make sure **both** permissions are checked: **"Read your email
-  messages"** and **"Send email on your behalf"**. Without both, the connection cannot complete and
-  the page asks you to reconnect and approve both.
+  messages"** and **"Send email on your behalf"**. Without both, the status shows **Needs
+  reauthorization** and the page asks you to reconnect and approve both.
 </Warning>
 
 <Info>
@@ -128,8 +159,8 @@ Every device signed in as you: **Country**, **Device**, **Last activity** and **
 you suspect someone else has your password, and change your password immediately if anything looks
 wrong. The block is only shown if your role can view login sessions.
 
-Organization-wide session history for admins lives in
-[Team and security → Sign-in history](/settings/team-and-security).
+Company-wide session history lives in
+[Team and security → Sign-in history](/settings/team-and-security#sign-in-history).
 
 ---
 
@@ -139,10 +170,10 @@ Organization-wide session history for admins lives in
 | --- | --- | --- |
 | Add a call number | Yes, to call | From any connected voice provider |
 | Add an SMS number | Yes, to text | Pick **Call/SMS (same number)** if it is also your call line |
-| Add an email | Yes, to email | From SendGrid, Mailgun or Gmail |
+| Add an email | Yes, to email | From SendGrid or Mailgun, or connect Gmail |
 | Tick **Is Default?** | Yes | One per channel |
 | Register RingCentral | If you use RingCentral | Otherwise calls and texts fail |
-| Enable 2FA | Recommended | Required if your company enforces it |
+| Set up two-step authentication | Recommended | Required if your company enforces it |
 
 ---
 
@@ -150,9 +181,9 @@ Organization-wide session history for admins lives in
 
 <CardGroup cols={2}>
   <Card title="Notifications" icon="bell" href="/settings/notifications">
-    Where *your* alerts go. Use different contact details than these.
+    Who is alerted about what.
   </Card>
   <Card title="Team and security" icon="shield-halved" href="/settings/team-and-security">
-    Roles, teams and organization-wide security.
+    Roles, teams and company-wide security.
   </Card>
 </CardGroup>

@@ -31,7 +31,9 @@ Make sure your Central Dispatch account is on the **Premium** plan.
   </Step>
 </Steps>
 
-![Central Dispatch Integrate Button in BeRocker](/images/cd/cd_1.png)
+<Frame caption="1 Status · 2 Integrate">
+  <img src="/images/help/centraldispatch-integrate.png" alt="The CentralDispatch card in the Load boards group, showing Status: Not connected and the Integrate button." />
+</Frame>
 
 <Steps>
   <Step title='Sign In Through Central Dispatch OAuth'>
@@ -59,14 +61,24 @@ Make sure your Central Dispatch account is on the **Premium** plan.
 
 Once connected, the card shows **Status: Active** with two buttons:
 
-- **Test Connection** opens the **Central Dispatch Connection** dialog: the connected account
-  (name, email, company, Marketplace ID), **Token Health** with the access and refresh token
-  expiry, live **API Tests**, and whether the email configuration is set.
+- **Test Connection** opens the **Central Dispatch Connection** dialog:
+  - **Connected Account**: name, email, company, phone, Marketplace ID and Account ID.
+  - **Your Central Dispatch plan**: a tag for each of **Posting**, **Dispatching**, **Carrier
+    rating**, **Offers** and **Market price add-on**, green when your plan includes it. If the
+    market price add-on is not active, a **How to get it** link explains it.
+  - **Live dispatch updates**: whether Central Dispatch tells the CRM about pickups, deliveries and
+    dispatch changes as they happen. If it is off and can be turned on, click **Turn on live
+    updates**; if it cannot, the dialog says why.
+  - **Price checks this month**: how many of your Central Dispatch price checks are used, and when
+    the count resets.
+  - **Token Health** with the access and refresh token expiry, live **API Tests**, and the
+    **Email Configuration**.
 - **Disconnect** removes the connection; you will have to run the OAuth sign-in again to use it.
 
-If the card shows **Status: Needs reconnection** with the alert *Central Dispatch disconnected — its
-token could no longer be refreshed, so messages and payments are paused*, click **Reconnect** and
-sign in to Central Dispatch again.
+
+If the card shows **Status: Needs reconnection** with the alert **Central Dispatch disconnected**
+(*Its token could no longer be refreshed, so messages and payments are paused. Reconnect to restore
+the integration.*), click **Reconnect** and sign in to Central Dispatch again.
 
 ---
 
@@ -76,6 +88,7 @@ sign in to Central Dispatch again.
 | --- | --- |
 | Post loads without leaving the CRM | The **Carrier** tab of a shipment |
 | Create and cancel dispatches | The same tab |
+| Carrier offers, if you turn them on | The load's **Offers** panel |
 | Pickup and delivery statuses | They move the shipment to **Picked Up** and **Delivered** |
 | Central Dispatch price as your pricing engine | [Pricing](/settings/pricing) |
 
@@ -89,6 +102,11 @@ In [Carriers and Loadboards](/settings/carriers-and-loadboards):
   Dispatch does not stay live on Super Dispatch.
 - **Apply Central Dispatch price updates** — off by default. Either way, a price change on the board
   is recorded on the lead's timeline with the old and new price.
+- **Take Central Dispatch offers in the CRM** — off by default. When on, carriers can send offers on
+  the loads you post or update, and you answer them from the load's **Offers** panel. Central
+  Dispatch takes offers only on some marketplaces, and only when every vehicle has a VIN and pickup
+  and delivery have a street address (those addresses are then sent with the listing). A load that
+  cannot take offers is still posted, without offers, with a note on the lead.
 
 ---
 
@@ -101,7 +119,7 @@ If you encounter any issues with Central Dispatch or are interested in an Enterp
 
 ## Need Help?
 
-If you have any questions, contact the BeRocker team through your Slack support channel, call `302-313-0966`, or email `info@berocker.com`.
+Open a ticket from **Help → Support tickets** at the bottom of the CRM sidebar, message us in your Slack support channel, call `302-313-0966`, or email `info@berocker.com`. More ways to reach us are on [Contact support](/support/contact).
 
 <CardGroup cols={2}>
   <Card title="Carriers and Loadboards" icon="gear" href="/settings/carriers-and-loadboards">

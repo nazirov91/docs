@@ -32,10 +32,21 @@ Have these three values open before you start, from your
   <Step title="Open Integrations">
     **Settings → Integrations** → **Communications** → **Twilio → Configure**. The dialog is called
     **Update Twilio settings**.
+
+    <Frame caption="1 Account SID · 2 Auth Token · 3 Status">
+      <img src="/images/help/twilio-dialog.png" alt="The empty Update Twilio settings dialog with Account SID, Auth Token and Status fields and Cancel and Apply buttons; the Message Service ID dropdown is not shown before credentials are applied." />
+    </Frame>
+
+    <Note>
+      You only see the **Configure** button if your role is allowed to set up Twilio. Ask an
+      administrator if it is missing.
+    </Note>
   </Step>
   <Step title="Paste the Account SID and Auth Token, set Status to Active, click Apply">
-    BeRocker verifies the credentials with Twilio, creates the TwiML app and API key it needs on
-    your account, and registers its webhooks — nothing to configure on the Twilio side.
+    BeRocker signs in to Twilio with them, creates the TwiML app and API key it needs on your
+    account, and registers its webhooks, so there is nothing to configure on the Twilio side. If
+    Twilio refuses the credentials you see *"Could not setup Twilio, please check your
+    credentials."* and nothing is saved.
   </Step>
   <Step title="Pick the Message Service ID and click Apply again">
     If your account has Messaging Services, a **Message Service ID** dropdown appears listing them.
@@ -45,13 +56,16 @@ Have these three values open before you start, from your
     When you reopen a saved configuration, Message Service ID is shown as a text field you can edit.
   </Step>
   <Step title="Check the card">
-    It should show **Status: Active** in green.
+    It should show **Status: Active** in green. The card shows the **Status** you picked in the
+    dialog: **Active**, **Disabled**, or **Not connected** if nothing has been saved yet.
   </Step>
   <Step title="Point your number at it">
-    **Settings → Profile → User Contacts → Add user contact** → your Twilio number with
-    **Provider = Twilio**, **Channel = Call/SMS (same number)** (this saves one Call and one SMS
-    contact in one go), **Status = Active**, and tick **Is Default?**. For WhatsApp add the number
-    again with **Channel = WhatsApp**.
+    **Settings → Profile → User Contacts → Add user contact** opens **Add new user contact**. Pick
+    **Channel = Call/SMS (same number)** (this saves one Call and one SMS contact in one go),
+    **Provider = Twilio**, type your Twilio number in **Contact** (a 10-digit US number),
+    set **Status = Active**, tick **Is Default?** and click **Apply**. For WhatsApp add the number
+    again with **Channel = WhatsApp**. Twilio is the only provider offered for WhatsApp.
+
 
     → [Profile](/settings/profile)
   </Step>
@@ -92,9 +106,10 @@ keep an eye on [Messaging health](/settings/messaging-health) afterwards.
 | Symptom | Check |
 | --- | --- |
 | Apply fails with "Could not setup Twilio, please check your credentials." | The Account SID or Auth Token has a typo, or the token was rotated in Twilio. |
-| Status stays **Not connected** | The configuration was never saved — Apply was not completed. |
+| Status stays **Not connected** | The configuration was never saved. Apply was not completed (if a **Message Service ID** dropdown appeared, you still have to pick one and click **Apply** again). |
+| Status shows **Disabled** | **Status** was set to Disabled in the dialog. Open **Configure**, set it to Active and click **Apply**. |
 | Messages send but never arrive | 10DLC registration, and the failure rate on [Messaging health](/settings/messaging-health). |
-| Cannot select Twilio when adding a contact | The integration is not Active yet. |
+| Texts or calls do not go out from your number | Check the contact in **Settings → Profile → User Contacts**: Provider must be **Twilio**, Status **Active**, and the Twilio card itself must be **Active**. BeRocker lets you save a Twilio contact before Twilio is set up, so a contact alone proves nothing. |
 | Calls fail but texts work | You added the number for SMS only. Add it again with Channel = Call. |
 
 ---

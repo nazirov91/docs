@@ -3,7 +3,7 @@ title: "Tour the CRM"
 description: "What every screen in BeRocker is for, and where to find it."
 ---
 
-Five minutes here will save you a lot of clicking. Every screenshot on this page is the real CRM.
+Five minutes here will save you a lot of clicking.
 
 ---
 
@@ -13,9 +13,13 @@ Everything in BeRocker hangs off the left sidebar. The things you touch every ho
 your directories in the middle, and settings and help at the bottom. Items you do not have
 permission for are not shown.
 
+<Frame caption="1 Get started · 2 Directories · 3 Help">
+  <img src="/images/help/tour-sidebar.png" alt="The expanded left sidebar with Get started (4 steps left) at the top, the menu from Dashboard to Settings with Directories open to Carriers, Customers and Terminals, and the Light mode switch and Help button at the bottom." />
+</Frame>
+
 | Item | What it is |
 | --- | --- |
-| **Get started** | The setup checklist, with a badge counting the steps left. Shown while your company is still setting up, or when an admin turned it on in Settings. |
+| **Get started** | The setup checklist, with a badge counting the steps left. It appears on its own during a new company's first 30 days while steps are left, and an admin can show or hide it for everyone from the **Get started** page. |
 | **Dashboard** | Your numbers at a glance: leads, revenue, margin, conversion, response times. |
 | **Inbox** | Texts, emails and calls with customers. |
 | **Shipments** | Every quote and order, by stage. |
@@ -28,7 +32,8 @@ permission for are not shown.
 | **AI Team** | Set up, teach and test the Sales assistant. Shown only when it is turned on for your company and your role can see it. |
 | **Settings** | Company, team and integrations. |
 
-Below them are the **Light mode** / **Dark mode** switch and the **Help** button. The round arrow
+Below them are the **Light mode** / **Dark mode** switch and the **Help** button. Support
+tickets and the Help Center no longer have their own sidebar rows: both are inside **Help**. The round arrow
 button folds the sidebar to icons; hover an icon to see its name. With the sidebar folded,
 hovering **Directories** shows Carriers, Customers and Terminals beside it.
 
@@ -51,6 +56,10 @@ support. The menu holds:
 | **Support tickets** | Ask the BeRocker team. They reply within 24 hours. Shows your unread replies. |
 | **What's New** | The latest changes to the CRM (**Settings → What's New**). |
 | **Keyboard shortcuts** | Opens the list of keys (see below). |
+
+<Frame caption="1 How-to videos · 2 Support tickets · 3 Keyboard shortcuts">
+  <img src="/images/help/tour-help-menu.png" alt="The Help pop-out above the Help button, with How-to videos, Help Center, Support tickets, What's New and Keyboard shortcuts." />
+</Frame>
 
 ---
 
@@ -84,29 +93,40 @@ The page title is on the left. On the right, from left to right:
 | **Calls** (phone) | The dialpad and your call history. |
 | **Tasks** | Things assigned to you that need doing. Shown if your role can see tasks. |
 | **Notifications** (bell) | See [Notifications](/settings/notifications) to choose which ones. |
-| **Your name** | **View profile** and **Log out**. |
+| **Your name** | Your name and role. Opens **View profile** and **Log out**. |
 
-Warnings can appear next to the page title: a reminder to add your default contact details, a
-**Register your number** button when a RingCentral number needs registering, and a **Reconnect**
-warning when an integration needs to be connected again (click it to go to Integrations, or hide
-it for today).
+<Frame caption="1 Search shipments · 2 New shipment · 3 Ask AI">
+  <img src="/images/help/tour-top-bar.png" alt="The right side of the top bar: Search shipments (Ctrl+K), the New shipment button with its arrow menu open showing New shipment and Quote a route, Ask AI, the call, tasks and notification icons, and the profile name." />
+</Frame>
+
+Warnings can appear next to the page title:
+
+- **Your account setup is incomplete**, with a link to add your default contact details. Brokers
+  see it until they have both a default Call and a default SMS contact.
+- **Register your number**, when one of your RingCentral numbers still needs registering.
+- **Central Dispatch disconnected — Reconnect** (or **Dialpad key rejected — Reconnect**), shown
+  only to people who can reconnect that integration. Click it to go to Integrations, or use the
+  **×** to hide it for today.
 
 On a phone the top bar shrinks to two things: the round **AI Assistant** button and your avatar.
 Tapping the avatar opens a drawer with **Add shipment**, **AI Assistant**, **How-to videos**,
 **Quote a route**, **Global Search**, **Calls history**, **Tasks**, **Notifications**, the **Get
-started** chip while setup is unfinished, and **Logout**.
+started** chip (with steps done, such as 3/6) while it is shown in the sidebar, and **Logout**.
+Items you have no permission for are left out.
 
 ---
 
 ## Inbox: where you talk to customers
 
-<Frame>
-  <img src="/images/app/inbox.png" alt="The BeRocker Inbox with the conversation list on the left" />
+<Frame caption="1 Broker · 2 Unread · 3 filter button">
+  <img src="/images/help/tour-inbox.png" alt="The top of the Inbox conversation list with the Broker and AI chats switch, the search button, All and Unread, the Everyone person filter, the filter button, and conversations below, #10331 Brian Foster selected." />
 </Frame>
 
 - **Broker / AI chats** switches between conversations you are handling and the ones the AI is
   handling.
-- **All / Unread** and the filter icon narrow the list.
+- **All / Unread** narrows the list. The person button (shown if you may see other people's
+  conversations) switches between **My conversations**, **Everyone** or one teammate. The filter
+  button narrows by **Awaiting reply** or by the lead's status.
 - Open a conversation and you get the message thread in the middle and the lead panel on the right,
   with tabs for **Details**, **Booking** and **Carrier**.
 
@@ -116,14 +136,18 @@ Full page: [Inbox](/using/inbox)
 
 ## Shipments: every lead in one table
 
-<Frame>
-  <img src="/images/app/shipments.png" alt="The Shipments table with status tabs across the top" />
+<Frame caption="1 Order · 2 Needs Contract · 3 Completed">
+  <img src="/images/help/tour-shipments.png" alt="The Shipments status tabs with their counts and the Order tab selected, showing its sub-filter row All Orders, Needs Contract, Contract Sent, Signed and Paid; Completed, Canceled and Archived sit after the divider." />
 </Frame>
 
 The tabs across the top are the pipeline: **All Items, New, Order, Posted, Dispatched,
-Picked Up, Delivered, Completed, Canceled, Archived**, each with a live count. Inside **New**, **Order** and
-**Posted** there is a second row of sub-filters (Not Quoted / Quoted, Needs Contract / Contract Sent
-/ Signed / Paid, No Offers / Has Offers).
+Picked Up, Delivered**, then the closed stages **Completed, Canceled, Archived**, each with a live
+count. **Order** holds the Order, Signed and Paid statuses together. Inside **New**, **Order** and
+**Posted** there is a second row of sub-filters:
+
+- **New**: All New, Not Quoted, Quoted
+- **Order**: All Orders, Needs Contract, Contract Sent, Signed, Paid
+- **Posted**: All Posted, No Offers, Has Offers
 
 Full page: [Shipments](/using/shipments)
 
@@ -131,12 +155,13 @@ Full page: [Shipments](/using/shipments)
 
 ## Dashboard: the numbers
 
-<Frame>
-  <img src="/images/app/dashboard.png" alt="The BeRocker dashboard showing KPI tiles and trend charts" />
+<Frame caption="1 Start date / End date · 2 Revenue and net income chart">
+  <img src="/images/help/tour-dashboard.png" alt="The dashboard date filter and the revenue and net income chart by day, Nov 5 to Nov 28, with the Revenue tab selected." />
 </Frame>
 
-Every tile says what it measures underneath the number, so nobody has to guess whether "Revenue"
-means deposits or gross bookings.
+Your numbers for the dates you pick, led by a revenue and net income chart compared with the
+period before, with a money breakdown, a sales funnel and your close rate. Days follow your
+company's time zone.
 
 Full page: [Dashboard](/using/dashboard)
 
@@ -144,13 +169,15 @@ Full page: [Dashboard](/using/dashboard)
 
 ## Settings: one page per thing
 
-<Frame>
-  <img src="/images/settings/hub.png" alt="The BeRocker settings hub, grouped into Personal, Account, Reports and CRM settings" />
+<Frame caption="1 Search settings · 2 Updates · 3 Account Settings">
+  <img src="/images/help/tour-settings.png" alt="The Settings page with quiet hours typed in the Search settings box and one result, Health under Templates, open below it, and the Updates group (What's New) and Account Settings group (Get started, Business, Booking Page, Team and security, Billing) underneath." />
 </Frame>
 
-Settings is grouped into **Personal Settings**, **Account Settings**, **Reports** and
-**BeRocker CRM settings**. The search box at the top jumps straight to any settings page or tab:
-type "quiet hours", "deposit", "2FA" and press Enter.
+Settings is grouped into **Personal Settings**, **Updates** (What's New), **Account Settings**,
+**Reports** and **BeRocker CRM settings**. You only see the pages your role can open. The search
+box at the top jumps straight to any settings page or tab: type "quiet hours", "deposit" or "2FA",
+then pick a result (or use the arrow keys and Enter). If nothing matches, **Ask the assistant
+instead** sends your question to Ask AI.
 
 Full section: [Settings](/settings/profile)
 

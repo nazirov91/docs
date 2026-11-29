@@ -25,12 +25,16 @@ Go to **Settings → Integrations** → **Communications** → **Zoom Phone**.
   <Tab title="Manual setup">
     Click **Manual setup** to connect using your **own** Zoom app instead of the Marketplace
     authorisation. Use this when your Zoom admin requires an internal app. The dialog is called
-    **Zoom Server-to-Server setup**.
+    **Zoom Server-to-Server setup** and its button is **Save & Verify**.
   </Tab>
 </Tabs>
 
 Once connected, the card shows **Disconnect** and **Configure** (which opens the same
-Server-to-Server dialog).
+Server-to-Server dialog). These buttons only appear if your role is allowed to set up Zoom Phone.
+
+<Frame caption="1 Connect Zoom · 2 Manual setup">
+  <img src="/images/help/zoom-card.png" alt="The Zoom Phone card in the Communications section with its description, Status: Not connected, and the Connect Zoom and Manual setup buttons." />
+</Frame>
 
 ---
 
@@ -49,7 +53,8 @@ Server-to-Server dialog).
   </Step>
   <Step title="Paste them into BeRocker">
     **Settings → Integrations → Zoom Phone → Manual setup**: **Account ID**, **Client ID**,
-    **Client Secret**. Set **Status** to Active.
+    **Client Secret**. Set **Status** to Active. The Client Secret is never shown again after it is
+    saved, so you paste it each time you save this dialog.
   </Step>
   <Step title="Add the Webhook Secret Token">
     Paste the **Webhook Secret Token** from your Zoom app's **Feature** tab. Without it, BeRocker
@@ -57,6 +62,10 @@ Server-to-Server dialog).
     *Leave blank to keep the saved secret*.)
   </Step>
   <Step title="Click Save & Verify">
+    <Frame caption="1 Webhook Secret Token · 2 Save & Verify">
+      <img src="/images/help/zoom-s2s-dialog.png" alt="The empty Zoom Server-to-Server setup dialog with its instructions, Account ID, Client ID, Client Secret, Status Active, the Webhook Secret Token field, and Close and Save & Verify buttons; the webhook URL section is not shown because nothing has been saved." />
+    </Frame>
+
     Credentials are verified with Zoom before they are saved, so a typo fails immediately rather
     than silently. On success you see *Zoom credentials verified and saved.* and the dialog shows
     an **Event notifications (webhooks)** section with your webhook URL and a copy button.
@@ -89,22 +98,36 @@ Once the integration is Active, each agent adds their Zoom Phone number in
 
 See [Profile](/settings/profile).
 
-### In-browser calling
+### Placing calls
 
-If your organization has the **Zoom Phone Smart Embed** softphone enabled, calls can be placed
-directly inside BeRocker. If it is not enabled, BeRocker hands the call off to the Zoom desktop app
-instead — the call still gets recorded against the conversation either way.
+Zoom calls can be placed two ways:
+
+- **Inside BeRocker**, through Zoom's own softphone (Zoom Phone Smart Embed) in a **Zoom Phone**
+  panel. BeRocker switches this on per organization, so ask [support](/support/contact) if you want
+  it.
+- **In the Zoom desktop app.** BeRocker hands the number to the installed Zoom app.
+
+When in-BeRocker calling is on, each call asks **Place Zoom Phone call**: choose
+**Call with BeRocker** or **Call with Zoom app**. Tick **Remember my choice** to skip the question
+next time on that browser. When it is off, every call goes straight to the Zoom app.
+
+Either way the call itself runs in Zoom, and it reaches the conversation through Zoom's call
+history and recording events, so those event subscriptions matter.
 
 ---
 
 ## Disconnecting
 
-**Disconnect** on the Zoom Phone card removes the connection and requires re-authorisation to use
-it again.
+**Disconnect** on the Zoom Phone card asks *Are you sure you want to disconnect?* and then removes
+the connection: the Marketplace authorisation is deleted and a manual setup is switched to
+Disabled. The card goes back to **Connect Zoom** and **Manual setup**. If you used manual setup,
+your Account ID and Client ID are kept, so reconnecting is **Manual setup** → paste the
+**Client Secret** again (BeRocker never shows a saved one) → set **Status** to Active →
+**Save & Verify**.
 
 <Warning>
-  Disconnecting stops SMS and call sync for everyone on the account, and any agent whose default
-  contact is a Zoom number will not be able to message customers until they switch provider.
+  Disconnecting stops SMS and call sync for everyone in your company, and texts and calls through
+  Zoom Phone contacts stop working until you reconnect or the agents switch to another provider.
 </Warning>
 
 ---
@@ -116,8 +139,8 @@ it again.
 | Credentials rejected on save | The app must be **activated** in the Zoom Marketplace and have the phone + phone SMS scopes. |
 | Zoom webhook validation fails | Save the Webhook Secret Token in BeRocker first, then validate in Zoom. |
 | Calls happen but nothing appears in the conversation | The call-history and recording events are not subscribed. |
-| Inbound SMS goes to Interactions | The number is not registered as a user contact for the agent. |
-| Cannot call from the browser | Zoom Phone Smart Embed is not enabled for the organization — calls hand off to the Zoom app. |
+| Cannot call from the browser | In-BeRocker calling (Zoom Phone Smart Embed) is not switched on for your organization, so calls hand off to the Zoom app. Ask support. |
+| Calls always open the Zoom app without asking | **Remember my choice** was ticked with **Call with Zoom app**. Clear the site data for BeRocker in your browser to be asked again. |
 
 ---
 

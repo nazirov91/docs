@@ -19,13 +19,20 @@ Zelle is a U.S. instant bank-to-bank transfer service. In BeRocker it is a **rec
     **Settings → Integrations → Payment Gateway → Configure**, then find the **Zelle** card.
   </Step>
   <Step title="Enter your Zelle Email and Zelle Number">
-    These are the details customers send money to, and they appear on the payment instructions the
-    customer receives.
+    The details customers send money to. Fill in both: once one has a value the other is required,
+    and the email must be a valid address.
   </Step>
   <Step title="Click Update Info">
-    To save.
+    To save. The **Payment Gateway** card on the Integrations page then shows **Accept Zelle: Yes**.
   </Step>
 </Steps>
+
+To stop accepting Zelle, clear both fields and click **Update Info**.
+
+<Note>
+  BeRocker stores these details; it does not add them to messages or the booking page for you. Give
+  them to the customer yourself, for example in a template.
+</Note>
 
 There is no Payment fee for Zelle — nothing is processed, so there is nothing to surcharge.
 
@@ -33,7 +40,8 @@ There is no Payment fee for Zelle — nothing is processed, so there is nothing 
 
 ## The other manual methods
 
-The rest need no configuration at all. When recording a payment an agent can choose:
+The rest need no configuration at all. An agent records a payment the customer already sent with
+**Attach receipt** on the lead's **Booking** tab, and picks the method:
 
 | Method | |
 | --- | --- |

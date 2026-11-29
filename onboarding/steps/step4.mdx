@@ -13,9 +13,18 @@ The default templates work, but they are not *your* voice. Read every one before
 
 | Tab | What is in it |
 | --- | --- |
-| **Events** | The moments that send a message — quote, order confirmation, dispatched, delivered, and so on. Each is tagged **Automatic** or **Manual**. |
+| **Events** | The moments that send a message — quote, order confirmation, dispatched, delivered, and so on. Each is tagged **Automatic** (it sends on its own when the event fires) or **Manual** (you send it from the chat). |
 | **Follow-up** | The timed ladder of messages that chases customers who go quiet. |
-| **Health** | What your messaging is actually doing right now. |
+| **Health** | What your messaging is actually doing right now, plus quiet hours, sending pace and the opt-out line. |
+
+The page has two looks. **Classic** is the default and shows the three tabs above. The **New
+style** (you can switch between them, and the choice is remembered) shows **Events** and
+**Follow-ups**, with **Delivery health** a click away, and puts **Edit**, **Design email** and,
+where it is switched on for your company, **Update with AI** under each message.
+
+<Frame caption="1 Events · 2 Follow-up · 3 Health">
+  <img src="/images/help/step4-templates-tabs.png" alt="The Classic Templates page with the Events, Follow-up and Health tabs, Events selected, and the start of the event list: Quote tagged Automatic and Default tagged Manual, each with its Email and SMS counts." />
+</Frame>
 
 Full page: [Templates](/settings/templates)
 
@@ -29,18 +38,21 @@ Full page: [Templates](/settings/templates)
     and **Email**.
   </Step>
   <Step title="Write three or four versions of each">
-    BeRocker picks one at random each time, so repeat customers do not get identical texts.
+    Put them in the same step: when a step holds several messages, BeRocker picks one of them at
+    random each time, so repeat customers do not get identical texts.
   </Step>
   <Step title="Check the variables">
-    Copy names exactly from the **Variables** tab. A misspelt variable renders as nothing and the
-    customer gets a message with a hole in it.
+    Insert variables from the variable menus in the editor instead of typing them by hand, so every
+    name is spelled exactly as BeRocker expects. A misspelt name is not a variable BeRocker knows,
+    so it is not filled in and the customer gets a message with a hole in it.
   </Step>
   <Step title="Build the follow-up sequence">
     First step inside the hour, then spread the rest out — something like 1 hour, 1 day, 3 days,
     7 days. Give it an end.
   </Step>
   <Step title="Check the Health tab">
-    Quiet hours in the customer's local time, a sensible per-minute pace, and an opt-out line on SMS.
+    **Quiet hours** (follow-ups and reminders send only inside them, in the customer's local time),
+    a sensible **Texts per number per minute**, and the **Opt-out line** added to automated texts.
 
     → [Messaging health](/settings/messaging-health)
   </Step>
@@ -75,7 +87,7 @@ Full page: [Templates](/settings/templates)
 
 <Info>
   The videos show the layout before the tabs were renamed to **Events**, **Follow-up** and
-  **Health**. The concepts are unchanged.
+  **Health**, and before the New style look. The concepts are unchanged.
 </Info>
 
 ---

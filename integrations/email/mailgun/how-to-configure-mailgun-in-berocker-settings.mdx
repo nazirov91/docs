@@ -13,7 +13,9 @@ email. It is the main alternative to SendGrid.
 | Field | Where it is |
 | --- | --- |
 | **Domain** | Mailgun → **Sending → Domains**. Use the domain you have verified, e.g. `mail.yourcompany.com`. |
-| **Secret** | The private API key for that domain, from **Sending → Domain settings → API keys**. |
+| **Secret** | Your Mailgun account's private **API key** (in your Mailgun account settings, under API keys). Use the account key, not a domain sending key: BeRocker uses it to create receiving routes, which a sending key cannot do. |
+
+All three fields in the dialog (**Domain**, **Secret**, **Status**) are required.
 
 <Warning>
   Verify your domain in Mailgun **before** connecting. An unverified domain will connect and then
@@ -30,12 +32,27 @@ email. It is the main alternative to SendGrid.
     **Update MailGun settings**.
   </Step>
   <Step title="Paste the Domain and Secret">
-    Set **Status** to Active and click **Apply**.
+    Set **Status** to Active and click **Apply**. BeRocker checks the Secret with Mailgun first. If
+    Mailgun refuses it you see *Invalid credentials for Mailgun* and nothing is saved.
+
+    <Frame caption="1 Domain · 2 Secret · 3 Apply">
+      <img src="/images/help/mailgun-dialog.png" alt="The empty Update MailGun settings dialog with Domain, Secret and Status fields and Cancel and Apply buttons." />
+    </Frame>
+  </Step>
+  <Step title="What BeRocker sets up in Mailgun">
+    On Apply, BeRocker adds receiving **Routes** to your Mailgun account (each described as
+    *BeRocker*), including a catch-all route that forwards incoming mail to BeRocker so customer
+    replies land in the right conversation. It also registers delivery webhooks for the domain.
+
+    <Warning>
+      Mailgun routes apply to your whole Mailgun account, not one domain. If you already receive mail
+      through other routes on the same account, check them in Mailgun after connecting.
+    </Warning>
   </Step>
   <Step title="Point your email address at it">
     **Settings → Profile → User Contacts → Add user contact** → **Channel = Email**,
-    **Provider = Mailgun**, your sending address in **Email**, **Status = Active**, and tick
-    **Is Default?**.
+    **Provider = Mailgun**, your sending address in **Email** (an address on your Mailgun domain),
+    **Status = Active**, and tick **Is Default?**. Click **Apply**.
 
     → [Profile](/settings/profile)
   </Step>
@@ -67,10 +84,12 @@ SendGrid but the DNS records and the reasoning are identical for Mailgun.
 
 | Symptom | Check |
 | --- | --- |
-| Status stays **Not connected** | Wrong secret, or the key belongs to a different domain. |
+| Apply fails with *Invalid credentials for Mailgun* | Wrong Secret, or a domain sending key was used instead of the account API key. |
+| Status stays **Not connected** | The settings were never saved. Apply failed or was not clicked. |
+| Status shows **Disabled** | **Status** was set to Disabled in the dialog. Set it to Active and click **Apply**. |
 | Emails accepted but never delivered | The domain is not verified in Mailgun. |
 | Emails land in spam | SPF, DKIM and DMARC on the sending domain. |
-| Cannot pick Mailgun on a contact | The integration is not Active yet. |
+| Emails do not go out from your address | Check your contact in **Settings → Profile → User Contacts**: Channel **Email**, Provider **Mailgun**, Status **Active**. BeRocker lets you save a Mailgun contact even when Mailgun is not set up, so check the card too. |
 
 ---
 
